@@ -1,0 +1,59 @@
+T = 0.1
+T = 0.01
+0.78-
+0.76
+OOS-HIVW
+0.74
+uo
+0.72
+0.70
+0
+50
+100
+150
+200
+TrainingSteps
+Figure 8: Ablation on transform temperature defined in Eq. (5). We use PURE-PRM+VR to fine-tune
+Qwen2.5-7B in this experiment.
+Table 5: Results of PURE-PRM+VR with different transform temperature, defined in Eq (5). We
+conduct the experiments based on Qwen2.5-7B and report pass @1 accuracy tested with greedy
+decoding.
+MATH
+Minerva
+ Olympiad
+Method
+AIME24
+AMC23
+Avg.
+500
+Math
+Bench
+Base
+71.4
+23.9
+35.3
+10.0
+52.5
+38.6
++ PURE-PRM+VR (T = 0.01)
+76.2
+37.1
+39.0
+6.7
+55.0
+42.8
++ PURE-PRM+VR (T = 0.1)
+76.2
+37.1
+41.2
+13.3
+60.0
+45.6
++ PURE-PRM+VR (T = 1.0)
+75.8
+33.5
+38.7
+13.3
+52.5
+42.8
+18

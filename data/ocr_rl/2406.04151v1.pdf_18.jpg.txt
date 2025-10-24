@@ -1,0 +1,61 @@
+AgentGym
+LLM-based Agents
+AgentEnvController
+ Evaluator
+Data Collection Pipeline
+ Trainer 
+Multi-Task
+Instruction Expanding
+Behavioral Clone
+Trajectory Sampling
+ Agent Evol
+Distributed
+TrajectoryFiltering
+DPO
+EnvClients
+createEnv()
+observation()
+available_actionst!
+step()
+reset()
+EnvServers
+Fast API
+/createEnv
+/observation
+/available_actions
+/step
+/reset
+BabyAl
+MAZE
+ALFWorld
+Wordle
+ SciWorld
+BIRD
+TextCraft
+WebArena
+WebShop
+Sheet
+Weather
+Movie
+TODOList
+Academia
+Figure 4: An illustration of the architecture of AGENTG yM platform.
+text-to-SQL evaluation. It requires the agent to query a database using a SELECT statement to get
+the correct answer. It contains 9428 unique problems with a golden answer for training. We select
+ 3200 of them as the instruction set. For AGENTTRAJ, we employ GPT-4-Turbo to add thoughts for
+2000 of the training set problems. For AGENTTRAJ-L, we employ GPT-4-Turbo to add thoughts for
+3000 of the training set problems. We take success rate as the evaluation metric and the maximum
+ round is 1 as BD is a single-round programming task.11
+D Platform Architecture of AGENTGYM
+The platform architecture of AGENTGYM is illustrated in Figure 4.In AGENTGYM, different en-
+vironments are deployed on different servers or ports and provide encapsulated HTTP services
+externally. This decouples the environments from other parts. These services include APIs such
+as /createEnv to create an environment, /observation to get the current observation from the
+environment, /available_actions to get the currently available actions, /step to perform an
+action, and /reset to reset the environment. We have implemented 14 types of environments and
+ 89 tasks, and developers can easily develop new environments and add them to AGENTGYM by
+encapsulating the aforementioned interfaces. EnvClients have the responsibility of receiving services
+provided by the server and encapsulating them into functions for user calls. AgentController is our
+11 https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/bird. The bench is under a CC BY-NC 4.0
+License.
+19

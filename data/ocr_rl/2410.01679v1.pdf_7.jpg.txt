@@ -1,0 +1,69 @@
+RhoMath 1.1B
+DeepSeekMath 7B
+24%
+1.51x Faster
+44%
+Method
+40%
+vinePPO
+PPO
+36%
+75
+Wall Clock (Hours)
+Figure 7: Accuracy vs. Wall Clock Time for both methods measured on the same hardware (shown
+only up to PPO's final performance). Despite VinePPO taking longer per iteration (up to 2x for 7B
+and 5x for 1.1B models), it passes PPO's peak performance in fewer iterations and less overall time.
+6.1 TASK PERFORMANCE
+VinePPO consistently outperforms standard PPO throughout training (Figure 5) and other baselines
+(Figure 3). More importantly, its performance gap widens in MATH which is a much more challeng-
+ ing reasoning task. Unlike VinePPO and PPO, DPO+ and RestEM lacks any explicit mechanisms
+for credit assignment, opting instead to finetune the model on the full trajectory. Our experiments
+show that these RL-free methods lags behind both PPO-based methods. For RestEM, the absence
+of targeted credit assignments likely leads to overfitting (Appendix C.5).
+To assess the impact of K, the number of MC samples used to estimate the value, we run an ablation
+on RhoMath 1.1B, varying K from 1 to 3 and then to 9. As shown in Figure 4, VinePPO demon-
+strates improved performance with higher K values, as more MC samples reduce the variance of
+the AMc estimator. Notably, increasing K provides a reliable approach to leveraging additional
+ computational resources for better performance.
+6.2KL DIVERGENCE
+The RL objective (Equation 1) balances maximizing task per-
+45%
+formance while constraining deviations from the initial policy
+Tref, measured by KL divergence. We analyze how VinePPO
+40%
+and PPO navigate this trade-off by plotting task accuracy
+against KL divergence KL [πeTref] throughout training (Fig-
+ure 6). Results show VinePPO consistently achieves higher ac-
+35%
+curacy at same KL divergence, indicating more efcient use of
+the “"KL budget? This efficiency stems from VinePPO's more
+30%
+precise credit assignment. As shown in Figure 1, many ad-
+vantages are zero, and VinePPO excludes these steps from the
+0
+100
+200
+300
+loss. By avoiding unnecessary updates on non-contributing to-
+Training Step
+kens, VinePPO reduces non-essential parameter adjustments
+MethodVinePPOPPO
+that would inflate KL. See Appendix D.1 for full results.
+Temparature0.60.81.0
+6.3TEMPERATURE TOLERANCE
+Figure 8: Test set accuracy dur-
+Sampling temperature is a critical hyperparameter controlling
+ing training with higher tempera-
+the randomness of sampled trajectories. At higher temper-
+ture presented for DeepSeekMath
+atures models generates more diverse trajectories, accelerat-
+7B and MATH dataset. VinePPO
+ing early training through increased exploration. However,
+can tolerate higher temperatures.
+this diversity challenges PPO's value network, requiring gen-
+eralization over a wider range of states.
+. We compared VinePPO and PPO using temperatures
+T E {0.6, 0.8, 1.0} over the initial third of training steps. Figure 8 shows VinePPO consistently
+benefits from higher temperatures, achieving faster convergence. Conversely, PPO fails to benefit
+from increased exploration and even diverges at T = 1.0, where trajectories are most diverse.
+8

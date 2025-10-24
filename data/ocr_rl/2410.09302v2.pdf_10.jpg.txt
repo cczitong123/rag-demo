@@ -1,0 +1,55 @@
+Table 4: A case study of learned V-function. We select a prompt-response pair from the GSM8K
+training set and split the response into nine segments by double line breaks. We extract the V-
+function value at each line break. The model makes a mistake at the beginning of the fifth segment
+(where $$x=y$$ is erroneous). The model predicts high V-values from the first segment to the
+fourth segment. After that, the predictions drop significantly. The value trends preciously reflect
+the correctness of the reasoning and thus can serve as an informative process supervision.
+Text
+Process Value| Correctness
+Prompt
+ Jorge has an equal number of baseball cards as Matias, who has 6 fewer
+cards than Carlos. If Carlos has 20 baseball cards, what is the total
+number of baseball cards the three have?
+Please reason step by step, and produce a final answer following 4'#',
+like'#### O'.
+**Step 1:
+Identify the information provided**
+ Response
+0.6016
+ Jorge has an equal number of  baseball cards as
+Matias.
+- Matias has 6 fewer cards than Carlos.
+Carlos has 20 baseball cards.
+0.6719
+**Step 2: Translate the information into equations**
+0.7969
+Let x be the number of baseball cards Jorge and Matias
+each have.
+Let y be the number of baseball cards Carlos has.
+0.6680
+$$x = y$$ $$y = x + 6$$ $$y = 20$$
+0.1016
+X
+**Step 3: Substitute the equations to find x**
+0.0013
+X
+$$x = x + 6$$ $$0 = 6$$ This is a contradiction, so the
+given information is not consistent.
+0.4688
+X
+**Therefore, there is no solution to the problem as the
+given constraints are contradictory.**
+0.1768
+####O
+ 5.4 Ablation Studies
+In this section, we perform ablation studies to illustrate the role of two key aspects, X-return and
+importance sampling.
+入-return
+In order to demonstrate the impact of X-return, we vary the value of X and evaluate
+the training results on Gemma. Empirically, we find that the best performance is obtained at X = 1
+and quickly degenerates when decreasing 入. Therefore we pick X = 0.95 to make the comparison.
+The results are shown in Table 5. When switching X to 0.95, we observe that the performance
+on GSM8K decreases by a margin of more than 4.31% for greedy generation and almost 5% for
+sampling. The results on MATH demonstrate a similar pattern and the performances of X = 0.95
+dropped by a margin of 2.30% on both inference strategies. The results indicate that 入-return plays
+11

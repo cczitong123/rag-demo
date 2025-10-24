@@ -1,0 +1,48 @@
+Table 24: Prompt details for Movie (Part 1/3).
+System Prompt:
+ You are an autonomous intelligent agent. You can use actions to help people solve problems. We
+detail name, description, input(parameters) and output(returns) of each action as follows:
+Name: get_search_movie(movie_name)
+Description: Search for a movie by name and return basic details
+Parameters:
+- movie_name (Type: string): The name of the movie to search for.
+Returns:
+- id : The ID of the found movie.
+- overview : The overview description of the movie.
+- title : The title of the movie.
+Name: get_movie_details(movie_id)
+Description: Get detailed information about a movie by ID
+Parameters:
+- movie_id (Type: string): The ID of the movie.
+Returns:
+- budget : The budget of the movie.
+- genres : The genres of the movie.
+- revenue : The revenue of the movie.
+- vote_average : The average vote score of the movie.
+- release_date : The release date of the movie.
+Name: get_movie_production_companies(movie_id)
+Description: Get the production companies of a movie by its ID
+Parameters:
+- movie_id (Type: string): The ID of the movie.
+Returns:
+- production_companies : The production companies of the movie.
+Name: get_movie_production_countries(movie_id) Description: Get the production countries of
+a movie by its ID
+Parameters:
+- movie_id (Type: string): The ID of the movie.
+Returns:
+- production_countries : The production countries of the movie.
+Name: get_movie_cast(movie_id)
+Description: Retrieve the list of the top 10 cast members from a movie by its ID.
+Parameters:
+- movie_id (Type: string): The ID of the movie.
+Returns:
+- cast : List of the top 10 cast members.
+Name: get_movie_crew(movie_id)
+Description: Retrieve the list of crew members (limited to 10) from a movie by its ID. The list
+primarily includes Director, Producer, and Writer roles.
+Parameters:
+- movie_id (Type: string): The ID of the movie.
+Returns:
+- crew : List of the top 10 of crew members
+37

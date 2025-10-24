@@ -1,0 +1,110 @@
+Language Models can Self-Improve at State-Value Estimation for Better Search
+12500
+OpenSourceToken
+sa
+Closed source Tokens
+10000
+te1s
+Expanded States
+1%1
+1C
+500
+pa
+9
+000
+10
+105
+ama
+(gpt-sturbo)
+Gre-4y)
+(Gredy.1-
+(rl-ditiledema-3.1- (lama-3.1-
+STL
+8b-instruct)
+Bb-instruct)
+Bb-instruct)
+8b-instruct
+Methods
+Figure 3. Compute and environmental effciency during evaluation on WebShop with a gpt -3 . 5-turbo policy. Compute efficiency is
+measured in total (prompt and completion) tokens broken down by model type (closed and open source). Environmental effciency is
+measured by the number of states expanded (webpages visited).
+5. Efficiency Analysis
+ments to be conservative in the number of states it visits
+while performing a task. In the case of digital web agents,
+In this section, we compare the efficiency of self-taught
+ taking many steps per task, for instance through exhaus-
+lookahead with prior methods on the WebShop task. We
+tive tree search, may put an unnecessary burden on web
+study efficiency tradeoffs from two perspectives (1) model
+servers, especially as agents are deployed at scale. Addition-
+usage and costs and (2) environment usage. Additionally, in
+ally, allowing web agents to search the environment widely
+$5.3 we explore how performance changes when scaling the
+ when equipped with personal information or the ability to
+size of the value model trained during self-taught lookahead.
+make purchases may lead to unintended privacy disclosures
+or financial loss, respectively. Depending on the environ-
+5.1. Compute and Cost Efficiency
+ ment, taking a large number of actions may also directly
+Keeping compute requirements and costs low during in-
+lead to an unreasonable task completion time. Figure 3
+ and Figure 4 (middle) present the environmental efficiency
+ference time is critical, especially for agents automat-
+measured by the count of expanded states or visited sites in
+ing routine, repetitive tasks.
+Since self-taught looka-
+the WebShop environment. Considering WebShop score,
+head can be used to improve an open-source LLM like
+llama-3 . 1-8b-instruct at value estimation, we can
+self-taught lookahead is Pareto optimal and requires expand-
+ing half as many states as MCTS-based methods like LATS.
+transfer computation from more resource-intensive and ex-
+Furthermore, unlike LATS, self-taught lookahead does not
+pensive closed-source models like gpt - 4o to these open
+source models while maintaining performance. Figure 3
+require any irreversible actions (actually clicking BuY Now
+ demonstrates this transfer, as self-taught lookahead uses
+on a product page) required to obtain reward.
+more than 50% fewer closed source tokens as greedy search
+with a gpt-35-turbo or gpt-4o value model.
+5.3. Self-Taught Lookahead Scaling Trends
+We also compute the monetary cost of task performance us-
+Given that 8 billion parameter STL models can match
+ing OpenAI's? and Groq's6 cost tables for closed-source
+ the performance of a gpt-4o value model, is it possi-
+models and 1lama-3.1-8b-instruct respectively.
+ble to use even smaller models for STL while maintain-
+We plot these costs against the average WebShop reward
+ing good performance? STL requires models to (1) pro-
+and success rate in Figure 4 (top) and (bottom), respec-
+vide generally consistent values out-of-the-box so that it
+tively. We find that self-taught lookahead is Pareto optimal
+is possible to compare successor states during data gen-
+ in both cases and is 37 × cheaper than MCTS methods like
+eration and (2) learn to generalize to unseen tasks and
+LATS and 10× cheaper than performing greedy search with
+states, both of which may be challenging for smaller mod-
+ a gpt-4o value model.
+els. We explore this STL scaling trend on WebShop
+with ≤ 8 billion parameter models in the 1lama  3 fam-
+5.2. Environmental Usage
+ily' (Dubey et al., 2024) and ≤ 7 billion parameter models
+in the qwen-2 .5-instruct family (Yang et al., 2024)
+ Similar to sample effciency during RL training, we propose
+The results presented in Figure 5 demonstrate that while
+ that LLM agents should be environmentally efficient during
+performance does generally decrease with fewer param-
+inference. Specifically, in many cases, it may be crucial
+eters, smaller models like 1lama-3 . 2-3b-inst ruct
+for an agent taking actions in physical or digital environ-
+and qwen-2 .5-3b-instruct can match or even out-
+ openai.com/api/pricing
+7As there are no 1B and 3B models in the 1lama-3.1
+6 groq.com/pricing - we only use Groq for a pricing estimate,
+family,
+we
+ use
+llama-3.2-1b-instruct 
+and
+ as inference and training was run on in-house GPUs
+1lama-3.2-3b-instruct

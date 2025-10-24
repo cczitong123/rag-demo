@@ -1,0 +1,41 @@
+a value function learning and updated policy network and value network iteratively. Our work has
+a similar structure to DRO, but models the language generation as an MDP rather than a bandit,
+which can take advantage of process supervision during training.
+Multi-step and Long Horizon RL for LLM Alignment Many tasks for LLMs require LLMs
+to reason step by step or interact with the environment turn by turn. However, the rewards are
+usually sparse since they are only provided at the end of a long horizon of reasoning or interac-
+tions. In traditional RL literature, one approach towards breaking the curse of lone horizon and
+sparse reward is to train or estimate an intermediate value function or process reward (Park et al.,
+2024) and use the process reward to guided searching (Torne et al., 2023; Zhang et al., 2024a)
+and RL training. The utilization of process values has also led to better performance for LLM
+reasoning (Zhang et al., 2024a; Lightman et al., 2023). Most straightforwardly, Snell et al. (2023)
+proposed ILQL, which employed implicit Q-learning to train a Q-function network and V-function
+network. Then, during inference, ILQL uses learned value functions to perturb the log probabilities
+ of the initial policy towards utility-maximizing behavior. The success of direct preference learning
+also stimulates a line of works learning multi-step or multi-turn tasks with direct preference learn-
+ing. To estimate and utilize process values, Chen et al. (2024a); Lai et al. (2024); Xie et al. (2024)
+leveraged process reward signals or AI feedback to construct preference pairs for intermediate steps
+and then updated the model with original DPO. On the other hand, Xiong et al. (2024b); Shani
+et al. (2024) extended the vanilla DPO to accommodate the multi-turn structure. However, these
+approaches require pairwise data, which might not be available or easy to obtain on some specific
+ Occasions. Our work, while following the approach of direct preference learning, eliminates the need
+for pairwise data and can be boosted by process supervisions. After our work, Wang et al. (2024a),
+Liu et al. (2024) also released manualscripts introducing similar algorithms featured with step-wise
+ actor-critic framework and direct preference learning.
+3Preliminaries
+In this section, we introduce the foundational concepts and notations that underpin our proposed
+algorithm. We first review the basic framework of modeling language generation as a reinforcement
+learning task, followed by a KL-regularized reinforcement learning objective.
+Modeling Language Generation as Token-Level MDP  Reinforcement Learning (RL) is
+concerned with learning a policy that maximizes the cumulative reward for an agent interacting with
+an environment. In this work, we formalize language generation tasks as a Markov decision process
+(MDP). We denote prompt as c and a response to the prompt as y, which can each individually be
+broken down into a sequence of tokens, for example, c = (co,..- , &m), from a fixed discrete vocabu-
+lary A. We define the token-level MDP as a tuple M = (S, A, P, H,r, do,w). In the defined MDP, S
+is the space of the state consisting of all tokens generated so far, i.e., St = (co,.. ,m, V1, .- , Ut-1).
+The action space A is the fixed discrete vocabulary. The dynamics P are the deterministic tran-
+sition model between tokens, i.e., P(st+1lst,a) = 1 for St = (zo,...,Cm, y1,..., Ut-1), a = Ut and
+St+1 = (zo., .., &m, yo,..- , yt)1. The generation process will terminate once the terminal action w
+1For notational simplicity, we ignore the case that LLM can call an external tool. If the tool does not introduce
+randomness, the state transitions are also deterministic. Even if the state transitions are random, we can use samples
+to approximate the state transition probabilities.

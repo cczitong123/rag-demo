@@ -1,0 +1,43 @@
+4Direct Q-function Optimization (DQO)
+4.1  The DQO objective
+We adopt the Soft Actor-Critic (SAC) learning framework to learn the state value function V and
+state-action value function Q. In SAC, the Q-function and V-function, which are parameterized
+by 0 and Φ respectively, are updated by minimizing the following squared Bellman residuals:
+Lv(Φ) = E(sn,anh,sh+1)~D[(V(sh) - Qe(Sh,ah) + βlog Te(an]sh)],
+(4.1)
+LQ(0) = E(sh,an,sh+1)~D[(Qe(Sh,ah) - F(Sh,ah) - V(sh+1)],
+(4.2)
+where D is the distribution of previously sampled states and actions and 0 is the parameter of
+Q-function (which is essentially the policy, or the LLM, in DQO). For simplicity of notations, we
+always set V&(sH+1) = 0 for all Φ and sH+1. Learning the parameters by optimizing over (4.1)
+and (4.2) requires three sets of parameters, the parameters for Q-function, V-function and the
+policy. Inspired by recent advancement in direct preference learning, we eliminate the requirement
+of Q-function parameter as follows. First, to eliminate the Qe(sh, ah) in (4.1), we consider the soft
+Bellman equation:
+Q"(sh,ah) = Th(sh,ah) + Vπ(sh+1),
+where under deterministic transition sh+1 = concat(sh, an). Consequently, we can rewrite (4.1) and
+obtain the loss for the value function V& in the following form without Qe:
+Lv(Φ)=E(sn,an,gh+1)~D[(V(sh)-F(sh,ah)- V(sh+1)+ βlogTe(an1sn)],(4.3)
+Now we come to the loss for Q-function (4.2). As shown in (3.2), the optimal policy m*, optimal
+Q-function Q*, and optimal value function V* are connected. Inspired by this, we parameterize
+the Q-value-network with the policy as follows
+Qe(sh,ah) = βlogTe(ah|sh) + V(sh),
+(4.4)
+where Te(·l) is the policy network, or the language model in the context of LLM reasoning. By
+plugging equation (4.4) into equation (4.2), we can rewrite the Q-function target as
+Lπ(0) =BE(snah,sn+1)~D[(V(sh)+ β1og πe(an|sh)-T(Sh,ah)- V(sSh+1)²],
+(4.5)
+Compared to the original objective (4.1) and (4.2), which use an independent model to pa-
+rameterize Q-value and learn the policy from the optimal Q-function Q*, with our objective (4.3)
+and (4.5), we directly infer the policy from the Q-function by parameterizing it with π. Therefore,
+we dub our algorithm as Direct Q-function optimization (DQO)
+Remark 4.1. The loss function (4.1) is minimized when V(sh) = E(sh,gh,sh+1)~D[Qe(sh,an) -
+βlog πe(an|sh)], which agrees with the definition V(sh) = Ea~π[Qe(sh,ah) - βlog πe(an|sh)] only
+when D is generated from the current policy 7. However, this does not hold when D is composed
+of pre-generated ofline data. Therefore, importance sampling is required to properly re-weight the
+offine data to mitigate this misalignment. We defer the detailed discussion to Section 4.3
+Remark 4.2. In our formulation of DQO, we consider generating a single token as an action. If
+we consider generating the whole utterance as a single action and setting the horizon length H = 1,
+then equation (4.3) and (4.5) degenerate to the loss used by DRO (Richemond et al., 2024). This
+means that DRO can be viewed as a special case of the learning framework of DQO.
+6

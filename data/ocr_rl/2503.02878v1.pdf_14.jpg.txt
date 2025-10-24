@@ -1,0 +1,42 @@
+Language Models can Self-Improve at State-Value Estimation for Better Search
+Web Shop Generation Prompt
+You are a web agent, select the best next action for the search to fulfill the task. Example tasks are shown
+below. Provide a rationale for your selection BEFORE you provide the action
+NOTE: You can only select actions that are provided in the Possible Actions list. You MAY NOT select
+actions in the Not Allowed list.
+NOTE: You must output BOTH a rationale and an action.
+NOTE: Do not select any of the following actions: 'Back to Search', 'Next >', '< Prev', 'Attributes',
+'Description', 'Features', 'Reviews', even if they are available on the page.
+Example Tasks:
+{few shot examples}
+New Task: {task}
+Actions Not Allowed: {not_allowed_actions↓
+Possible Next Actions (REMINDER: You can only select actions from this list.): {possible_actions}
+REMINDER: Do not select any of the following actions: 'Back to Search', 'Next >', '< Prev', 'At-
+tributes', 'Description', 'Features', 'Reviews', even if they are available on the page.
+Figure 7. Generation prompt for Web Shop policy.
+B.4. Difficulty in Performing STL for multiple iterations.
+Empirically, we find that STL after a second iteration on WebShop has a lower performance (average reward of 68.6, and
+success rate of 26.0) than after a single iteration. From a manual inspection of the lookahead and rationales generated, we
+notice that the second step simulated by the value model often does not match the true environment.
+C. Math Tasks
+C.1. Game-of-24 Task
+As introduced by Yao et al. (2024), the Game-of-24 is a mathematical reasoning task that involves combining four
+numbers e.g. “2 3 4 5" together with mathematical operations i.e. +, -, /, × in order to obtain 24. An action in this task
+consists of simply applying a mathematical operation to combine two numbers e.g. 2 + 3 = 5, the resulting state from the
+operation is the set of remaining numbers e.g "5 4 5".
+C.2.Prompts
+The prompt used to generate actions for the Game-of-24 task is presented in Figure 9. Likewise, the prompt used to
+evaluate states is presented in Figure 10. Like WebShop, this evaluation prompt is only used to prompt base models,
+STL value models are only prompted with the current trajectory. However, unlike WebShop, values are not real numbers
+between 1 and 10, but rather 0.001, 1, and 20 corresponding to the labels of impossible, likely, sure that the remaining
+numbers can be combined to reach 24. Note these values were used by the Yao et al. (2024) in the original Tree-of-Thoughts
+paper, but are ad-hoc and are used purely as labels. For all value estimates (base model or fine-tuned), we prompt the value
+model 3 times and use the median score as the state value estimate. During the data generation phase, since we need a
+single rationale to fine-tune on which to construct the action-outcome rationale, we choose the rationale corresponding to
+the median of the 3 scores.
+C.3. Implementing STL
+Since the state space is quite limited, we combine training examples from the previous k - 1 iterations with current examples
+to train the value model in the kth iteration. If the same state is encountered multiple times in different iterations, we defer to
+the value judgment from the latest iteration.
+15

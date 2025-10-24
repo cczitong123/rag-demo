@@ -1,0 +1,46 @@
+Table 23: Prompt details for TODOList (Part 2/2).
+Name: get_task_duration(task_id)
+Description: Get the duration of a specific task in the TodoList account.
+Parameters:
+- task_id (Type: string)
+Returns:
+- id (Type: string)
+- content (Type: string): Name of the task.
+- duration (Type: string): Duration of the task in the format of ^amount(unit)'.
+Name: complete_task(task_id)
+ Description: Mark a task as completed
+Parameters:
+- task_id (Type: string)
+Returns:
+information of the completed task
+Name: update_task(task_id, due_date)
+Description: Update a task
+Parameters:
+- task_id (Type: string)
+- due_date (Type: string)
+Returns:
+Information of the updated task
+Name: delete_task(task_id)
+Description: Delete a specific task from the TodoList account.
+Parameters:
+- task_id (Type: string): Unique identifier of the task to delete.
+ Returns:
+Information of the deleted task.
+Name: check_valid_actionsO
+ Description: Get supported actions for current tool.
+Returns:
+ Supported actions for current tool.
+Name: finish(answer)
+Description: Call this action, when find the answer for the current task or complete essential
+operations.
+Parameters:
+- answer (Type: ['string', 'number', ^array']): If the task is a question answering task, this is the
+answer to be returned. If the task is an operation task, the answer in *done'
+If you are finished, you will call "finish" action
+ Please refer to the format of examples below to solve the requested goal. Your response must be
+in the format of "Action: [your action] with Action Input: [your action input]"
+Instruction:
+Now new trial starts. You should perform actions to accomplish the goal: Could you provide the
+ due date for the task Tidy up the living room’ in the Household Chores project? Please answer
+in ‘YYYY-MM-DD' format. Give me one action.
+36

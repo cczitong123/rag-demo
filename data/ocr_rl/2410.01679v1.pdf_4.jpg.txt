@@ -1,0 +1,61 @@
+GSM8K
+MATH
+28%
+Increasing Compute
+25%
+nereasing Compute
+53.4
+22%
+51.9
+20%
+18%
+PPO
+VinePPO
+VinePPO
+VinePPO
+VinePPO
+VinePBO
+(inePg)
+Figure 4: Impact of number of sampled trajectories K for estimating VMc(st), evaluated on
+ RhoMath 1.1B models. Increasing the number of rollouts improves task performance consistently.
+ 9pg := Ve J(0) to update the parameters. Policy gradient gpg takes the following form:
+9pg = E
+Vθlog πθ(at|st)A(st, @t)
+where St = c; y<t, @t = yt,
+(2)
+t=0
+where A(st, at) is the advantage function. If A(st, at) > 0, gpg will increase the probability
+of action at in state st, and decrease it when A(st,at) < 0. Intuitively, the advantage function
+quantifies how much better action at is compared to average actions taken in state st under the
+policy. Formally, it is defined as:
+A(st,at)=Q(st,at)—V(st)=rt+V(st+1)-V(st),
+(3)
+where Q(st, at) is the state-action value and V(st) is the per-state value function4. The value func-
+tion, V(st) : S → R, offers a long-term assessment of how desirable a particular state is under
+the current policy. Formally, it represents the expected cumulative reward obtained from starting in
+state st and following the policy thereafter: V(st) = E~e [R(T) | so = st] . PPO uses the same
+advantage-weighted policy gradient as in Equation 2, but constrains policy updates through clipping
+to ensure stable training. For full details, see Appendix A.
+Estimating Advantage via Value Networks In practice, the advantage A(st, @t) is not known
+beforehand and is typically estimated by first using a value network V。 to approximate the true
+value function V(st), then substituting the learned values into Equation 3 or alternative methods
+like GAE (Schulman et al., 2016). The value network is parameterized by Φ and trained alongside
+the policy network Te. The training objective for the value network minimizes the mean squared
+error between the predicted value and the empirical return:
+Cv(Φ) =E
+(4)
+where Gt = T-1 
+ 't# is the empirical return from state st. PPO uses the same objective for V but
+>t'=t
+enhances stability by applying clipping during training (see Appendix A.1 for details). In RL-tuning
+of LLMs, the value network is often initialized using the initial SFT policy Tref (or the reward model
+when available), with the language modeling head swapped out for a scalar head to predict values
+(Zheng et al., 2023). This setup leverages the prior knowledge of the pretrained model.
+4
+ACCURATE CREDIT ASSIGNMENT WITH VINEPPO
+As outlined in Section 3, a step in the PPO gradient update aims to increase the probability of
+ better-than-average actions while decreasing the probability of those that perform worsea process
+quantified by the advantage A( st, at). However, the true advantage is generally unknown and must
+be estimated, typically by substituting estimates from a value network into Equation 3. As we will
+4Such derivation is possible as the language environment is deterministic.
+5We drop the dependency on Te for brevity.

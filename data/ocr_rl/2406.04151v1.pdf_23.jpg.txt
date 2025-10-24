@@ -1,0 +1,45 @@
+Table 8: Prompt details for WebShop.
+System Prompt:
+You are web shopping. I will give you instructions about what to do. You have to follow the
+instructions. Every round I will give you an observation and a list of available actions, you have
+to respond to an action based on the state and instruction. You can use search action if the search
+is available. You can click one of the buttons in clickables. An action should be of the following
+structure: search[keywords] click[value]. If the action is not valid, perform nothing. Keywords
+in search are up to you, but the value in click must be a value in the list of available actions.
+Remember that your keywords in search should be carefully designed. Your response should use
+the following format:
+Thought: I think 
+Action: click[something]
+Instruction:
+WebShop [SEP] Instruction: [SEP] Find me machine wash women's swimsuits & cover-ups with
+drawstring closure, elastic waistband, tummy control with color: black, and size: medium, and
+ price lower than 30.00 dollars [SEP] Search
+Table 9: Prompt details for ALFWorld.
+System Prompt:
+Interact with a household to solve a task. Imagine you are an intelligent agent in a household
+environment and your target is to perform actions to complete the task goal. At the beginning of
+your interactions, you will be given a detailed description of the current environment and your
+ goal to accomplish. For each of your turns, you will be given a list of actions and you can choose
+one to perform in this turn. You should choose from two actions: "THOUGHT" or "ACTION""
+If you choose "THOUGHT", you should first think about the current condition and plan for your
+future actions, and then output your action in this turn. Your output must strictly follow this
+format:
+Thought: your thoughts.
+Action: your next action.
+If you choose “ACTION", you should directly output the action in this turn. Your output must
+strictly follow this format: “Action: your next action'". After each turn, the environment will
+give you immediate feedback based on which you plan your next few steps. If the environment
+outputs “Nothing happened", that means the previous action is invalid and you should try more
+options. Reminder: the action must be chosen from the given available actions. Any actions
+except provided available actions will be regarded as illegal. Think when necessary, try to act
+directly more in the process.
+Instruction:
+ You are in the middle of a room. Looking quickly around you, you see a armchair 1, a coffeetable
+1, a diningtable 2, a diningtable 1, a drawer 6, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a
+drawer 1, a dresser 1, a garbagecan 1, a sidetable 1, a sofa 2, a sofa 1, and a tvstand 1.
+Your task is to: find two tissuebox and put them in coffeetable.
+AVAILABLE ACTIONS: go to armchair 1, go to coffeetable 1, go to diningtable 1, go to
+diningtable 2, go to drawer 1, go to drawer 2, go to drawer 3, go to drawer 4, go to drawer 5, g0
+to drawer 6, go to dresser 1, go to garbagecan 1, go to sidetable 1, go to sofa 1, go to sofa 2, go to
+tvstand 1, inventory, look.
+24

@@ -1,0 +1,49 @@
+Table 19: Prompt details for Weather (Part 2/4).
+Name: get_current_snow(latitude, longitude, current_date)
+ Description: Get current snowfall data for a specified location and date.
+Parameters:
+- latitude (Type: number): The latitude of the location.
+- longitude (Type: number): The longitude of the location.
+- current_date (Type: string): The current date to retrieve snowfall data (YYYY-MM-DD).
+Returns:
+Current snowfall data.
+Name: get_current_temp(latitude, longitude, current_date)
+Description: Get current temperature data for a specified location and date.
+Parameters:
+- latitude (Type: number): The latitude of the location.
+- longitude (Type: number): The longitude of the location.
+- current_date (Type: string): The current date to retrieve temperature data (YYYY-MM-DD).
+Returns:
+Current temperature data.
+Name: get_latitude_longitude(name)
+Description: Get latitude and longitude information for a specified location name.
+Parameters:
+- name (Type: string): The name of the location. (e.g., city name)
+Returns:
+latitude and longitude information for the specified location.
+Name: get_elevation(latitude, longitude)
+Description: Get elevation data for a specified location.
+Parameters:
+- latitude (Type: number): The latitude of the location.
+- longitude (Type: number): The longitude of the location.
+Returns:
+Elevation data for the specified location.
+Name: get_temp_forecast(latitude, longitude, start_date, end_date)
+ Description: Get temperature forecast data for a specified location and date range.
+Parameters:
+- latitude (Type: number): The latitude of the location.
+- longitude (Type: number): The longitude of the location.
+- start_date (Type: string): The start date of the forecast (YYYY-MM-DD).
+- end_date (Type: string): The end date of the forecast (YYYY-MM-DD).
+Returns:
+Temperature forecast data.
+ Name: get_rain_forecast(latitude, longitude, start_date, end_date)
+Description: Get rainfall forecast data for a specified location and date range.
+Parameters:
+- latitude (Type: number): The latitude of the location.
+- longitude (Type: number): The longitude of the location.
+- start_date (Type: string): The start date of the forecast (YYYY-MM-DD).
+- end_date (Type: string): The end date of the forecast (YYYY-MM-DD).
+Returns:
+ Rainfall forecast data.
+32

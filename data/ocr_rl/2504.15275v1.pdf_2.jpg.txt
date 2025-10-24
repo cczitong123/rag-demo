@@ -1,0 +1,51 @@
+We model LLM reasoning as a step-level Markov Decision Process. Given a prompt, LLM generates
+steps sequentially. At step t, LLM π takes the prompt p and previous steps {@1,:': ,@t-1} as the
+input state st, where st = (p, a1, *": , at-1). Then LLM generates a step at, sampled as at ~ π(-Ist).
+PRM RP emits a process reward r2 = RP(st, at). The canonical formulation of state-action value is:
+Q”(St，at)=E
+(1)
+>t
+where  is the discount factor. Eq. (1) shows that the influence of an action decreases over time,
+weighted by a discount factor . Actions closer to future outcomes have greater influence. Thus,
+the state-action value quantifies credit assignment. With Eq. (1), we can derive the advantage
+function (Schulman et al., 2017; Shao et al., 2024; Ahmadian et al., 2024; Hu, 2025) and update LLM
+using the policy gradient loss.
+2.2 Process Reward vs. Verifiable Reward
+Verifiable rewards are sparse, rule-based rewards assigned to an entire response. For a prompt.
+LLM generates a sequence of steps {@1 ,.. . , @n }. After the final step @n, a verifiable reward r? is
+assigned based on whether the response matches the ground-truth answer. Verifiable rewards provide
+a straightforward, ground-truth signal for RL training, which has been commonly used in the training
+pipeline for advanced models (Yue et al., 2024; Guo et al., 2025; Team et al., 2025). In contrast,
+process rewards {r?, •:: , r2} are dense rewards to evaluate the quality of each step. Compared with
+verifiable rewards, process rewards are more expensive to acquire. For example, Lightman et al.
+(2023) defines process rewards as the correctness of each step and annotates manually to construct
+the PRM800K dataset. Wang et al. (2023) estimates process rewards using the Monte Carlo method,
+which demands significant computational resources for rollouts. Despite their cost, process rewards
+offer unique benefits in test-time scaling (Lightman et al., 2023; Xiong et al., 2024; Guan et al.
+2025). During inference, LLM generates multiple responses for a single prompt, and PRM scores
+each step for each response. Prior work (Lightman et al., 2023; Wang et al., 2023; Zhang et al.,
+ 2025) typically aggregates process rewards into a outcome-level score using the minimum value,
+min(r?, ::: , r2), and selects the best response based on this outcome-level score. This PRM-based
+approach outperforms majority voting and other reward model-based approaches.
+Although dense rewards support stable and effective training in traditional RL applications, such
+as games (Cheng et al., 2024a) and robotics (Cheng et al., 2024b), they struggle to effectively fine-
+ tune LLM for advanced reasoning. Guo et al. (2025) categorizes PRM as an unsuccessful attempt.
+Therefore, how to make PRMs as effective in training as they are in test-time scaling is an important
+topic that has not been studied extensively.
+3 PURE: Process Supervised Reinforcement Learning
+To effectively fine-tune LLMs using PRMs, we propose PURE: Process sUpervised Reinforcement
+ IEarning. PURE leverages a novel min-form formulation to quantify the credit assignment, inspired
+by the test-time application of PRM. In this section, we first detail the min-form credit assignment
+and analyze its effectiveness in § 3.1. Subsequently, we introduce an advantage estimator tailored for
+process rewards in  3.2.
+3.1  Min-form Credit Assignment
+Consider a prompt p and a LLM π parameterized by 0, generating a n-step response denoted as
+(@1, •*: , @n). At step t, LLM πe takes the prompt p and previous steps {@1, :': ,@t-1} as the input
+state st, where st = (p,@1, *: , @t-1). Then LLM generates step at, sampled as at ~ To(·Ist). A
+PRM RP emits a process reward r? = RP(st, at). Unlike traditional RL whose objective is the
+summation of discounted rewards , the usage of PRM in test-time scaling suggests that RL for
+reasoning tasks should optimize the following objective:
+maximize E[min(r²,·-: ,r2)]
+(2)
+where the expectation is over prompts and step-level actions. This objective implies: (i) Only the
+"worst"’ step that gets the minimum process reward determines the value of the entire response. (ii)

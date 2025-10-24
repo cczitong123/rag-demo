@@ -1,0 +1,102 @@
+ Nils Reimers and Iryna Gurevych. 2019. Sentence-bert:
+Yangzhen Wu, Zhiqing Sun, Shanda Li, Sean Welleck,
+ Sentence embeddings using siamese bert-networks.
+and Yiming Yang. 2024. Inference scaling laws:
+In Proceedings of the 2019 Conference on Empirical
+An empirical analysis of compute-optimal inference
+Methods in Natural Language Processing. Associa-
+for problem-solving with language models. arXiv
+ tion for Computational Linguistics.
+preprint arXiv:2408.00724.
+David Rein, Betty Li Hou, Asa Cooper Stickland, Jack-
+Yuxi Xie, Kenji Kawaguchi, Yiran Zhao, James Xu
+son Petty, Richard Yuanzhe Pang, Julien Dirani, Ju-
+Zhao, Min-Yen Kan, Junxian He, and Michael Xie.
+ 2024. Self-evaluation guided beam search for rea-
+lian Michael, and Samuel R Bowman. 2023. Gpqa: A
+graduate-level google-proof q&a benchmark. arXiv
+soning. Advances in Neural Information Processing
+preprint arXiv:2311.12022.
+Systems, 36.
+ Fangzhi Xu, Qiushi Sun, Kanzhi Cheng, Jun Liu,
+Charlie Snell, Jaehoon Lee, Kelvin Xu, and Aviral Ku-
+Yu Qiao, and Zhiyong Wu. 2024.
+Interactive
+ mar. 2024. Scaling llm test-time compute optimally
+evolution: A neural-symbolic self-training frame-
+can be more effective than scaling model parameters.
+work for large language models. arXiv preprint
+arXiv preprint arXiv:2408.03314.
+arXiv:2406.11736.
+Hanshi Sun, Momin Haider, Ruiqi Zhang, Huitao
+An Yang, Baosong Yang, Beichen Zhang, Binyuan Hui,
+ Yang, Jiahao Qiu, Ming Yin, Mengdi Wang, Peter
+ Bo Zheng, Bowen Yu, Chengyuan Li, Dayiheng Liu,
+ Bartlett, and Andrea Zanette. 2024. Fast best-of-n
+Fei Huang, Haoran Wei, et al. 2024. Qwen2. 5 tech-
+decoding via speculative rejection. arXiv preprint
+nical report. arXiv preprint arXiv:2412.15115.
+arXiv:2410.20290.
+Shunyu Yao, Dian Yu, Jeffrey Zhao, Izhak Shafran,
+Qiushi Sun, Zhangyue Yin, Xiang Li, Zhiyong Wu,
+Tom Griffiths, Yuan Cao, and Karthik Narasimhan.
+Xipeng Qiu, and Lingpeng Kong. 2023.(
+Corex:
+ 2024. Tree of thoughts: Deliberate problem solving
+ Pushing the boundaries of complex reasoning
+with large language models. Advances in Neural
+through multi-model collaboration. arXiv preprint
+Information Processing Systems, 36.
+arXiv:2310.00280.
+Weihao Yu, Zihang Jiang, Yanfei Dong, and Jiashi Feng.
+ 2020. Reclor: A reading comprehension dataset re-
+Gemini Team, Rohan Anil, Sebastian Borgeaud, Jean-
+quiring logical reasoning. In International Confer-
+Baptiste Alayrac, Jiahui Yu, Radu Soricut, Johan
+Schalkwyk, Andrew M Dai, Anja Hauth, Katie
+ence on Learning Representations.
+Milican, et al. 2023.
+Gemini:
+a family of
+Eric Zelikman, Georges Harik, Yijia Shao, Varuna
+highly capable multimodal models. arXiv preprint
+Jayasiri, Nick Haber, and Noah D Goodman. 2024.
+arXiv:2312.11805.
+Quiet-star: Language models can teach them-
+selves to think before speaking.
+arXiv preprint
+ Kimi Team, Angang Du, Bofei Gao, Bowei Xing.
+arXiv:2403.09629.
+Changjiu Jiang, Cheng Chen, Cheng Li, Chenjun
+Xiao, Chenzhuang Du, Chonghua Liao, et al. 2025.
+ Xiaoying Zhang, Baolin Peng, Ye Tian, Jingyan Zhou,
+ Kimi k1. 5: Scaling reinforcement learning with lms.
+Lifeng Jin, Linfeng Song, Haitao Mi, and Helen
+arXiv preprint arXiv:2501.12599.
+Meng. 2024. Self-alignment for factuality: Mitigat-
+ing hallucinations in llms via self-evaluation. arXiv
+Qwen Team. 2024. Qwq: Reflect deeply on the bound-
+preprint arXiv:2402.09267.
+ aries of the unknown.
+Haiteng Zhao, Chang Ma, Guoyin Wang, Jing Su,
+Peiyi Wang, Lei Li, Zhihong Shao, Runxin Xu, Damai
+Lingpeng Kong, Jingjing Xu, Zhi-Hong Deng, and
+ Dai, Yifei Li, Deli Chen, Yu Wu, and Zhifang Sui.
+Hongxia Yang. 2024. Empowering large language
+ 2024. Math-shepherd: Verify and reinforce llms step-
+ model agents through action learning. arXiv preprint
+by-step without human annotations. In Proceedings
+arXiv:2402.15809.
+of the 62nd Annual Meeting of the Association for
+ComputatDo NOT Think That Much for 2+3=? On
+the Overthinking of ol-Like LLMsional Linguistics
+(Volume 1: Long Papers), pages 9426-9439.
+Xuezhi Wang and Denny Zhou. 2024.
+Chain-of-
+thought reasoning without prompting. arXiv preprint
+arXiv:2402.10200.
+Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten
+ Bosma, Fei Xia, Ed Chi, Quoc V Le, Denny Zhou,
+ et al. 2022. Chain-of-thought prompting elicits rea-
+ soning in large language models. Advances in neural
+information processing systems, 35:24824-24837.

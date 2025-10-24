@@ -1,0 +1,49 @@
+Papers), ACL 2023, Toronto, Canada, July 9-14, 2023, pages 13484-13508. Association for
+Computational Linguistics, 2023.
+[34] Can Xu, Qingfeng Sun, Kai Zheng, Xiubo Geng, Pu Zhao, Jiazhan Feng, Chongyang Tao, and
+Daxin Jiang. Wizardlm: Empowering large language models to follow complex instructions.
+CoRR, abs/2304.12244, 2023.
+[35] Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik R. Narasimhan, and
+Yuan Cao. React: Synergizing reasoning and acting in language models. In The Eleventh
+International Conference on Learning Representations, ICLR 2023, Kigali, Rwanda, May 1-5,
+2023. OpenReview.net, 2023.
+[36] Xiao Liu, Hao Yu, Hanchen Zhang, Yifan Xu, Xuanyu Lei, Hanyu Lai, Yu Gu, Hangliang Ding,
+Kaiwen Men, Kejuan Yang, Shudan Zhang, Xiang Deng, Aohan Zeng, Zhengxiao Du, Chenhui
+Zhang, Sheng Shen, Tianjun Zhang, Yu Su, Huan Sun, Minlie Huang, Yuxiao Dong, and Jie
+Tang. Agentbench: Evaluating 1lms as agents. CoRR, abs/2308.03688, 2023.
+[37] Filippos Christianos, Georgios Papoudakis, Matthieu Zimmer, Thomas Coste, Zhihao Wu,
+Jingxuan Chen, Khyati Khandelwal, James Doran, Xidong Feng, Jiacheng Liu, Zheng Xiong.
+Yicheng Luo, Jianye Hao, Kun Shao, Haitham Bou-Ammar, and Jun Wang. Pangu-agent: A
+fine-tunable generalist agent with structured reasoning. CoRR, abs/2312.14878, 2023.
+[38] Aohan Zeng, Mingdao Liu, Rui Lu, Bowen Wang, Xiao Liu, Yuxiao Dong, and Jie Tang.
+Agenttuning: Enabling generalized agent abilities for llms. CoRR, abs/2310.12823, 2023.
+[39]  Richard S Sutton and Andrew G Barto. Reinforcement learning: An introduction. MIT press,
+2018.
+[40] Shengyi Huang, Rousslan Fernand Julien Dossa, Antonin Raffin, Anssi Kanervisto, and Weixun
+Wang. The 37 implementation details of proximal policy optimization. The ICLR Blog Track
+2023,2022.
+[41] Rui Zheng, Shihan Dou, Songyang Gao, Yuan Hua, Wei Shen, Binghai Wang, Yan Liu, Senjie
+Jin, Qin Liu, Yuhao Zhou, Limao Xiong, Lu Chen, Zhiheng Xi, Nuo Xu, Wenbin Lai, Minghao
+Zhu, Cheng Chang, Zhangyue Yin, Rongxiang Weng, Wensen Cheng, Haoran Huang, Tianxiang
+Sun, Hang Yan, Tao Gui, Qi Zhang, Xipeng Qiu, and Xuanjing Huang. Secrets of RLHF in
+large language models part I: PPO. CoRR, abs/2307.04964, 2023.
+[42] Zhiheng Xi, Wenxiang Chen, Boyang Hong, Senjie Jin, Rui Zheng, Wei He, Yiwen Ding.
+Shichun Liu, Xin Guo, Junzhe Wang, Honglin Guo, Wei Shen, Xiaoran Fan, Yuhao Zhou,
+Shihan Dou, Xiao Wang, Xinbo Zhang, Peng Sun, Tao Gui, Qi Zhang, and Xuanjing Huang
+Training large language models for reasoning through reverse curriculum reinforcement learning.
+CoRR, abs/2402.05808, 2024.
+[43]  Peter Dayan and Geoffrey E Hinton. Using expectation-maximization for reinforcement learning.
+Neural Computation, 9(2):271-278, 1997.
+[44]  Gerhard Neumann. Variational inference for policy search in changing situations. In Lise Getoor
+and Tobias Scheffer, editors, Proceedings of the 28th International Conference on Machine
+Learning, ICML 2011, Bellevue, Washington, USA, June 28 - July 2, 2011, pages 817-824.
+Omnipress, 2011.
+[45]  Konrad Rawlik, Marc Toussaint, and Sethu Vijayakumar. On stochastic optimal control and
+reinforcement learning by approximate inference (extended abstract). In Francesca Rossi, editor,
+IJCAI 2013, Proceedings of the 23rd International Joint Conference on Artificial Intelligence,
+Beijing, China, August 3-9, 2013, pages 3052-3056. IJCAI/AAAI, 2013.
+[46] Abbas Abdolmaleki, Jost Tobias Springenberg, Yuval Tassa, Rémi Munos, Nicolas Heess,
+and Martin A. Riedmiller. Maximum a posteriori policy optimisation. In 6th International
+Conference on Learning Representations, ICLR 2018, Vancouver, BC, Canada, April 30 - May
+3, 2018, Conference Track Proceedings. OpenReview.net, 2018.
+13

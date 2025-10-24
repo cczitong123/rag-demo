@@ -1,0 +1,38 @@
+Algorithm 1 Φ-Decoding
+Input: Input query c, LLM πg, step beam size M, number of rollouts on each beam N, minimum and
+maximum number of step foresight Tmin and Tmin, number of clusters K, early-stopping threshold 0.
+Output: Step sequence.
+for t = 1, 2,. .. , Tmax do
+> Step Rollout (In Parallel)
+for m = 1, ..., M do
+for n = 1, 2,.., N do
+(m,n),s（mn)~po（l,a(m)
+Sample single step a
+end for
+end for
+> In-Width Pruning (filter erroneous candidates)
+Derive mean μt and variance o² from these step confidence St
+Prune steps and keep the remaining ones fo foresight: S ← [a(m,n),μt - Ot ≤ s(m,n)
+ Step Foresight (In Parallel)
+for each a(m,n) in J; do
+end for
+> Step Value Esitimation (In Parallel)
+for i = 1,2,... ,|| do
+m, n ← the superscript of ith candidate in 
+Derive Aligmment vi clusering: (m.n) Cluster(fa(m.m)1)
+Combine Advantage and Alignment: R(x, a*
+(mm),a(m)Norm(A(m,m)+ Norm(C(m.m)
+W← exp
+end for
+≥ Sample M Steps
+for m = 1, 2, .., M do
+Sample without replace: i ~ Categorical( 
+[9
+=1
+Sampled step: a(m)  []
+end for
+≥ In-Depth Pruning (early-stop)
+ break if t ≥ Tmin and EarlyStop(o) is True;
+end for
+ Complete all candidates at the last foresight step and sample only one based on the R function.
+ Return Step sequence.

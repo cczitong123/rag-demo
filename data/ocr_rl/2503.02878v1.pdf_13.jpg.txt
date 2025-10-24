@@ -1,0 +1,48 @@
+Language Models can Self-Improve at State-Value Estimation for Better Search
+ WebShop Textual Representation
+[Back to Search] Page 1 (Total results: 50)
+[Next >]
+[B0972Q1T8T]
+Cosycost USB Microphone, Condenser Computer PC Gaming Microphone for PS4/5 Laptop Windows
+ Mac OS Android Phone, Noise Cancelling Instant Mute, Studio Mic for Voice, Music Recording.
+ Podcasting, Streaming
+$32.99
+[B09N3M6H2Z]
+Wired Stereo Headset Noise Cancelling Microphone with in-line Controls/Volume Controller, All-Day
+Comfort Design, Works for Playstation, Nintendo Switch, PC with USB Connection (HS-HP101UNCB K)
+$199.99
+[B072L2D6LY]
+Andrea Communications NC-255VM USB On-Ear Stereo USB Computer Headset with Noise-Canceling
+Microphone, in-Line Volume/Mute Controls, and Plug
+$34.59
+[B071H84LTJ]
+Andrea Communications NC-455VM USB Over-Ear Circumaural Stereo USB Computer Headset with
+ Noise-Canceling Microphone, in-Line Volume/Mute Controls, and Plug
+$49.24
+[B08GLJSWJ9]
+ Jiade USB Headset with Noise Canceling Microphone for CallCenter Skype Chat, Computer Phone
+Headset Voice Recognition Speech Dictation, PC Headphone with Mic Mute Volume Control Binaural
+Golden
+$9.99
+Figure 6. Example of s imple mode textual representation of the state with the WebShop benchmark.
+of these actions is difficult as they have no observation. Instead, we prompt the policy model to provide a rationale while
+generating possible actions. Also, note that we prompt the policy multiple times adding to the list of actions that are not
+allowed and removing from the list of actions that are allowed. This change to a “selection" policy enables action diversity
+which we find is otherwise low even with prompting the policy at high temperature. This change also likely explains why
+there is no statistically significant difference between using a gpt -3 . 5-t urbo and gpt -4 o policy in $4.1.
+ Likewise, the prompt used to evaluate states is presented in Figure 8. Note that this evaluation prompt is only used to prompt
+base models, STL value models are only prompted with the current trajectory. We note that the Likert scale used was crucial
+to obtaining consistent value outputs on which we could perform STL. For all value estimates (base model or fine-tuned),
+we prompt the value model 5 times and use the average score as the state value estimate. During the data generation phase,
+since we need a single rationale to fine-tune on which to construct the action-outcome rationale, we choose the rationale
+corresponding to the median of the 5 scores.
+B.3. Implementing STL
+ Unlike with math reasoning tasks, with web tasks, the position of an action in a trajectory may infuence its value. For
+instance, selecting a certain item I from search results early in the trajectory should have a higher value than selecting
+ I a second time in the same trajectory. To account for this difference, we train value models at each position (depth) in
+ the trajectory. Specifically, we limit trajectories to five steps and train four values models depths 1 to 4 only allowing a
+terminating BuY action on the final step.
+We also filter out malformed rationales from the training data. Specifically, we remove rationales that do not provide the
+ proper format e.g. it does not exactly contain scaffolding like "Thus the correctness score is".
+In total, including scaffolding, the generated self-improvement dataset consists of 1210448 tokens.
+14

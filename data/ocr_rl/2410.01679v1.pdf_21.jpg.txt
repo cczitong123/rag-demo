@@ -1,0 +1,76 @@
+RhoMath 1.1B - GSM8K
+RhoMath 1.1B - MATH
+0.55-
+0.21-
+0.20-
+0.50
+0.19-
+0.18
+0.45
+0.17-
+0.16
+Aoe.
+0.40
+0.15-
+0.6
+0.7
+0.8
+0.9
+0.2
+0.3
+0.4
+0.5
+1.6
+DeepSeekMath 7B - GSM8K
+DeepSeekMath 7B - MATH
+0.81
+0.78-
+0.44-
+0.75
+0.40-
+0.72
+0.36
+0.69
+0.32
+0.8
+0.9
+0.4
+0.5
+0.6
+0.7
+Train Accuracy
+MethodVinePPOpPODPO +
+RestEM
+Figure C.4: A scatter plot showing the relationship between achieved training accuracy and test ac-
+curacy at various checkpoints throughout training. This plot highlights the dynamics of overfitting
+and generalization across different methods. As we progress from no credit assignment to accurate
+ credit assignment—from RestEM to DPO+ , PPO, and finally VinePPO—generalization improves 
+and overfitting decreases. In other words, by treating the training dataset as a resource, VinePPO
+ achieves higher test accuracy per unit of training data consumed. Note that all these are fully trained.
+ Note that the training accuracy does not reach 100 percent due to several factors, including mecha-
+nisms like the KL penalty in DPO+, PPO, and VinePPO, the reset to the base model in RestEM, or
+the absence of any correct self-generated responses for certain questions.
+RestEM
+ To ensure fair comparison we equalize the number of sampled responses for training
+between our RestEM run and our PPO runs. T
+ Therefore, in each RestEM iteration we sample 8
+responses per prompt and train for 8 epochs on the correct responses. To enhance RestEM's perfor-
+ mance, we also conducted a sweep of other reasonable parameters(Table 2). This included increas-
+ing the number of samples to expand the training data and reducing the number of correct responses
+ per question to minimize overfitting.However, we observed no significant improvement .
+DPO+
+ (DPO-Positive) We adopted the same hyperparameters as those used by Setlur et al
+(2024). In addition, we conducted a search for the optimal value of β to see if using the same
+ β as in our PPO experiments would yield better performance than the values they recommended.
+To maintain a fair comparison, we ensured that the number of training samples in our DPO+ runs
+ matched those in our PPO run where we trained for eight epochs, with each epoch consisting of
+training on eight responses per question. To match this, we generated 64 pairs of positive and nega-
+tive responses given 64 self-generated responses from the base model. (Table 3)
+C.7 TRAIN VS. TEST DURING TRAINING
+When training on reasoning datasets, the training data can be viewed as a finite resource of learn-
+ing signals. Algorithms that exhaust this resource through memorization tend to generalize less
+effectively on the test set. As we move from RL-free methods or less accurate credit assignment
+ towards more accurate credit assignment, or full reinforcement learning—from RestEM to DPO,
+ PPO, and finally VinePPO—the model demonstrates higher test accuracy gains per unit of training
+data consumed. This trend is illustrated in Figure C.4.
+22

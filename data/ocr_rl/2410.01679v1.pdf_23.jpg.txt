@@ -1,0 +1,36 @@
+RhoMath 1.1B
+DeepSeekMath 7B
+80%
+52%
+Method
+89
+76%
+vinePPO
+PPO
+72%
+200
+400
+600
+200
+400
+600
+Training Step
+Figure D.5: Comparison of the training behavior between VinePPO and PPO. VinePPO demon-
+strates consistently higher accuracy throughout the training on the GSM8K dataset. Refer to Fig-
+ure 5 for MATH dataset.
+RhoMath 1.1B
+DeepSeekMath7B
+80%
+50%
+Method
+vinePPO
+45%
+=PPO
+KL[nelIref]
+Figure D.6: Task accuracy as a function of KL divergence during training on the GSM8K dataset.
+VinePPO significantly higher accuracy per KL. Refer to Figure 6 for MATH dataset.
+D.2 VALUE PREDICTION ANALYSIS
+In this section, we provide additional plots for value analysis. Specifically, Figures D.8 to D.11
+demonstrates these plots for on the MATH dataset, and Figures D.12 to D.15 on the GSM8K dataset.
+Furthermore, we present the prediction error per step in Figures D.16 to D.19.
+24

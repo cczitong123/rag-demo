@@ -1,0 +1,56 @@
+Summation-form credit assignment collapses training even at the beginning, while the min-
+form method significantly enhances training stability. As shown in Figure 2a, both PURE-PRM
+(sum-form) and PURE-PRM+VR (sum-form) experience collapse at step 25. At step 80, their average
+benchmark scores drop to around 30, which is much lower than the base model's score of 39.5. In
+contrast, the min-form methods remain stable over 200 steps, achieving average scores of 49.3 and
+53.3 for PURE-PRM (min-form) and PURE-PRM+VR (min-form), respectively.
+Dense rewards substantially improve learning efficiency compared to sparse rewards. Figure 2b
+shows the curves of accuracy on MATH-500 for 3 variants of our methods. We find that PRM-involved
+approaches takes around 30% of the training steps to achieve the same accuracy as PURE-VR.
+Reward hacking is inevitable when rely solely on PRM, though it can be delayed through
+algorithmic adjustments. While PURE-PRM (min-form) produces a well-tuned model, reward
+hacking still occurs at step 270, where verifiable rewards decrease sharply while process-aggregated
+outcome rewards increase in Figure 2a. This issue was observed in all experiments using the PURE-
+PRM method, indicating that reward hacking is a persistent challenge when relying solely on PRM
+and limits further progress. However, compared to sum-form credit assignment, min-form approaches
+ delays the onset of reward hacking significantly. Such reward hacking corresponds to the third case
+in  5.1, which is inevitable due to the current architecture of PRMs.
+Incorporating a few ground-truth signals can effectively reduce reward hacking. PURE-
+PRM+VR (min-form) uses a mixed dataset of 800 problems with GT answers and 7,200 open
+problems. Thus, during training, process rewards guide the RFT process primarily, while verifiable
+rewards serve as an auxiliary signal. As shown in Figure 2a, this approach achieves a stable training
+process similar to PURE-VR and attains the highest average benchmark score of 53.3. This suggests
+a practical solution to address reward hacking by including a small proportion (around 10%) of
+ ground-truth signals during the RFT stage.
+5Analysis
+5.1 Reward Hacking induced by PRM
+ In this section, we detail the reward hacking cases observed during training. We categorize these
+cases into the 3 types. Specific examples for each type are provided in Appendix C.
+Case 1: Only thinking, not solving. This behavior occurs when steps with certain patterns, such as
+thinking, are rewarded significantly more than others, and the inappropriate credit assignment further
+widen the gap in advantages between steps. As a result, the model learns to exploits these patterns to
+achieve higher scores. As shown in Figure 1, the sum-form credit assignment increases the likelihood
+of generating thinking steps while reducing that of incorrect solution steps, resulting in an armchair
+general. However, exploiting specific patterns is not always negative. For example, using patterns
+like backtracking and verification improves reasoning skills (Guo et al., 2025; Gandhi et al., 2025).
+ Case 2: Extremely few steps (1 step). This happens when an unsuitable advantage baseline is used.
+ In  3.2, we employ a token-level baseline for process rewards. An alternative approach is a step-level
+baseline, formulated as follows:
+—#
+r%+∑j一t
+Ait=r-
+K—1#
+(8)
+K-1
+##3
+where |y|s represents the number of steps of the k-th response within the group. The advantage
+baseline for process rewards in Eq. (8) means the average process reward of other responses in the
+group. However, we find the step-level baseline is biased against the number of steps. When the
+process-aggregated outcome reward are equal, response with more steps are penalized more heavily
+by the baseline, causing the model to favor responses with fewer steps. Eventually, the model learns
+to output only a single step with an excessively large number of tokens. This undermines the purpose
+ of PRM, which is to evaluate the process step by step.
+ Case 3: Extremely few steps (0 step). In this case, the model learns to output irrelevant responses
+such as “Thank you?", “Happy Birthday.", or even empty responses. Since PRM infers in a causal
+manner, it assigns high rewards to these meaningless steps, not realizing that no further content
+8

@@ -1,0 +1,65 @@
+GSM8K - RhoMath 1.1B - VinePPO
+MAE: 0.04
+1.00
+1.00
+1.00
+1.00
+0.75 -
+0.75
+0.75
+0.75
+0.50
+0.50
+0.50
+0.50
+0.25
+0.25
+0.25
+0.25
+0.00
+0.00
+0.00
+0.00
+0.00 0.25 0.50 0.75 1.00
+0.00 0.25 0.50 0.75 1.00
+0.00 0.25 0.50 0.751.00
+0.00 0.25 0.50 0.75 1.00
+a
+TrainingStep
+TrainingStep:480
+TrainingStep:640
+MAE
+00
+1.00
+1.00
+0.75
+0.75
+0.75
+0.75
+0.50
+0.50
+0.50
+0.50
+0.25 -
+0.25
+0.25
+0.25
+0.00
+2.0
+0.00
+0.00
+0.00 0.250.50 0.751.00
+0.00 0.25 0.50 0.751.00
+0.00 0.25 0.50 0.75 1.00
+Figure D.15: Distribution of predicted values for each state vs. ground truth (computed using 256
+MC samples) during training. MAE denotes the Mean Absolute Error (MAE).
+PO @Ste
+Reasoning Progress
+Figure D.16: Visualizing the Mean Absolute Error (MAE) of the value predictions in different point
+ of reasoning chain, plotted for DeepSeekMath 7B on MATH dataset.
+180
+0.03
+ReasoningProgress
+Figure D.17: Visualizing the Mean Absolute Error (MAE) of the value predictions in different point
+ of reasoning chain, plotted for DeepSeekMath 7B on GSM8K dataset.
+29

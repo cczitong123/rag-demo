@@ -1,0 +1,61 @@
+Enhancing Multi-Stcp Rcasoning
+Abilitics of Languagc
+Models through Direct Q-Function Optimization
+Kaixuan Ji*
+Guanlin Liu*
+Ning Dai
+University of California, Los Angeles
+ByteDance
+Oregon State University
+kaixuanji@cs.ucla.edu
+guanlin.liu@bytedance.com
+dain@oregonstate.edu
+5
+2
+20
+Qingping Yang
+ Renjie Zheng
+ Zheng Wu
+ByteDance
+ ByteDance
+ByteDance
+qingping95@gmail.com
+renjie.zheng@bytedance.com
+zheng.wu1@bytedance.com
+二
+Chen Dun
+Quanquan Gu
+Lin Yan
+ByteDance
+University of California, Los Angeles
+ByteDance
+chen.dun@bytedance.com
+qgu@cs.ucla.edu
+neil@bytedance.com
+2
+Abstract
+V
+Reinforcement Learning (RL) plays a crucial role in aligning large language models (LLMs)
+with human preferences and improving their ability to perform complex tasks. However, current
+3
+approaches either require significant computational resources due to the use of multiple models
+and extensive online sampling for training (e.g., PPO) or are framed as bandit problems (e.g.,
+DPO, DRO), which often struggle with multi-step reasoning tasks, such as math problem solving
+0
+and complex reasoning that involve long chains of thought. To overcome these limitations, we
+introduce Direct Q-function Optimization (DQO), which formulates the response generation
+ process as a Markov Decision Process (MDP) and utilizes the soft actor-critic (SAC) framework
+2.
+V
+to optimize a Q-function directly parameterized by the language model. The MDP formulation
+of DQO offers structural advantages over bandit-based methods, enabling more effective process
+supervision. Experimental results on two math problem-solving datasets, GSM8K and MATH,
+demonstrate that DQO outperforms previous methods, establishing it as a promising offline
+reinforcement learning approach for aligning language models.
+Introduction
+1
+ Large language models (LLMs) have shown remarkable performances and potentials of a wide range
+of tasks including dialog generation (Han et al., 2024), general question answering (Alawwad et al.,
+2024), code generation (Jimenez et al., 2023; Chen et al., 2024b), agents (Wang et al., 2024b) and
+math problem solving (Yu et al., 2024; Shao et al., 2024). To ensure good performance, one of the
+*Equal Contribution

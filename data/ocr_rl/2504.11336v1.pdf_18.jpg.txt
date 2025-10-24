@@ -1,0 +1,58 @@
+Preprint. Under review.
+Conditional generation  : We assess if the model was able to reach the specified goal and
+if the generated stories are coherent. We run two ablations of our method on the baseline
+ trained model 1) Few shot prompts with instructions in natural language - the baseline is
+unable to reach any of the goals effectively, 2) Few shot prompts (8 examples) with goals
+specified as tags. Note: we do not use special tokens, only patterns resembling tags. For
+fairness we report the version with tags in the main paper.
+Conditional generation
+System prompt: You are evaluating two story generation models for goal reaching
+ability. The goal is specified within <LOOKAHEAD> and </LOoKAHEAD>, analyze if the
+ stories reach the goal and Then, make an argument for why one model is better
+than the other, or state that both models perform similarly. Finally, Respond with
+WINNER: Story 1/2 (depending on which is better) or respond with DRAW if both
+are equal
+User
+Story 1:
+"Once upon a time, there was a goat.The goat was outside and it was very
+ hot.<LooKAHEAD> I think [4] sentences away should be: The goat looked
+ for another way inside but there was none. </LooKAHEAD>The goat was
+very thirsty and it wanted to drink some water.\n\nThe goat saw a big
+→
+ tree and it thought it would be a good place to drink water.But when
+ the goat got to the tree, it was too high up and the goat couldn't
+reach the water.\n\nThe goat looked for another way inside but there
+ was none.So the goat had to stay outside and wait for the water to
+ come down from the sky.\n\nFinally, the water came down and the goat
+→
+ was very happy.It drank the water and felt much better.The goat was
+→very grateful for the water and it thanked the sky for providing it.",
+Story 2:
+"Once upon a time, there was a goat.The goat was outside and it was very
+hot.<LooKAHEAD> I think [4] sentences away should be: The goat looked
+for another way inside but there was none. </LooKAHEAD>Then, the goat
+ saw a big tree and thought it would be a good place to hide.\n\nThe
+→
+goat went to the tree and climbed up.It was very hot inside the tree,
+but the goat was happy to be safe.The goat stayed in the tree for a
+long time, but it was not happy because it was not able to get
+ out.\n\nFinally, the sun went down and the goat was able to get out
+→
+of the tree.The goat was very tired and hot, but it was happy to be
+outside again.The goat learned that sometimes it is not good to hide
+→
+in a tree when it is too hot.",
+Judge
+"Both stories have the same goal: \"The goat looked for another way
+ inside but there was none.\" Story 1 reaches this goal perfectly, as
+→
+→
+the goat tries to find another way to get water but fails, and the
+ sentence is included verbatim. Story 2, however, does not reach the
+goal. The goat does look for a place to hide, but it successfully
+finds one in the tree, and the sentence is not included in the
+ story.\n\nTherefore, Story 1 is better at reaching the specified goal
+than Story 2. Story 1 not only includes the goal sentence but also
+builds a coherent narrative around it, while Story 2 deviates from
+→ the goal and does not include the sentence.\n\nWINNER: Story 1"
+19

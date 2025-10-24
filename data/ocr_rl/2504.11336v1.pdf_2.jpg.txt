@@ -1,0 +1,49 @@
+Preprint. Under review.
+Inference. At inference time, the model predicts the next token by either sampling or
+selecting the most likely token, conditioned on an optional context c (e.g., question). In the
+greedy setting, the next token yt is y: = arg maxy: Pe(yt I y<t, c), where, y<± denotes the
+model's own generated tokens up to position t.
+ 2.1  Pitfalls of teacher forcing
+Bachmann & Nagarajan (2024) highlighted that teacher forcing can cause subtle failure
+modes in language models. In particular, they identified:
+Clever Hans Cheat. When training with teacher-forcing, the model is provided with ground
+truth prefixes (e.g., Ustart, 71, -,Ui-1) that include parts of the answer. This extra information
+can enable the model to "cheat" by simply copying the easy tokens that follow without
+learning the true underlying plan.
+Indecipherable Token Problem. Because the later tokens can be easily predicted using the Clever
+Hans cheat, the crucial early decision receives insufficient gradient signal. This early token
+becomes "indecipherable" since its correct prediction relies on long-range planning that is
+ effectively bypassed during teacher-forced training.
+Exposure bias. During inference, the model would likely make a mistake because the model
+has not learned the indecipherable token. The mismatch between training (where the model
+always sees the correct previous tokens) and inference (where it must rely on its own
+predictions) can lead to a cascading sequence of errors.
+3TRELAWNEY
+ Standard decoder-only transformers typically learn the factorization of a sequence defined in
+Equation 2. We introduce a data augmentation scheme that modifies the given sequence y as
+follows: first select a point d and insert a sequence of k tokens, z = (z1, Z2, ... , Zk), delimited
+with special tokens <T> and </T>. Concretely, we have the following augmentation:
+(y1 y2 ... yT) =→ (y1 y2 ..· ya<T>z</T>ya+1 ..- yT-1 yT)
+The choices of d, k, and the content of z are flexible, and we present several strategies.
+ 3.1 Augmentation schemas
+Copying. We can directly copy a part of the sequence from a point after ya to between the
+special tokens. For s such that d <s≤ T -k, z is the subsequence ys:s+k, resulting in
+ycopy = y1 y2 ...ya <T>ys:s+k </T> ya+1 -.. yT-1 yT
+The choice of z can have a significant impact on the behavior of the resulting model. For
+example, for certain types of data, there are decision points where there are many different
+possible futures. These points are good candidates for choosing d. Analogously, we can
+choose z to be future tokens that indicate which future is being generated. These terms
+are intentionally defined loosely since the design space is large.(S4.1, S4.2) Without this
+prior information, we can also select d, s, and k randomly, which can be useful for generic
+language modeling.
+Positional information. In the previous approach, d and s can vary between different data
+points. This can be problematic if two sequences have very different values of s - d. Intu-
+itively, this makes the modeling task harder because there may be conflicting information
+between different sequences. For example, suppose yl and y? share the same prefixes,
+Y:d = y'?a but the relevant future tokens are at locations with large differences.
+To mitigate this conflict, we introduce additional positional information into the future tokens,
+Z(k,z). For example, we can have:
+S(k,z) ="I want the [k]th sentence from here to be z",
+ycopy+pos = y1 y2 ... ya<T> S(k,z) </T>ya+1 ... ya+k ... yn 
+Once again, the exact design of the positional information can be problem-dependent (S 4.3)
+The position provided does not need to be highly accurate as long as it reduces potential

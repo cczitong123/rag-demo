@@ -1,0 +1,66 @@
+RhoMath 1.1B
+DeepSeekMath 7B
+240
+↑
+Method
+vinePPO
+20%
+PPO
+369
+2%
+32%
+200
+400
+600
+800
+1000
+200
+400
+600
+800
+1000
+Training Step
+Figure 5: Comparison of the training behavior between VinePPO and PPO. VinePPO demonstrates
+consistently higher accuracy (as measured on the test set of MATH dataset) throughout the training.
+Refer to Appendix D for more detailed plots.
+elaborate in Section 7, value networks are often inaccurate and result in biased value computation.
+ Fortunately, the language environment as an MDP (Section 3) offers a useful property that allows for
+unbiased estimation of V(st). Since states are simply concatenated tokens, we can prompt the lan-
+ guage model To to generate continuations from any intermediate state. This fexibility allows us to
+explore alternative future paths from arbitrary points in a generation Moreover, recent advancements
+in LLM inference engines (Kwon et al., 2023; Zheng et al., 2024) have dramatically increased the
+speed of on-the-fly response generation?. This computational efficiency makes it feasible to conduct
+fast environment simulation, opening up unique opportunities for RL training of LLMs. VinePPO
+uses this property and estimates advantage via MC sampling. It only modifies the way advantages
+are estimated, leaving the rest of the standard PPO pipeline intact (Figure 2).
+We start by estimating the true value V(st ). Instead of relying on a value network, for any intermedi-
+ate state st, we sample K independent trajectories 7*'s. The average return across these trajectories
+serves as the value estimate:
+K
+VMC(st) :
+ R(tk), where T',...,TK ~ To(- I st).
+(5)
+K4
+-1
+This is a MC estimate of V(st) = E [R() | so = st] . Note that these trajectories are not trained on.
+Once the value VMc(st) is computed, we estimate the advantages of each action using Equation 3:
+AMC(St,at) := r(St,at) + VmC(St+1) -VMc(st)
+(6)
+For any K ≥ 1, the policy gradient computed using the advantage estimator Amc is an unbiased
+estimate of the gradient of expected return gog. To enhance the effciency of AMc, we group states
+within a reasoning step and compute a single advantage, which is assigned to all tokens in that step
+(examples in Appendix B). This trades off granularity for efficiency, allowing finer resolution with
+more compute, or coarser estimates with limited resources. The parameter K also offers another
+trade-off between computational cost (i.e. more MC samples per state) and the variance of the
+estimator. As shown in Section 6.1, even K = 1 performs well.
+In essence, VinePPO is a straightforward modification to the PPO pipeline, altering only the advan-
+tage computation. This minimal adjustment allows us to leverage PPO's benefits while enabling a
+systematic evaluation of the effect of unbiased advantage estimation and improved credit assign-
+ment. In the following sections, we compare various aspects such as task performance, computa-
+tional efficiency, KL divergence, and robustness to shed light on the nature of these approaches.
+5
+EXPERIMENTAL SETUP
+ Datasets and Pretrained LLMs We conduct our experiments using LLMs that show strong per-
+formance on mathematical reasoning: DeepSeekMath 7B (Shao et al., 2024) and RhoMath 1.1B
+up to 5K tokens/second on a single Nvidia A100 GPU for a 7B LLM loaded in bfloat16.
+6

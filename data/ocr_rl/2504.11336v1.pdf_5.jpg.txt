@@ -1,0 +1,55 @@
+Preprint. Under review.
+Training. Data for all experiments are generated programmatically using the official imple-
+mentation?. Although we use pretrained models, each node remains a single token in the
+tokenizer. All models are trained on 200, 000 examples as described in Appendix A.2. We
+follow standard teacher forcing training with two variants of augmentation schemas.
+TRELAWNEY-fixed: In a single training run, the choice of z is fixed across all examples.
+Specifically, z is chosen as a contiguous sequence of 1 to 4 nodes with a fixed start and end
+point across all sequences in the dataset (Figure 2).
+TRELAWNEY-random: z can vary between examples. We randomly select any contiguous
+subsequence of the path after v1 to serve as z in ycopy. We do not include v1 (the hard node)
+ as part of z (Figure 2). Without fixed positional information, the model learns to generate its
+ own goals of varying lengths. We observe that this variant is successful in solving longer
+planning problems.
+Evaluation. We evaluate the models on 5,000 held-out examples for each graph, reporting
+the accuracy of the generated path compared to the ground truth. For the next-token predic-
+tion baseline, we evaluate the model using standard autoregressive generation. For models
+trained with TRELAWNEY, we assess both standard autoregressive and <T>-generation. In
+the conditional setting, the model uses either model-generated z's as goals or user-provided
+ground truth "future goals" as hints. Standard autoregressive generation allows us to test
+whether TRELAWNEY improves regular generation. <T>-generation demonstrates whether
+the model has learned to generate plausible future goals and use these goals for better
+planning. By providing intermediate hints, we evaluate if the model can leverage these cues
+to solve the larger planning problems.
+Results. On shorter graphs G(2, 5), G(5, 5), G(10,5), G(20, 5), training with TRELAWNEY
+improves autoregressive generation at no additional cost, suggesting that the model implic-
+itly learns to plan better (possibly due to pre-caching or breadcrumbs proposed by Wu et al.)
+and can generate long-term goals. For longer graphs G(2, 10), the TRELAWNEY-random
+variant can complete the task when the model is used to generate its own subgoal sequence
+z, indicating that model-generated goals can improve planning. TRELAWNEY-random is
+notably more performant on graphs with longer paths when compared to TRELAWNEY-
+fixed, We hypothesize that the random variant's flexibility in future goal selection has a
+regularizing effect that allows the model to learn better representations, but leave further in-
+vestigation to future work. Both variants of TRELAWNEY succeed when user-provided goal
+sequences are provided, showing that explicit goal hints allow for better controllability.(See:
+Table 1) Further, ablations conducted on larger models (See A.4) show that the ability to
+plan for future tokens improves with increase in model capacity.
+4.2Algorithmic Reasoning
+CLRS-Text (Markeeva et al., 2024) is a benchmark of algorithmic reasoning. The input is
+the algorithm name, followed by a step-by-step reasoning trace and the final answer. We
+pick a representative example from algorithms that require backtracking, i.e., tasks that
+benefit from information of future states. We choose strongly-connected-components, a
+step-by-step sequential prediction task where each step is longer than one token, and report
+results on it. The trace contains the execution of Tarjan's algorithm (Tarjan, 1972), which
+computes strongly connected components in linear time by performing a depth-first search
+that tracks low-link values and uses a stack to detect cycles.
+Dataset and Augmentation Schema. In each example y = (p. c) of the strongly-connected-
+components subset, the prefix p is given by the adjacency matrix of the initial graph. The
+completion c is graph execution traces of the algorithm followed by the final answer, i.e.,
+= Adj(G) = and c = t1, t2 .. . tn|F where t; is the state of the graphical trace and F is the
+P
+final answer. Our augmentation schema y => ycopy for this task is as follows:
+y = algo: Adj(G) = t1,t2,...,tn|F
+ycopy = algo: Adij(G) = t1,<T> z</T> t2,..., tnF
+2https://github.com/gregorbachmann/Next-Token-Failures
+3https://huggingface.com/datasets/tomg-group-umd/CLRs-Text-train

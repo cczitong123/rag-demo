@@ -1,0 +1,121 @@
+Language Models can Self-Improve at State-Value Estimation for Better Search
+Performance on Seen Tasks
+Table 3. Ablation study on WebShop of the impact of fine-tuning
+0.90-
+with different combinations of information from lookahead namely
+0.80
+lookahead values (LV), textual representation of the next best 
+action and successor state (TR), and the value rationale for the
+0.70
+successor state (R). The underlined results are from the base model
+0.60
+ before any fine-tuning.
+0.50-
+gpt-4o value model
+ STL Ilama-3.1-8b-instruct value model
+Fine-tuning Data Setup
+Score ↑
+SR(%)↑
+0.40
+True Oracle Value
+llama-3.1-8b-instruct
+70.4
+30.0
+0
+3
+4
++ LV
+70.9
+34.0
+ Performance on Unseen Tasks
+0.80-
++ LV + TR
+74.4
+32.0
+0.70-
++ LV + TR + R (STL)
+76.4
+42.0
+0.60
+0.50
+0.40
+regressing solely on lookahead values and also incorporating
+8 0.30
+ state transitions from lookahead does improve performance
+0.20
+relative to the base model. However, learning from the
+value rationale of the successor state, as done in STL, yields
+large improvements in success rate over these other settings.
+Self-Taught Lookahead Iteration
+These results substantiate the claims made in §3 about the
+Figure 2. Breadth-first search performance on Game-of-24 task
+necessity of learning from action-outcome rationales, a key
+On sets of tasks both seen and unseen during the self-improvement.
+difference between STL and both classical RL (Gordon,
+1999) and other LLM tree search works (Feng et al., 2023;
+Zhang et al., 2024a) which fine-tune an LLM value model
+ one baseline uses the same LLM as the policy (gpt -4o)
+ on numerical values only.
+as the value model. Inspired by Chen et al. (2024), we
+also include a baseline with an algorithmic oracle evaluator.
+4.2. Math Reasoning
+ Specifically, the oracle runs a simple recursive algorithm
+to verify whether the current state (set of numbers) can be
+We also study the performance of self-taught lookahead
+combined to reach 24. Search performance with this oracle
+ on math reasoning through the Game-of-24 task where
+value gives us an upper bound on possible performance
+inputs consist of four integers between 1 and 13, and the goal
+is to construct a mathematical expression with the numbers
+improvements due to improving the value function with a
+ static policy.
+to obtain 24. Performance on the Game-of-2 4 task has
+ shown to benefit from tree search in previous works ( Yao
+et al., 2024; Gandhi et al., 2024).
+Results and discussion. Figure 2 shows the performance
+of self-taught lookahead and the two baselines of two sets
+Self-taught lookahead for math reasoning. For the
+of 48 tasks. The first set includes tasks encountered dur-
+Game-of-24 task, we generate data using breadth-first
+ing self-taught lookahead, comprising four sets of 12 tasks
+search (BFS) rather than MCTS to be consistent with the
+ original Tree-of-Thoughts approach. We use a gpt -4o pol-
+sampled from those observed in each iteration. The sec-
+ond set consists of more challenging tasks (determined by
+icy and a llama-3.1-8b-instruct base value func-
+lower human solve percentages) that were not seen during
+tion in the first iteration. As described in §3, we replace this
+self-taught lookahead.
+ base value function with a trained model in each subsequent
+iteration. Self-taught lookahead is run for four iterations
+On
+both
+evaluation
+sets,
+BFS
+with
+a
+STL
+with 25 tasks used during each iteration. Note that in this
+llama-3.1-8b-instruct 
+value
+ model
+ matches
+case, we do not have explicit environment observations, but
+or outperforms BFS with a gpt -4 o value model. However,
+instead use the policy's arithmetic while combining two
+self-taught lookahead's performance on seen tasks mono-
+numbers as a pseudo-observation. See Appendix C for
+tonically increases for the first three iterations, while its
+further implementation details.
+ performance on unseen tasks decreases before increasing in
+later iterations. This phenomenon is likely due to the base
+Baselines.
+ We compare the performance of value models
+value model generalizing better than self-improved models
+learned via self-taught lookahead with BFS baselines that
+in the earlier iterations which have seen too few examples
+use the same gpt -4o policy but with varied value models.
+and have not received signal from more accurate LLM
+From the original setting proposed by Yao et al. (2024),
+values of terminal states during lookahead and fine-tuning.

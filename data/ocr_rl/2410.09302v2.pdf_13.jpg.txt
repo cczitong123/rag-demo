@@ -1,0 +1,35 @@
+of the tokenizers. We set the sampling parameters to top-p=0.9, top-k=16, threshold=0.01
+and temerature=0.9. We then follow the evaluation process and score each generated response.
+The distribution of then amount of positive and negative responses of each problem are shown in
+Figure 2. We also count the length distribution of all responses and all correct responses, which
+are shown in Figure 3. We then construct our trainset with these annotated responses. For reject
+sampling, we collect all correct responses as the training target. For DPO, we first pair up all
+positive and negative responses and then randomly sample all possible pairs to make the size of the
+DPO training dataset approximately half of DQO, which means that the dataset contains a similar
+number of trajectories. The size of training datasets are summarized in Table 8.
+User: Natalia sold clips to 48 of her friends in April, and then she sold half as many clips in May. How many clips did Natalia sell
+altogether in April and May?
+Please reason step by step, and produce a final answer following 4 #, like #### 0.
+Assistant: Natalia sold 48/2 = <<48/2=24>>24 clips in May. Natalia sold 48+24 = <<48+24=72>>72 clips altogether in April and
+May.##72
+User: If $f(x) = \frac(3x-2) [x-2}$, what is the value of $f(-2) +f(-1)+f(0)$? Express your answer as a common fraction.
+Please reason step by step, and put your final answer within \boxed[}
+Assistant: $f(-2)+f(-1)+f(0)=\frac{3(-2)-2}{-2-2}+\frac{3(-1)-2}{-1-2}+\frac{3(0)-2}{0-2}=\frac[-8}{-4}+\frac{-5}{-3}+
+\frac{-2}{-2}=2+\frac[5}{3}+1=\boxed{\frac{14}{3}1$
+User: Let $x$ , $y$ and $z$ all exceed $1$ and let $w$ be a positive number such that $\log_xw=24$ , $\log-y w = 40$ and $
+\1og_ {xyz}w=12$ . Find $\log_zw$
+Assistant: To solve the problem, we need to find \(\log_z w\) given the following conditions .. The value of \(\log_z w\) is \
+(boxed160}1)
+Figure 1: Examples of prompting LLMs with math problems from different dataset. The problems,
+wrapping in the employed prompt template, from top to bottom, are from GSM8K, MATH and
+Numina respectively. Here texts in black is the prompt we feed to LLM and texts in light blue are
+sample answers.
+Process Score Construction  We consider using an empirical passing rate to estimate the
+quality of a given response prefix. Specifically, given a prompt string x, for each failed response y,
+we first split the response into several segments y[O : n], where n is the number of segments and we
+use y[O : i] to denote the concatenation of first i segments. Beginning from i = n - 1, we randomly
+sample 20 trajectories given prefix contat(c, y[0 : i]). If there is at least one correct completion, we
+assume that the reasoning process in y[O : i] is correct and all the process rewards for the previous
+step will be set to 1/n. We combine these process reward scores with the original rewards. We also
+refer the readers to Figure 4 for a visual illustration.
+14

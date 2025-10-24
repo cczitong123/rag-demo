@@ -1,0 +1,52 @@
+Guo et al., 2025), causing unintended optimization toward higher rewards. Recent studies (Yuan
+et al., 2024; Cui et al., 2025) have explored implicit PRMs for fine-tuning LLMs, which resembles
+DPO-style reward formulation (Rafailov et al., 2023), but these still heavily relies on ground-truth
+verifiable rewards to provide training signals for the system. The question of what causes reward
+hacking in PRM-based RFT and how to address it effectively has not been explored widely.
+To answer this question, we examine the usage of PRM in test-time scaling and identify a mismatch
+between test-time and training-time objectives. Thus in this paper, we propose PURE: Process
+sUpervised Reinforcement IEarning, which introduces a min-form credit assignment method to
+align these objectives. Through analysis and experiments, we find that the canonical formulation of
+credit assignment in RL, named summation-form credit assignment that defines value as cumulative
+gamma-decayed future rewards, easily induces LLMs to hack high-reward steps and collapse training.
+Instead, we use the minimum future reward to quantify credit assignment, which constrains the value
+function's range and assigns advantages more reasonably to stabilize RL training (see the analysis in
+ 3.1). PURE offers several benefits: (1) it is simple to implement, requiring only a transformation of
+process rewards without additional code changes; (2) it achieves comparable or better performance in
+PRM-based RFT compared to recent R1-replication studies with around 3× efficiency gains; and
+(3) it supports the integration of both dense process rewards and sparse verifiable rewards. When
+combining both reward types in the PURE framework, we find that the auxiliary of few ground-truth
+signals further mitigates reward hacking caused by PRM.
+ In experiments, we first train a PRM using the PRM800K dataset (Lightman et al., 2023), a human-
+annotated dataset that evaluates the correctness of each reasoning step. Then we apply PURE
+framework to 3 models: Qwen2.5-7B, Qwen2.5-Math-7B, and Qwen2.5-Math-1.5B, using 3 reward
+configurations: only verifiable rewards, only PRM-generated process rewards, and a combination of
+both. This comprehensive setup allows us to compare PRM-based and verifiable reward-based RFT
+approaches. We also compare sum-form and min-form credit assignment methods when enabling
+ PRMs and find that the former even collapses training at the beginning. In the discussion, we
+summarize observed reward hacking cases and analyze the causes of training collapse. Our key
+findings are outlined below.
+ 1. Summation-form credit assignment easily induces LLMs to hack high-reward steps, leading
+ to LLMs that prioritize thinking over problem-solving. Our min-form credit assignment
+avoids such reward hacking. ( 3.1)
+ 2. PRM-based RFT achieves performance comparable to the verifiable reward-based approach
+with around 3 X efficiency gains if using our min-form credit assignment; otherwise, the
+training collapses even at the beginning! (§ 4.3)
+ 3. The auxiliary of few ground-truth signals further mitigates PRM-induced reward hacking.
+achieving 82.5% accuracy on AMC23 and 53.3% average accuracy across MATH-500,
+Minerva Math, Olympiad Bench, AIME24, and AMC23 when using Qwen2.5-Math-7B as
+the base model. (8 4.3)
+4. We identify 3 types of PRM-induced reward hacking: (1) only thinking, not solving, (2)
+extremely few steps (1 step), (3) extremely few steps (0 step). We analyze causes, show
+examples, and provide solutions for each. (§ 5.1)
+ 5. Long, highly repetitive samples that the verifier ruled correct cause training to collapse.
+ These pseudo-positive samples, undetected by verifiers, provide numerous incorrect signals
+and collapse training all of a sudden (within 5 gradient steps). (§ 5.2)
+2Preliminaries
+ 2.1  Credit Assignment Problem in Reinforcement Learning
+Minsky (2007) described the credit assignment problem as "how to distribute the credit of success
+among the multitude of decisions involved". In other words, credit assignment is the problem of
+estimating the inftuence of an action over an outcome from experience. Various assignment functions
+have been proposed to quantify the influence of actions (Pignatelli et al., 2023). Here, we adopt the
+state-action value as the assignment function to detail the problem.
+2

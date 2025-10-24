@@ -1,0 +1,97 @@
+Table 1: Summary of PPO hyperparamters used in the experiments.
+Parameter
+Value
+TRAINING
+Optimizer
+AdamW
+Adam Parameters (β1, βB2)
+(0.9, 0.999)
+Learning rate
+1 x 10-6
+Weight Decay
+0.0
+Max Global Gradient Norm for Clipping
+1.0
+Learning Rate Scheduler
+ Polynomial
+Warm Up
+3% of training steps
+# Train Steps For MATH dataset
+1000 steps (around 8 dataset epochs)
+# Train Steps For GSM8K dataset
+650 steps (around 8 dataset epochs)
+GENERAL
+Maximum Response Length
+1024 tokens
+Maximum Sequence Length for RhoMath 1.1B
+ 2048 tokens
+ Maximum Sequence Length for DeepSeekMath 7B
+ 2500 tokens
+PPO
+# Responses per Prompt
+8
+Search Space: {8, 16,32}
+# Episodes per PPO Step
+512
+Search Space: {256, 512}
+# Prompts per PPO Step
+512/8 = 64
+Mini-batch Size
+64
+# Inner epochs per PPO Step
+2
+Search Space: {1,2}
+Sampling Temperature
+0.6
+Search Space: {0.6, 0.8, 1.0}
+Discount Factor 
+1.0
+GAE Parameter 入
+1.0
+Search Space: [0.95
+-1.0
+KL Penalty Coefficient β
+1e-4
+Search Space: {1e-1, le-2, 3e-3, 1e-4}
+ Policy Clipping Parameter e
+0.2
+Value Clipping Parameter e'
+0.2
+Table 2: Summary of RestEM hyperparamters used in the experiments.
+Parameter
+Value
+TRAINING
+Optimizer
+AdamW
+Adam Parameters (β1, β2)
+(0.9, 0.999)
+Learning rate
+1 x 10-6
+Weight Decay
+0.0
+Max Global Gradient Norm for Clipping
+1.0
+Learning Rate Scheduler
+ Polynomial
+Warm Up
+ 3% of training steps
+RESTEM
+# iterations
+10
+# Sampled Responses per Prompt
+Search Space: {8, 32}
+Sampling Temperature
+0.6
+Search Space: {0.6, 0.8, 1.0}
+Checkpoints every # iteration
+ 500 step
+Checkpoint Selection
+until validation improves
+ Search Space: {until validation improves, best validation}
+ model responses is straightforward, as the final answer is typically an integer, marked by #### in
+the solution.
+C.2
+PPO IMPLEMENTATION
+ To ensure our PPO implementation is robust, and our evaluation reflects its full potential, we have
+ applied a set of well-established techniques and best practices from the literature (Huang et al., 2024;
+18

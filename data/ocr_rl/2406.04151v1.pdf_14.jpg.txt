@@ -1,0 +1,44 @@
+[60] Baian Chen, Chang Shu, Ehsan Shareghi, Nigel Collier, Karthik Narasimhan, and Shunyu Yao.
+Fireact: Toward language agent fine-tuning. CoRR, abs/2310.05915, 2023.
+[61] Xuhui Zhou, Hao Zhu, Leena Mathur, Ruohong Zhang, Haofei Yu, Zhengyang Qi, Louis-
+Philippe Morency, Yonatan Bisk, Daniel Fried, Graham Neubig, and Maarten Sap. SOTOPIA:
+interactive evaluation for social intelligence in language agents. CoRR, abs/2310.11667, 2023.
+[62] Zhiwei Liu, Weiran Yao, Jianguo Zhang, Le Xue, Shelby Heinecke, Rithesh Murthy, Yihao
+Feng, Zeyuan Chen, Juan Carlos Niebles, Devansh Arpit, Ran Xu, Phil Mui, Huan Wang:
+Caiming Xiong, and Silvio Savarese. BOLAA: benchmarking and orchestrating llm-augmented
+autonomous agents. CoRR, abs/2308.05960, 2023.
+[63] Marwa Abdulhai, Isadora White, Charlie Snell, Charles Sun, Joey Hong, Yuexiang Zhai, Kelvin
+Xu, and Sergey Levine. LMRL gym: Benchmarks for multi-turn reinforcement learning with
+language models. CoRR, abs/2311.18232, 2023.
+[64] Amanda Askell, Yuntao Bai, Anna Chen, Dawn Drain, Deep Ganguli, Tom Henighan, Andy
+Jones, Nicholas Joseph, Benjamin Mann, Nova DasSarma, Nelson Elhage, Zac Hatfield-Dodds,
+Danny Hernandez, Jackson Kernion, Kamal Ndousse, Catherine Olsson, Dario Amodei, Tom B.
+ Brown, Jack Clark, Sam McCandlish, Chris Olah, and Jared Kaplan. A general language
+assistant as a laboratory for alignment. CoRR, abs/2112.00861, 2021.
+[65] Yuntao Bai, Andy Jones, Kamal Ndousse, Amanda Askell, Anna Chen, Nova DasSarma,
+Dawn Drain, Stanislav Fort, Deep Ganguli, Tom Henighan, Nicholas Joseph, Saurav Kadavath,
+Jackson Kernion, Tom Conerly, Sheer El Showk, Nelson Elhage, Zac Hatfield-Dodds, Danny
+Hernandez, Tristan Hume, Scott Johnston, Shauna Kravec, Liane Lovitt, Neel Nanda, Catherine
+Olsson, Dario Amodei, Tom B. Brown, Jack Clark, Sam McCandlish, Chris Olah, Benjamin
+Mann, and Jared Kaplan. Training a helpful and harmless assistant with reinforcement learning
+from human feedback. CoRR, abs/2204.05862, 2022.
+[66] Binghai Wang, Rui Zheng, Lu Chen, Yan Liu, Shihan Dou, Caishuang Huang, Wei Shen, Senjie
+Jin, Enyu Zhou, Chenyu Shi, Songyang Gao, Nuo Xu, Yuhao Zhou, Xiaoran Fan, Zhiheng Xi,
+Jun Zhao, Xiao Wang, Tao Ji, Hang Yan, Lixing Shen, Zhan Chen, Tao Gui, Qi Zhang, Xipeng
+Qiu, Xuanjing Huang, Zuxuan Wu, and Yu-Gang Jiang. Secrets of RLHF in large language
+models part II: reward modeling. CoRR, abs/2401.06080, 2024.
+[67] Trung Quoc Luong, Xinbo Zhang, Zhanming Jie, Peng Sun, Xiaoran Jin, and Hang Li. Reft:
+Reasoning with reinforced fine-tuning, 2024.
+[68] Meng Cao, Lei Shu, Lei Yu, Yun Zhu, Nevan Wichers, Yinxiao Liu, and Lei Meng. DRLC:
+reinforcement learning with dense rewards from LLM critic. CoRR, abs/2401.07382, 2024.
+[69] Caglar Guilcehre, Tom Le Paine, Srivatsan Srinivasan, Ksenia Konyushkova, Lotte Weerts,
+Abhishek Sharma, Aditya Siddhant, Alex Ahern, Miaosen Wang, Chenjie Gu, Wolfgang
+Macherey, Arnaud Doucet, Orhan Firat, and Nando de Freitas. Reinforced self-training (rest)
+for language modeling. CoRR, abs/2308.08998, 2023.
+[70] Zheng Yuan, Hongyi Yuan, Chengpeng Li, Guanting Dong, Chuanqi Tan, and Chang Zhou.
+ Scaling relationship on learning mathematical reasoning with large language models. CoRR,
+abs/2308.01825, 2023
+[71] Ye Tian, Baolin Peng, Linfeng Song, Lifeng Jin, Dian Yu, Haitao Mi, and Dong Yu. To-
+ward self-improvement of llms via imagination, searching, and criticizing. arXiv preprint
+arXiv:2404.12253,2024
+15

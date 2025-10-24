@@ -1,0 +1,110 @@
+Language Models can Self-Improve at State-Value Estimation for Better Search
+Self-Taught Lookahead
+Task: "I am looking for a queen sized bed that is black, and has a price lower than $130.00"
+(Learning)
+Replace V o with Vok 1 in the next iteration
+ click[stonehurst collection beds]
+Rollout Formatted for Fine-Tuning
+Lookahead
+(l2 = click[buy now]
+Lngut:t
+@1 = click[twin]
+（3 =click[queen]
+orv: {Trajectory)
+Curren
+t collection
+Format
+rrent State: Stonehurst Collection Lodge
+Finetune
+Bedspread Price: $44.99
+Lookahead Results
+Value Model
+Y
+V
+S1
+S2
+S3
+Output
+Φk+1
+t Action: click[queen]
+Best
+Successor State: s:3
+"Twin .."
+="Buying -" r
+"Selecting
+Successor
+Value Reasoning Selecting the queen size i..
+- 0.5
+0.3
+0.8
+ThereforeuesoState0.
+he value of the
+current stateis 0.9 * 0.8 = 0.72.
+Unseen Task: "I am looking for a six pack of manual toothbrushes that are good for sensitive
+Inference
+teeth, and has a price lower than $40.00"
+Value Judgement:
+Next Best Action: click[6-pack]
+Cr
+ click[extra soft
+orand toothbrush]
+Successor State S'
+Simulated
+V
+Lookahead
+Φk+1
+Value Reasoning: Selecting 6-pack ..
+/alue of Successor State: 0.7
+Therefore, after discounting, the value
+ of the current state is 0.9 * 0.7 = 0.63.
+Figure I. Self-taught lookahead self-improves the value model by learning from state-transition dynamics. During the data generation
+phase (top left), tree search is used to discover diverse states. For every observed state s encountered during the search, successor states
+are expanded using base policy To and the current value model Vok, and a formatted textual training example is formed using verbal
+representations of the next best action and successor state, as well as V&,'s outputted value reasoning (r) and numerical value (o) (top
+middle). These examples are used to fine-tune Vpk+1, which will be used in the next iteration of the algorithm (top right). Value models
+learned during self-taught lookahead can be used to evaluate unseen states encountered during search on unseen tasks by simulating a step
+of lookahead including the next best action and the best successor state &' (bottom).
+model improves performance by 39% or more compared
+where sx is determined based on the natural language task
+to the base model and matches the performance of search
+Z E T. A state si E S might be a step in a reasoning
+with a base gpt -4o value model on unseen tasks. We show
+ chain or an intermediate webpage in a web navigation task.
+that these results hold across web agent and math reason-
+While the algorithmic details vary based on the tree search
+ing domains, including WebShop (Ya0 et al., 2022a) and
+method e.g. breadth-first search (BFS) or Monte Carlo Tree
+Game-of-24 (Ya0 et al., 2024).
+Search (MCTS), to adapt these methods to utilize language
+models (LMs), we simply need to define how new states
+Finally, in s5, we demonstrate that search with STL value
+(successors) are generated and evaluated.
+models achieves Pareto optimality when considering cost
+and environment usage (states expanded). The results reveal
+Action generation.
+Given a trajectory of  + 1 states dur-
+that self-taught lookahead effectively transfers computation
+from expensive large closed-source models to cheaper open-
+ ing the search process, candidate actions a) in the action 
+source alternatives, achieving a 37× cost reduction while
+ space A are sampled using an LLM-based policy Te:
+ outperforming previous LLM tree search methods (Zhou
+et al., 2024) by 20%. Additionally, we analyze scaling trends
+(3)
+~ Te(ai|2, S0,...
+',s),Vj ∈ {1, B}
+(1)
+for self-taught lookahead and find that STL can even be
+utilized to improve smaller models (≤ 3 billion parameters).
+where B is the branching factor or the number of specified
+candidate actions. These sampled actions constitute the set
+2. Background
+As . We denote the transition function as T : S × A →> S,
+so for an action a, Si+1 = T(si, a).
+2.1. Guiding Tree Search with Language Models
+State evaluation. A value vsalx and a rationale for the
+Within a state space S, the goal of the tree search is to
+value rsalx of a state s; is generated using a LLM-based
+reach a desired state s* E S from an initial state so E S,
+value model Vo : T x S* → R × C, where C is the space
+2

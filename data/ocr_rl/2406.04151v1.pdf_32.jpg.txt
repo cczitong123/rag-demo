@@ -1,0 +1,51 @@
+Table 20: Prompt details for Weather (Part 3/4).
+Name: get_current _rain(latitude, longitude, current_date)
+Description: Get current rainfall data for a specified location and date.
+Parameters:
+- latitude (Type: number): The latitude of the location.
+- longitude (Type: number): The longitude of the location.
+- current_date (Type: string): The current date to retrieve rainfall data (YYYY-MM-DD).
+Returns:
+Current rainfall data.
+Name: get_distance(latitude1, longitude1, latitude2, longitude2)
+Description: Calculate the distance between two sets of latitude and longitude coordinates.
+Parameters:
+- latitudel (Type: number): The latitude of the first location.
+- longitude1 (Type: number): The longitude of the first location.
+- latitude2 (Type: number): The latitude of the second location.
+ longitude2 (Type: number): The longitude of the second location.
+Returns:
+The distance between the two sets of coordinates in kilometers.
+Name: get_historical_air_quality_index(latitude, longitude, start_date, end_date)
+ Description: Get historical air quality index data for a specified location and date range.
+Parameters:
+- latitude (Type: number): The latitude of the location.
+- longitude (Type: number): The longitude of the location.
+- start_date (Type: string): The start date of the historical data (YYYY-MM-DD).
+- end_date (Type: string): The end date of the historical data (YYYY-MM-DD).
+Returns:
+Historical air quality index (PM2.5) data.
+Name: get_current_air_quality_index(latitude, longitude, current_date)
+Description: Get current air quality index data for a specified location and date.
+Parameters:
+- latitude (Type: number): The latitude of the location.
+- longitude (Type: number): The longitude of the location.
+- current_date (Type: string): The current date to retrieve air quality index data (YYYY-MM-DD).
+Returns:
+Current air quality index (PM2.5) data.
+Name: get_air_quality_level(air_quality_index)
+Description: Determine the air quality level based on the air quality index (AQI).
+Parameters:
+- air_quality_index (Type: number): The air quality index (AQl) value.
+Returns:
+The air quality level, which can be ^good', “fair', ‘moderate', ‘poor', 'very poor', or 'extremely
+poor'.
+Name: check_valid_actionsO
+ Description: Get supported actions for current tool.
+Returns:
+- actions (Type: array): Supported actions for current tool.
+Name: finish(answer)
+ Description: Return an answer and finish the task
+Parameters:
+- answer (Type: ['string', 'number', ^array']): The answer to be returned
+33

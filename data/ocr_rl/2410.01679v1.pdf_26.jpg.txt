@@ -1,0 +1,134 @@
+MATH - RhoMath 1.1B - VinePPO
+Training Step: 120
+Training Step: 320
+TrainingStep
+MAE: 0.03
+MAE: 0.04
+MAE: 0.04
+MAE: 0.03
+1.00
+1.00
+1.00
+1.00
+0.75-
+0.75
+0.75
+0.75
+0.50
+0.50
+0.50
+0.50
+0.25
+0.25
+0.25
+0.25
+0.00-
+0.00-
+0.00-
+0.00
+0.00 0.25 0.50 0.75 1.00
+0.00 0.25 0.50 0.75 1.00
+0.00 0.25 0.50 0.75 1.00
+0.00 0.25 0.50 0.75 1.00
+TrainingStep:520
+Training Step: 640
+TrainingStep:840
+Training Step: 920
+MAE: 0.04
+MAE:0.03
+MAE: 0.03
+MAE: 0.02
+1.00
+1.00
+1.00
+1.00
+0.75 -
+0.75
+0.75
+0.75
+0.50-
+0.50
+0.50
+0.50
+0.25 
+0.25
+0.25
+0.25
+0.00
+0.00
+0.00-
+0.00
+0.00 0.25 0.50 0.75 1.00
+0.00 0.25 0.50 0.751.00
+0.00 0.25 0.50 0.75 1.00
+0.00 0.25 0.50 0.75 1.00
+Ground Truth Value
+Figure D.11: Distribution of predicted values for each state vs. ground truth (computed using 256
+MC samples) during training. MAE denotes the Mean Absolute Error (MAE).
+GSM8K - DeepSeekMath 7B - PPO
+TrainingStep:60
+Training Step: 180
+Training Step: 240
+Traini
+ng Step:300
+MAE: 0.14
+0.20
+MAE: 0.12
+1.00 -
+1.00
+1.00-
+1.00
+0.12
+0.75 
+0.75-
+0.75-
+0.75
+0.50
+0.50
+0.50
+0.50
+0.25
+0.25
+0.25
+0.25
+0.00
+0.00-
+0.00-
+0.00-
+0.00 0.25 0.50 0.75 1.00
+0.00 0.25 0.50 0.75 1.00
+0.00 0.25 0.50 0.75 1.00
+0.00 0.25 0.50 0.75 1.00
+Training Step: 420
+Training Step: 480
+Training Step: 540
+Training Step: 600
+MAE: 0.08
+MAE: 0.08
+MAE:
+1.00
+1.00
+1.00
+1.00
+0.75-
+0.75-
+0.75
+0.75
+0.50-
+0.50
+0.50-
+0.50
+0.25-
+0.25
+0.25
+0.25
+0.00
+0.00
+0.00
+0.00
+0.00 0.25 0.50 0.75 1.00
+0.00 0.25 0.50 0.75 1.00
+0.00 0.25 0.50 0.75 1.00
+Figure D.12: Distribution of predicted values for each state vs. ground truth (computed using 256
+MC samples) during training. MAE denotes the Mean Absolute Error (MAE).
+27

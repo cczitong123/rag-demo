@@ -1,0 +1,50 @@
+ClassroomI Wild Environment
+feedback
+StrongAgent
+Supervisor
+Student
+WeakAgeni
+Behavioral cloning from expert trajectories
+Self-evolution based on environmental feedback
+Figure 1: An illustration of self-evolution for generally-capable LLM-based agents in our paper. The
+agent first performs behavioral cloning according to human supervision, and then performs exploring
+and learning across environments and tasks to evolve themselves.
+Large language models (LLMs) are considered a promising foundation for constructing such generalist
+agents due to their generalized abilities [12; 13; 14], and many efforts have been made in this realm
+[5; 15]. One line of work primarily relies on human supervision, where LLM-based agents mimic
+expert-provided trajectories from various environments step-by-step, i.e. behavioral cloning (BC) [16;
+17; 18]. This method, while effective, requires skilled annotators and significant financial resources,
+making it hard to scale [19]. Moreover, such a paradigm may encounter bottlenecks in performance.
+adaptability, and generalization due to insufficient exploration of the environments [20]. Another
+line of research allows LLM-based agents to improve themselves based on environmental feedback
+(i.e., self-improvement), reducing reliance on human supervision while enriching exploration of the
+environment [21; 10; 22]. Yet, they typically train agents in isolated environments on specific tasks
+such as web navigation, and these specialist agents can not generalize beyond narrow tasks.
+ In this paper, we take the initial step to investigate the potential of self-evolution in generally capable
+LLM-based agents across various tasks and environments, progressing from imitation to interactive
+learning, akin to humans (Figure 1). We identify three key pillars necessary for this research goal.
+First, diverse environments and tasks that allow the agents to evolve dynamically and comprehensively,
+rather than being confined to an isolated world, which may limit generalization [7; 23; 8; 6]. Second,
+a trajectory set of an appropriate size to train a base agent with preliminary instruction-following
+abilities and knowledge. This facilitates further exploration as in diverse, complex environments,
+it would be extremely inefficient for an agent to learn everything from scratch through trial and
+error [6; 22]. Third, an effective and fexible evolution method can adapt to environments of varying
+difficulty and elicit the generalizing ability of LLM-based agents. This involves how the agent
+interacts with the environment and how it utilizes the feedback [19; 20].
+Considering the three pillars, we present AGENTGYM (see Figure 2), a new framework designed to
+help the community develop generally-capable LLM-based agents and explore self-evolution. Our
+main contributions are:
+1. An interactive platform that includes diverse environments, tasks, and goals for LLM-based
+agents. AGENTGYM offers convenient APIs through HTTP services, standardizing task specifications,
+environment settings, and the observation/action spaces for agents. Within this platform, we have
+implemented a unified interface for multi-round interactions and real-time feedback across different
+environments to support online evaluation, trajectory sampling, and interactive training. Specifically,
+it includes 14 types of agent environments, 89 types of tasks, spanning web tasks [24; 25], embodied
+tasks [26; 27], and more [28; 29; 30; 31; 32], with high fexibility to expand to additional ones.
+2. Expanded instructions, benchmark suite, and high-quality interactive trajectories across
+environments.
+We collect instructions from various environments and tasks, expanding them
+through crowdsourcing and AI-based methods such as self-instruct [33] and instruction evolution
+[34]. Subsequently, we select a diverse and challenging subset to form the test set to construct a
+benchmark suite named AGENTEvAL. Next, using crowdsourcing procedures and state-of-the-art
+(SOTA) models, we annotate and filter a trajectory set in a uniform format named AGENTTRAJ.

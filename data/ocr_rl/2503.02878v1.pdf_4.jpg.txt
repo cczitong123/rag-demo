@@ -1,0 +1,181 @@
+Language Models can Self-Improve at State-Value Estimation for Better Search
+Table 2. Score and success rate (SR) on WebShop. Results marked with ↑ are taken from previous work (Zhou et al., 2024; Putta et al.,
+2024). Results correspond to methods specified in Table 1. Value functions marked with  are fine-tuned. Due to the computational
+complexity of MCTS methods, we report their results on only the mini-test set used by Zhou et al. (2024) when results on the full 
+test set are not available. We observe a 40% improvement in success rate when using the STL value function compared to the
+1lama-3 . 1 -8b-ins t ruct base value model in the greedy seting. We compute statistical significance of Reward and Demo Free
+ methods compared to the underlined results (*p < 0.05, **p < 0.01, ***p < 0.001) using the paired bootstrap test (Berg-Kirkpatrick
+et al., 2012). The best results are also bolded.
+Setting
+Mini Test Set (50)
+Full Test Set (500)
+ Policy
+Method
+Value
+Score ↑
+SR ↑
+Score ↑
+SR↑
+Reflexion
+gpt-3.5-turbo
+二
+58.5
+24.0
+49.5
+16.4
+ Prompting + Search
+LATST
+gpt-3.5-turbo
+75.9
+38.0
+BERT+BART
+57.5
+34.0
+IL
+59.9
+29.1
+ Fine-Tuning + RL
+IL+RL
+BERT+BART
+58.9
+26.0
+62.4
+28.7
+AgentQf
+xLAM-v0 .1-r
+-46.7bf
+gpt-4v
+50.5
+gpt-3.5-turbo
+llama-3.1-8b-instruct
+70.0
+26.0
+67.7
+26.4
+gpt-3.5-turbo
+rl-distill-1lama-8b
+68.4
+24.0
+66.3
+24.6
+gpt-
+-3.5-turbo
+gpt-3.5-
+-turbo
+71.5
+38.0***
+70.6***
+35.6***
+gpt-3.5-turbo
+gpt-4o
+72.9*
+42.0***
+71.5***
+40.6***
+Greedy Baseline
+gpt-40
+1lama-3.1-8b-inst
+71.6
+28.0
+67.2
+25.8
+Reward and Demo Free
+gpt-4α
+rl-distill-1lama-8b
+71.6
+32.0*
+66.5
+25.6
+gpt-4o 
+gpt-3.5-turbo
+77.4***
+46.0***
+72.4***
+38.***
+gpt-4a
+gpt-40
+74.4**
+46.0***
+71.4***
+40.8***
+MCTS Baseline
+gpt-3.5-turbo
+1lama-3.1-8b-inst ruct
+71.9
+34.0**
+gpt-3.5-turbo
+llama-3.1-8b-instruct
+78.3**
+46.0***
+72.8***
+36.6***
+STL (Ours)
+76.0***
+40.0***
+74.2***
+40.6***
+gpt-40
+1 l ama
+Hu
+Expert
+76.1
+54.0
+82.1
+59.6
+search and refection (Shinn et al., 2024; Zhou et al.,
+full webShop test set and on the mini test set of 50 tasks
+2024) by prompting closed-source LLMs, as well as
+ which was used by (Zhou et al., 2024) as we find running
+imitation learning and RL methods that train smaller
+LATS and other MCTS methods on the entire test set is
+BERT (Devlin et al., 2019) and BART (Lewis et al., 2019)
+computationally expensive. Both of these sets are distinct
+models on human demonstrations and ground truth re-
+from those seen during self-taught lookahead. We find that
+ward (Yao et al., 2022a).
+.We additionally compare to
+self-taught lookahead leads to a greater than 17% improve-
+the current state-of-the-art approach AgentQ (Putta et al.,
+ment in average reward and a 39% improvement in success
+2024), which finetunes a xLAM-v0.1-r-46.7b pol-
+rate relative to a base llama-3 . 1-8b-instruct value
+icy on rolled out MCTS search trees using direct pref-
+ model, both of which are statistically significant improve-
+erence optimization (Rafailov et al., 2023). Finally, we
+ ments (p < 0.001) using the paired bootstrap test (Berg-
+also include baselines in the Reward and Demo Free
+Kirkpatrick et al., 2012). Moreover, although it unsurpris-
+setting  where  only  environment  observations  are ac-
+ ingly underperforms compared to AgentQ, which is trained
+cessible.
+These baselines include greedy search and
+ with environmental rewards, the STL model settings gener-
+MCTS3 with a base LLM (1lama-3.1-8b-instruct,
+ ally match or outperform tree search methods and settings
+gpt-3 .5-turbo, gpt-4o). We also experiment with
+where a closed-source LLM is used as a value model. Note
+the recently released r1-distill-llama-8b (Guo
+that we find no statistically significant difference between
+et al., 2025), which allows a direct comparison between
+using a gpt-3 . 5-turbo or gpt-4o policy due to high
+ a general-purpose reasoning model and STL. We use the
+action diversity which emphasizes the role of the value
+ pass @k (Chen et al., 2021) for methods that do not have
+model over the policy (see Appendix B.2).
+ access to ground truth reward at inference time4.
+Reasoning Ablation.  We also perform ablations on the set
+Results and discussion.  The WebShop average reward
+of information from the step of lookahead used to fine-tune
+(Score) and success rate (SR) of all methods evaluated
+ the value model during self-improvement. Specifically, we
+ are presented in Table 4. We present results on both the
+ compare STL, which uses the lookahead value, the textual
+ 3We use LLM value as a proxy reward to guide UCT similar to
+representation of the next best action and the successor
+ the data generation phase of self-taught lookahead
+state, and the value rationale for the successor state, to
+4Note the IL + RL method only has access to ground truth
+ other settings where only a subset of this information is
+ reward at train time.
+used. The results of this ablation in Table 3 demonstrate that
+J

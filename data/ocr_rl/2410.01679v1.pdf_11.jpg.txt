@@ -1,0 +1,49 @@
+Shengyi Huang, Michael Noukhovitch, Arian Hosseini, Kashif Rasul, Weixun Wang, and Lewis
+Tunstall. 2024. The N+ Implementation Details of RLHF with PPO: A Case Study on TL;DR
+Summarization. CoRR, abs/2403.17031.
+Hyeonbin Hwang, Doyoung Kim, Seungone Kim, Seonghyeon Ye, and Minjoon Seo. 2024. Self-
+explore to Avoid the Pit: Improving the Reasoning Capabilities of Language Models with Fine-
+grained Rewards. CoRR, abs/2404.10346.
+Hamish Ivison, Yizhong Wang. Jiacheng Liu, Zeqiu Wu, Valentina Pyatkin, Nathan Lambert,
+Noah A. Smith, Yejin Choi, and Hannaneh Hajishirzi. 2024. Unpacking DPO and PPO: Dis-
+entangling Best Practices for Learning from Preference Feedback. CoRR, abs/2406.09279.
+Carlos E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir Press, and Karthik R.
+Narasimhan. 2024. SWE-bench: Can Language Models Resolve Real-world Github Issues? In
+The Twelfth International Conference on Learning Representations, ICLR 2024, Vienna, Austria.
+OpenReview.net.
+Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody Hao Yu, Joseph
+Gonzalez, Hao Zhang, and Ion Stoica. 2023. Efficient Memory Management for Large Language
+Model Serving with PagedAttention. In Proceedings of the 29th Symposium on Operating Systems
+ Principles, SOSP 2023, pages 611-626, Koblenz, Germany. ACM.
+Aitor Lewkowycz, Anders Andreassen, David Dohan, Ethan Dyer, Henryk Michalewski, Vinay V.
+Ramasesh, Ambrose Slone, Cem Anil, Imanol Schlag, Theo Gutman-Solo, Yuhuai Wu, Behnam
+Neyshabur, Guy Gur-Ari, and Vedant Misra. 2022. Solving Quantitative Reasoning Problems
+with Language Models. In Advances in Neural Information Processing Systems 35: Annual
+Conference on Neural Information Processing Systems 2022, NeurIPS 2022, New Orleans, LA,
+USA.
+Hunter Lightman, Vineet Kosaraju, Yuri Burda, Harrison Edwards, Bowen Baker, Teddy Lee, Jan
+Leike, John Schulman, Ilya Sutskever, and Karl Cobbe. 2024. Let's Verify Step by Step. In
+The Twelfth International Conference on Learning Representations, ICLR 2024, Vienna, Austria.
+OpenReview.net.
+Zhenghao Lin, Zhibin Gou, Yeyun Gong, Xiao Liu, Yelong Shen, Ruochen Xu, Chen Lin, Yujiu
+Yang, Jian Jiao, Nan Duan, and Weizhu Chen. 2024. Rho-1: Not All Tokens Are What You
+Need. CoRR, abs/2404.07965.
+Liangchen Luo, Yinxiao Liu, Rosanne Liu, Samrat Phatale, Harsh Lara, Yunxuan Li, Lei Shu, Yun
+Zhu, Lei Meng, Jiao Sun, and Abhinav Rastogi. 2024. Improve Mathematical Reasoning in
+Language Models by Automated Process Supervision. CoRR, abs/2406.06592.
+Qianli Ma, Haotian Zhou, Tingkai Liu, Jianbo Yuan, Pengfei Liu, Yang You, and Hongxia Yang
+2023. Let's reward step by step: Step-level reward model as the Navigators for Reasoning. CoRR,
+abs/2310.10080.
+OpenAI. 2024. OpenAI o1 System Card.
+Long Ouyang, Jeffrey Wu, Xu Jiang. Diogo Almeida, Carroll L. Wainwright, Pamela Mishkin,
+Chong Zhang, Sandhini Agarwal, Katarina Slama, Alex Ray, John Schulman, Jacob Hilton, Fraser
+Kelton, Luke Miller, Maddie Simens, Amanda Askell, Peter Welinder, Paul F. Christiano, Jan
+Leike, and Ryan Lowe. 2022. Training language models to follow instructions with human feed-
+back. In Advances in Neural Information Processing Systems 35: Annual Conference on Neural
+Information Processing Systems 2022, NeurIPS 2022, New Orleans, LA, USA.
+Arka Pal, Deep Karkhanis, Samuel Dooley, Manley Roberts, Siddartha Naidu, and Colin White.
+2024. Smaug: Fixing Failure Modes of Preference Optimisation with DPO-positive. CoRR,
+abs/2402.13228.
+Qwen. 2024. Qwen2.5-Math: The world's leading open-sourced mathematical LLMs. https :
+/ /qwenlm.github .io/blog/qwen2 .5-math/. Accessed: 2024-09-23.
+12

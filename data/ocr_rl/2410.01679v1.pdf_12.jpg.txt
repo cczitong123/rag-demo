@@ -1,0 +1,49 @@
+Rafael Rafailov, Archit Sharma, Eric Mitchell, Christopher D. Manning, Stefano Ermon, and
+Chelsea Finn. 2023. Direct Preference Optimization: Your Language Model is Secretly a Re-
+ward Model. In Advances in Neural Information Processing Systems 36: Annual Conference on
+Neural Information Processing Systems 2023, NeurIPS 2023, New Orleans, LA, USA.
+John Schulman. 2020. Notes on the KL-divergence Approximation. http : / / jos chu . net /
+blog/kl-approx.html. Accessed: 2024-09-23.
+John Schulman, Sergey Levine, Pieter Abbeel, Michael I. Jordan, and Philipp Moritz. 2015. Trust
+Region Policy Optimization. In Proceedings of the 32nd International Conference on Machine
+Learning, ICML 2015, volume 37 of JMLR Workshop and Conference Proceedings, pages 1889
+1897, Lille, France. JMLR.org.
+John Schulman, Philipp Moritz, Sergey Levine, Michael I. Jordan, and Pieter Abbeel. 2016. High-
+dimensional Continuous Control Using Generalized Advantage Estimation. In 4th International
+Conference on Learning Representations, ICLR 2016Proceedings, San Juan, Puerto Rico.
+John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, and Oleg Klimov. 2017. Proximal
+Policy Optimization Algorithms. CoRR, abs/1707.06347.
+Amrith Setlur, Saurabh Garg, Xinyang Geng, Naman Garg, Virginia Smith, and Aviral Kumar. 2024.
+RL on Incorrect Synthetic Data Scales the Efficiency of LLM Math Reasoning by Eight-fold.
+CoRR, abs/2406.14532.
+Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Mingchuan Zhang, Y. K. Li,
+Y. Wu, and Daya Guo. 2024. DeepSeekMath: Pushing the Limits of Mathematical Reasoning in
+Open Language Models. CoRR, abs/2402.03300.
+David Silver, Aja Huang, Chris J. Maddison, Arthur Guez, Laurent Sifre, George van den Driess-
+che, Julian Schrittwieser, Ioannis Antonoglou, Vedavyas Panneershelvam, Marc Lanctot, Sander
+Dieleman, Dominik Grewe, John Nham, Nal Kalchbrenner, Ilya Sutskever, Timothy P. Lillicrap.
+Madeleine Leach, Koray Kavukcuoglu, Thore Graepel, and Demis Hassabis. 2016. Mastering the
+game of Go with deep neural networks and tree search. Nat., 529(7587):484-489.
+David Silver, Thomas Hubert, Julian Schrittwieser, Ioannis Antonoglou, Matthew Lai, Arthur Guez,
+Marc Lanctot, Laurent Sifre, Dharshan Kumaran, Thore Graepel, Timothy P. Lillicrap, Karen
+Simonyan, and Demis Hassabis. 2017. Mastering Chess and Shogi by Self-play with a General
+Reinforcement Learning Algorithm. CoRR, abs/1712.01815.
+Avi Singh, John D. Co-Reyes, Rishabh Agarwal, Ankesh Anand, Piyush Patil, Xavier Garcia, Pe-
+ter J. Liu, James Harrison, Jaehoon Lee, Kelvin Xu, Aaron T. Parisi, Abhishek Kumar, Alexan-
+der A. Alemi, Alex Rizkowsky, Azade Nova, Ben Adlam, Bernd Bohnet, Gamaleldin Fathy El-
+sayed, Hanie Sedghi, Igor Mordatch, Isabelle Simpson, Izzeddin Gur, Jasper Snoek, Jeffrey Pen-
+nington, Jiri Hron, Kathleen Kenealy, Kevin Swersky, Kshiteej Mahajan, Laura Culp, Lechao
+Xiao, Maxwell L. Bileschi, Noah Constant, Roman Novak, Rosanne Liu, Tris Warkentin, Yundi
+Qian, Yamini Bansal, Ethan Dyer, Behnam Neyshabur, Jascha Sohl-Dickstein, and Noah Fiedel.
+2024. Beyond Human Data: Scaling Self-training for Problem-solving with Language Models.
+Transactions on Machine Learning Research, 2024.
+ Xianghui Sun, Yunjie Ji, Baochang Ma, and Xiangang Li. 2023. A Comparative Study between Full-
+parameter and LoRA-based Fine-tuning on Chinese Instruction Data for Instruction Following
+Large Language Model. CoRR, abs/2304.08109.
+Richard S. Sutton and Andrew G. Barto. 1998. Introduction to Reinforcement Learning. In Intro-
+duction to Reinforcement Learning.
+Richard S. Sutton, David A. McAllester, Satinder Singh, and Yishay Mansour. 1999. Policy Gradient
+Methods for Reinforcement Learning with Function Approximation. In Advances in Neural In-
+formation Processing Systems 12, [NIPS Conference, pages 1057-1063, Denver, Colorado, USA.
+The MIT Press.
+13

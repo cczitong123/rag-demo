@@ -1,0 +1,68 @@
+Preprint. Under review.
+Looking beyond the next token
+Abitha Thankaraj*
+Yiding Jiang*
+J. Zico Kolter
+Yonatan Bisk
+Carnegie Mellon University
+Abstract
+The structure of causal language model training assumes that each token
+S
+can be accurately predicted from the previous context. This contrasts with
+2
+humans' natural writing and reasoning process, where goals are typically
+200
+known before the exact argument or phrasings. While this mismatch has
+ been well studied in the literature, the working assumption has been that
+p
+architectural changes are needed to address this mismatch. We argue that
+rearranging and processing the training data sequences can allow models
+A
+ to more accurately imitate the true data-generating process, and does not
+ require any other changes to the architecture or training infrastructure. We
+5
+demonstrate that this technique TRELAWNEY and the inference algorithms
+derived from it allow us to improve performance on several key bench-
+marks that span planning, algorithmic reasoning, and story generation
+tasks. Finally, our method naturally enables the generation of long-term
+goals at no additional cost. We investigate how using the model's goal-
+一
+generation capability can further improve planning and reasoning. Ad-
+ditionally, we believe TRELAWNEY could potentially open doors to new
+capabilities beyond the current language modeling paradigm.
+1
+1
+Introduction
+3
+3
+Next-token prediction (NTP) is the primary objective for training sequence models. This
+1
+objective involves a technique called teacher forcing (Williams & Zipser, 1989), where the
+1
+model's predicted output at each step is replaced with the ground truth from the real dataset.
+One of teacher forcing's benefits is that it accelerates the training by providing the model
+with the correct previous output, so the learning does not suffer from error accumulation,
+and the gradient update is more stable. Another crucial benefit is that it enables parallelism
+2
+ and hardware acceleration in training because the model can simultaneously process all
+Z:AIXJ
+time steps, rather than sequentially waiting for its own predictions. However, Bachmann &
+Nagarajan (2024) argue that models trained with teacher forcing often fail to learn long-range
+dependencies, latching onto local patterns and surface-level correlations instead.
+ Several recent methods have been proposed to alleviate the issues of teacher forcing. One
+popular approach is multi-token prediction, where the model learns to predict multiple
+tokens at the same time (Bachmann & Nagarajan, 2024; Gloeckle et al., 2024; Deepseek
+et al, 2024). Another family of approaches involves modifying the training objective to
+predict both the next token for a prefix and the previous token for a suffix by modifying
+the model architecture (Hu et al., 2025). Most of these approaches either involve nontrivial
+ modification to the model architecture or make the learning process much harder by forcing
+the model to predict multiple tokens at the same time.
+ In this work, we investigate a data-centric approach to address these limitations. In contrast
+to the strictly sequential nature of traditional training, the flow of information in real-
+World tasks is highly non-linear. Instead of modifying the model architecture, our method
+TRELAWNEY modifies the training data by introducing alternative factorizations that embed
+ inductive biases directly. Concretely, we augment the training corpus by interleaving it
+with special lookahead tokens
+s — <T> and </T> — that encapsulate future information
+*Equal contribution. Correspondence to athankar@cs . cmu .edu
+1

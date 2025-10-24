@@ -1,0 +1,51 @@
+[20] Renat Aksitov, Sobhan Miryoosefi, Zonglin Li, Daliang Li, Sheila Babayan, Kavya Kopparapu,
+Zachary Fisher, Ruiqi Guo, Sushant Prakash, Pranesh Srinivasan, Manzil Zaheer, Felix X. Yu,
+and Sanjiv Kumar. Rest meets react: Self-improvement for multi-step reasoning LLM agent.
+CoRR, abs/2312.10003, 2023.
+[21] Yifei Zhou, Andrea Zanette, Jiayi Pan, Sergey Levine, and Aviral Kumar. Archer: Training
+language model agents via hierarchical multi-turn RL. CoRR, abs/2402.19446, 2024.
+[22] Yifan Song, Da Yin, Xiang Yue, Jie Huang, Sujian Li, and Bill Yuchen Lin. Trial and error:
+Exploration-based trajectory optimization for LLM agents. CoRR, abs/2403.02502, 2024.
+ [23]  WB Langdon. Pfeiffer-a distributed open-ended evolutionary system. In AISB, volume 5, pages
+7-13. Citeseer, 2005.
+[24] Shuyan Zhou, Frank F. Xu, Hao Zhu, Xuhui Zhou, Robert Lo, Abishek Sridhar, Xianyi Cheng.
+Yonatan Bisk, Daniel Fried, Uri Alon, and Graham Neubig. Webarena: A realistic web
+environment for building autonomous agents. CoRR, abs/2307.13854, 2023.
+[25] Shunyu Yao, Howard Chen, John Yang, and Karthik Narasimhan. Webshop: Towards scalable
+real-world web interaction with grounded language agents. In Sanmi Koyejo, S. Mohamed,
+A. Agarwal, Danielle Belgrave, K. Cho, and A. Oh, editors, Advances in Neural Information
+Processing Systems 35: Annual Conference on Neural Information Processing Systems 2022,
+NeurIPS 2022, New Orleans, LA, USA, November 28 - December 9, 2022, 2022.
+[26]  Ruoyao Wang, Peter A. Jansen, Marc-Alexandre Cote, and Prithviraj Ammanabrolu. Science-
+world: Is your agent smarter than a 5th grader? In Yoav Goldberg, Zornitsa Kozareva, and
+Yue Zhang, editors, Proceedings of the 2022 Conference on Empirical Methods in Natural
+Language Processing, EMNLP 2022, Abu Dhabi, United Arab Emirates, December 7-11, 2022,
+pages 11279-11298. Association for Computational Linguistics, 2022.
+[27]  Maxime Chevalier-Boisvert, Dzmitry Bahdanau, Salem Lahlou, Lucas Willems, Chitwan Sa-
+haria, Thien Huu Nguyen, and Yoshua Bengio. Babyai: A platform to study the sample effciency
+of grounded language learning. In 7th International Conference on Learning Representations,
+ICLR 2019, New Orleans, LA, USA, May 6-9, 2019. OpenReview.net, 2019.
+[28] Marwa Abdulhai, Isadora White, Charlie Snell, Charles Sun, Joey Hong, Yuexiang Zhai, Kelvin
+Xu, and Sergey Levine. Lmrl gym: Benchmarks for multi-turn reinforcement learning with
+language models, 2023.
+[29] Mohit Shridhar, Xingdi Yuan, Marc-Alexandre Coté, Yonatan Bisk, Adam Trischler, and
+Matthew J. Hausknecht. Alfworld: Aligning text and embodied environments for interactive
+learning. In 9th International Conference on Learning Representations, ICLR 2021, Vrtual
+Event, Austria, May 3-7, 2021. OpenReview.net, 2021.
+[30] Archiki Prasad, Alexander Koller, Mareike Hartmann, Peter Clark, Ashish Sabharwal, Mohit
+Bansal, and Tushar Khot. Adapt: As-needed decomposition and planning with language models.
+CoRR, abs/2311.05772, 2023.
+[31] Chang Ma, Junlei Zhang, Zhihao Zhu, Cheng Yang, Yujiu Yang, Yaohui Jin, Zhenzhong Lan,
+Lingpeng Kong, and Junxian He. Agentboard: An analytical evaluation board of multi-turn
+LLM agents. CoRR, abs/2401.13178, 2024.
+[32] Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan Zhuang, Zhanghao Wu, Yonghao Zhuang,
+Zi Lin, Zhuohan Li, Dacheng Li, Eric P Xing, Hao Zhang, Joseph E. Gonzalez, and Ion Stoica.
+Judging llm-as-a-judge with mt-bench and chatbot arena. In Alice Oh, Tristan Naumann,
+Amir Globerson, Kate Saenko, Moritz Hardt, and Sergey Levine, editors, Advances in Neural
+Information Processing Systems 36: Annual Conference on Neural Information Processing
+Systems 2023, NeurIPS 2023, New Orleans, LA, USA, December 10 - 16, 2023, 2023.
+[33] Yizhong Wang, Yeganeh Kordi, Swaroop Mishra, Alisa Liu, Noah A. Smith, Daniel Khashabi,
+and Hannaneh Hajishirzi. Self-instruct: Aligning language models with self-generated instruc-
+tions. In Anna Rogers, Jordan L. Boyd-Graber, and Naoaki Okazaki, editors, Proceedings of
+the 6lst Annual Meeting of the Association for Computational Linguistics (Volume 1: Long
+12

@@ -1,0 +1,106 @@
+ employing a clustering strategy following the fore-
+There are in total M * N candidate steps at times-
+sight sampling process. Specifically, the foresight
+ tamp t. We then calculate the mean and variance
+paths at each timestamp are grouped into clusters.
+of these step confidence:
+ The number of clusters is defined as K. The align-
+ment value of at is determined based on the size of
+Llt
+1.9
+M *N
+M *N
+the cluster to which it belongs:
+(9)
+[Cluster(at)|
+where μ and o2 denote the mean and variance
+Ct =
+(6)
+#Foresight Paths
+values respectively. M * N is the number of can-
+ didates under the setting of step beam search as
+where |Cluster(at)| denotes the size of the cluster
+ defined in Sec. 2.2.
+at belongs to.
+ Based on this calculation, we exclude any steps
+Alignment actually provides the relative estima-
+with generation confidence that is exceptionally
+tion of the step value, which reflects the consistency
+low, ie., those with () < μ -
+- o. The remaining
+ among the foresight paths. The more closely the
+steps are kept for foresight:
+expected outcome aligns with those of other candi-
+dates, the greater the step value would be. Similarly,
+S={a(|μ
+-<}
+(10)
+we define R2(x, a<t,a>t) = exp(Ct/ T2).
+Adhering to this principle enables the attainment
+Sampling From Joint Distribution  Combining
+ of in-width pruning. Notably, the extent of pruning 
+the rewarding from R1 and R2, we can derive the
+ can be regulated by adjusting the threshold using
+definition of R function, which is in the form of:
+μ一
+ko, where k E Z+.
+R(x,a<t,a>t) = Norm(At) + Norm(Ct)
+In-Depth Pruning.
+ Foresight sampling enables
+exp(At/ T1)
+exp(Ct/T2)
+(7)
+the deliberate thinking of each step.  Previous
+Zat exp(At/ T1)
+Zat exp(Ct/T2)
+work (Wang and Zhou, 2024) uncovers that the
+early steps are much more important, necessitat-
+Replacing this formulation of R into Eq. 3, the
+ing increased computational resources for optimiza-
+objective becomes the sampling on the joint distri
+tion. As the final answer approaches, LLMs exhibit
+bution of Advantage and Alignment.
+ greater determination in their reasoning paths. Mo-
+In the implementation, we set 71 = 72 = 0.6
+tivated by it, we can save some computational costs
+ and combine R1 and R2 with equal weighting for
+with the strategy of early stopping.
+simplicity. We leave the discussion of the weighted
+ To avoid extra computing and make the solution
+version in future work.
+as simple as possible, we employ the clustering re-
+sult introduced in Sec. 2.2. In detail, we derive the
+ 2.3  Dynamic Pruning Strategy
+size of the largest cluster, written as |Clustermaz I-
+To optimize the computation allocation and allevi-
+ The condition of early-stopping is controlled by the
+ate the over-thinking issue, we introduce an effi-
+threshold:
+ cient and effective pruning strategy. It is designed
+[Clustermax]
+from two dimensions: in-width and in-depth. Fig-
+(11)
+#Foresight Paths
+ure 2 visualizes the function of the pruning strat-
+gies.
+Then, the LLM completes the remaining reason-
+ing steps under the auto-regressive setting. For
+ In-Width Pruning. Although foresight sampling
+convenience, we set 8 = 0.7 for all experiments.
+addresses the short-sightedness of language mod-
+ els, it inevitably introduces additional computa-
+3 Experiments
+tional cost. Intuitively, some steps with obvious
+ errors can be filtered out directly, without needing
+3.1 Evaluation Benchmarks and Metrics
+to simulate future steps. To achieve this, we assess
+Benchmarks
+ To comprehensively evaluate the
+the generation confidence of each step at based on
+LLM performances on downstream tasks, we
+ its probability:
+mainly include the following 6 representative
+reasoning benchmarks: GSM8K (Cobbe et al.,
+St = pe(at|,a<t).
+(8)
+2021), MATH-500 (Hendrycks et al., 2021),

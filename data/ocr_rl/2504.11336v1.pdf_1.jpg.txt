@@ -1,0 +1,76 @@
+Preprint. Under review.
+Standard training
+Trelawney
+ Regular
+ Masked
+Future
+Special
+PROMPT Once upon a time, there was a little girl named Lily. Lily loved to play in the rain.
+<T>| want the [2]-nd sentence from
+<T>| want the [4]-th sentence from
+<T>| want the [8]-th sentence fforr
+to be: "Hello little frog! </T>
+here to be: "Hello little frog! </T>
+here to be: "Hello little frog! </T>
+One day, Lily was playing in the rain and she saw
+One day Lily went outside to play. She saw a big
+One day, Lily went outside to play in the rain. She
+ little frog. "Hello little frog! What are you doing
+ frog on a log. The frog looked sad. "Hello litle
+jumped in the puddles and laughed. She loved
+ here?" Lily asked. The frog replied, "Il am looking
+frog! Why are you sad?" Lily asked. The frog
+the feeling of the rain on her face. Suddenly, Lily
+for a friend to play with. Can you be my friend?"
+replied, "I can't jump high. I need help." Lily
+saw a frog in a puddle. The frog was small and
+thought for a moment and said, *I have an idea!
+I can be your friend. We can play in the rain
+ Let's play together and I wil help you jump high."
+the frog and put it oi
+"Hello little frog!
+together." So, the frog and Lily played in the rain,
+The frog
+so happy and thanked Lily. They
+ou
+cold,"
+said Lily. The
+frog
+ind having fun.At the end of the
+jumped high and played all day. From that day
+smiled and thanked Lily for helping.
+ing puddles
+nthatday
+1 to play
+n,Lily and the frog be
+on, Lily and the frog bec
+again the next day
+ Figure 1: TRELAwNEY. (Top) We modify the training data by inserting tokens from the
+future, delimited with special tokens <T> and </T>, into the modified sequences. By first
+predicting tokens in the future, the model is encouraged to learn the tokens pertaining
+to what it will generate in the future (i.e., F'G'), and the path leading to the future (i.e.,
+CDE) as well as the actual future (i.e., FG) will be easier to predict. (Bottom) Illustration of
+TRELAWNEY's effect during generation. The top is the prompt, and the middle is different
+future tokens. The generations are coherent and read naturally.
+(see Figure 1). The exact placement and content of these tokens can be determined either
+randomly or with task-specific knowledge. We hypothesize that this augmentation makes
+learning the long-term dependencies easier and imbues the model with the capacity to plan
+ahead. Furthermore, these modified training data naturally teach the model to guide the
+generation towards the future information, so the lookahead tokens can also let users exert
+fine-grained control over the long-term generation.
+ This work contributes a simple data-rearrangement procedure, TRELAWNEY1, which results
+ in both improved task performance in domains otherwise difficult for models trained with
+next token prediction, by decoupling the discussion of the training objective from the
+underlying data generating function the model needs to learn. Results are presented on
+planning and algorithmic reasoning tasks, in addition to conditional story generation.
+2Preliminaries
+Consider a sequence of tokens y = (V1, y2,.. :, yT), where each token y: belongs to a fixed
+vocabulary V. Suppose that y follows a distribution P(y), an auto-regressive model P
+factorizes the joint probability of y = (y1, y2..yT) as follows: Pe(y) = I=1 pe(yt I y<t)
+where y<t = (y1. -,Yt-1) denotes all tokens before index t.
+Next token prediction. We train the model parameters 0 to maximize the likelihood of each
+ token under the ground truth context (teacher forcing) from the training corpus. Concretely
+if our training data consists of N sequences (y() 1, each of length T, then the maximum
+y@)
+1The name is inspired by the seer who predicts the future in the Harry Potter series.
+2

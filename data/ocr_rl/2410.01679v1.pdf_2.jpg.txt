@@ -1,0 +1,59 @@
+ValuePrediction
+ValuePrediction
+in PPO
+inVinePPO
+V(e;y<t)
+...
+VMc(E;y<t)
+0.42
+0.33
+ValNet(a;y<t)
+1/ K∑kR(T)
+yt-1
+3yt-1
+(b)
+(a)
+yt
+yt
+：
+Figure 2: (a) PPO finetunes the model by adjusting action probabilities based on their advantage,
+which is primarily guided by the value network's value estimates. (b) VinePPO modifies standard
+PPO and obtains values estimates by simply resetting to intermediate states and using MC samples.
+· We propose VinePPO, introduced in Section 4, which takes advantage of the fexibility of lan-
+ guage as an RL environment to compute unbiased value estimates, eliminating the need for large
+value networks and reducing memory requirements (up to 112GB for a 7B LLM).
+· VinePPO highlights the significance of credit assignment: It outperforms PPO and other baselines,
+especially on more challenging datasets. It achieves PPO's peak performance with fewer iterations
+(up to 9x), less wall-clock time (up to 3.0x), and better KL-divergence trade-off. See Section 6.
+2
+RELATED WORK
+Credit Assignment in Post-Training of LLM  PPO, as applied in RL from Human Feedback
+(RLHF, Ouyang et al. 2022), pioneered RL finetuning of LLMs. However, its computational over-
+head and hyperparameter sensitivity led to the development of simpler alternatives. RL-free methods
+such as DPO (Rafailov et al., 2023) operate in a bandit setting, treating the entire response as a single
+action. Similarly, rejection sampling methods like RestEM (Singh et al., 2024) finetune on full high-
+reward responses. RLOO (Ahmadian et al., 2024) and GRPO (Shao et al., 2024) abandon PPO's
+value network, instead using average reward from multiple samples as a baseline. Recent work has
+emphasized finer credit assignment, with Hwang et al. (2024) and Setlur et al. (2024) introducing
+MC-based methods to detect key errors in reasoning chains for use as ad-hoc mechanisms in DPO.
+Our work, by contrast, fully embraces the RL training, with the target of unlocking PPO's poten-
+tial. Parallel efforts have also focused on building better verifiers and reward models for per-step
+feedback, with recent attempts to automate their data collection using MC rollouts (Ma et al., 2023;
+Uesato et al., 2022; Lu0 et al., 2024; Wang et al., 2024). Our method is orthogonal to these methods,
+ operating within PPO-based training to optimize a given reward, instead of designing new ones.
+Value Estimation in RL and Monte Carlo Tree Search (MCTS) Deep RL algorithms are typi-
+cally categorized into value-based and policy-based methods. Policy-based methods like PPO usu-
+ally employ critic networks for value prediction. An exception is the “Vine” variant of TRPO
+(Schulman et al., 2015), which uses MC samples for state value estimation. The authors, however,
+note that the Vine yariant is limited to environments that allow intermediate state resets, rare in
+typical RL settings3. However, language generation - when formulated as RL environment - en-
+ables such intermediate reset capabilities. In domains with similar reset capabilities, such as Go and
+Chess, MC-heavy methods like AlphaGo (Silver et al., 2016) and AlphaZero (Silver et al., 2017)
+have emerged. AlphaGo's architecture includes a policy, trained using expert moves and self-play,
+ and a value network that predicts game outcomes. At inference, it employs tree search guided by MC
+rollouts and value network to select optimal moves. AlphaZero advances this approach by distilling
+MCTS outcomes into the policy. Recent works have adapted AlphaZero's principles to LLMs, em-
+ploying similar search techniques during inference to improve responses and during training to find
+better trajectories for distillation (Xie et al., 2024; Chen et al., 2024; Wan et al., 2024; Zhang et al.,
+3This is reflected in the design of Gym (Towers et al., 2024), which only allows resets to the initial state.
+3

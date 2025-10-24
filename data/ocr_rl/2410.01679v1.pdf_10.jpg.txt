@@ -1,0 +1,50 @@
+scaling axis: increasing the number of MC samples directly enhances performance with additional
+compute. Unlike recent approaches that focus on increasing inference-time compute to boost per-
+formance (OpenAI, 2024; Bansal et al., 2024), VinePPO's training compute is amortized over all
+future inferences. Note that the computational workload of VinePPO is highly parallelizable with
+linear scalability, making it well-suited for large-scale training.
+The unique properties of the language environment are what enabled VinePPO to be viable credit
+assignment option; it may have limited practical use in traditional deep RL policy gradient methods.
+This suggests that adapting RL techniques to LLMs requires careful consideration and perhaps a
+reevaluation of underlying assumptions. Overall, our work highlights the potential of well-tuned RL
+finetuning strategies with proper credit assignment, and we hope it encourages further research into
+optimizing RL post-training pipelines for LLMs.
+ACKNOWLEDGEMENTS
+We thank Matheus Pereira for his efforts on facilitating experimentation. AC and NR are supported
+by CIFAR AI Chair. SR is supported by a Facebook CIFAR AI Chair and NSERC Discovery
+Grant program. We thank Mila IDT team and Digital Research Alliance of Canada for the compute
+provided for experimentation.
+REFERENCES
+Arash Ahmadian, Chris Cremer, Matthias Gallé, Marzieh Fadaee, Julia Kreutzer, Olivier Pietquin,
+Ahmet Ustin, and Sara Hooker. 2024. Back to Basics: Revisiting REINFORCE-style Optimiza-
+tion for Learning from Human Feedback in LLMs. In Proceedings of the 62nd Annual Meeting
+of the Association for Computational Linguistics (Volume 1: Long Papers), ACL 2024, pages
+12248-12267, Bangkok, Thailand. Association for Computational Linguistics.
+Thomas Anthony, Zheng Tian, and David Barber. 2017. Thinking Fast and Slow with Deep Learning
+and Tree Search. In Advances in Neural Information Processing Systems 30: Annual Conference
+on Neural Information Processing Systems 2017, December 4-9, 2017, Long Beach, CA, pages 
+5360-5370,USA.
+Hritik Bansal, Arian Hosseini, Rishabh Agarwal, Vinh Q. Tran, and Mehran Kazemi. 2024.
+Smaller, Weaker, Yet Better: Training LLM Reasoners via Compute-optimal Sampling. CoRR,
+abs/2408.16737.
+Dan Biderman, Jose Javier Gonzalez Ortiz, Jacob Portes, Mansheej Paul, Philip Greengard, Connor
+Jennings, Daniel King, Sam Havens, Vitaliy Chiley, Jonathan Frankle, Cody Blakeney, and John P.
+Cunningham. 2024. LoRA Learns Less and Forgets Less. CoRR, abs/2405.09673.
+Guoxin Chen, Minpeng Liao, Chengxi Li, and Kai Fan. 2024. AlphaMath Almost Zero: process
+Supervision without process. CoRR, abs/2405.03553.
+Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser,
+Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano, Christopher Hesse, and John
+Schulman. 2021. Training Verifiers to Solve Math Word Problems. CoRR, abs/2110.14168.
+Evan Greensmith, Peter L. Bartlett, and Jonathan Baxter. 2001. Variance Reduction Techniques for
+Gradient Estimates in Reinforcement Learning. In Advances in Neural Information Processing
+Systems 14 [Neural Information Processing Systems: Natural and Synthetic, NIPS 2001, Decem-
+ber 3-8, 2001, pages 1507-1514, Vancouver, British Columbia, Canada. MIT Press.
+Shibo Hao, Yi Gu, Haodi Ma, Joshua Jiahua Hong, Zhen Wang, Daisy Zhe Wang, and Zhiting Hu.
+ 2023. Reasoning with Language Model is Planning with World Model. In Proceedings of the
+2023 Conference on Empirical Methods in Natural Language Processing, EMNLP 2023, pages
+8154-8173, Singapore. Association for Computational Linguistics.
+Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul Arora, Steven Basart, Eric Tang, Dawn Song:
+and Jacob Steinhardt. 2021. Measuring Mathematical Problem Solving With the MATH Dataset.
+In Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks
+1, NeurIPS Datasets and Benchmarks 2021.
+11

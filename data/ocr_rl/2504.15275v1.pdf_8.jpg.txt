@@ -1,0 +1,43 @@
+follows. This issue stems from the current architecture of discriminative PRMs (i.e., the causal
+attention mask). Our solution is adding GT-level signal as an aid, such as verifiable rewards in
+PURE-PRM+VR. Another potential solution is the generative PRMs, which we leave for future work.
+.1
+1.1.5
+.
+1.02
+320
+34pingSteps
+Training Steps
+Figure 3: Training curves for PURE-PRM+VR with doubled process rewards based on Qwen2.5-
+7B. The correctness of responses are judged by the verifier. Process-aggregated outcome reward
+(bottom-left) is the summation of transformed process rewards for one response. No smooth is
+applied. Training collapses at step 365, showing a sharp drop of rewards and accuracy.
+5.2Causes of Training Collapse
+ In this section, we train Qwen2.5-7B using PURE-PRM+VR with doubled process rewards, and
+show the training curves of pattern-related metrics in Figure 3, including response length, clip ratio,
+repetition score, rewards, and accuracy on MATH-500. The clip ratio measures how often responses
+are cut off due to the maximum generation length limit. The repetition score evaluates how repetitive a
+response is by calculating the longest common prefix (LCP) lengths between all pairs of its suffixes 3.
+We consider responses with repetition score above 0.2 as highly repetitive. Details on metrics are
+ provided in Appendix B.
+As shown in Figure 3, training collapses at step 365, showing a sharp drop of rewards and accuracy.
+ Before step 360, incorrect responses judged by the verifier are longer and more repetitive than the
+correct responses, but that does not collapse the training. Both the clip ratio and high repetition ratio
+for correct responses remain at 0 until step 361. After that, the response length, clip ratio, and high
+repetition ratio for both incorrect and correct responses rise sharply until step 380. Based on these
+observations, we derive the following conclusions:
+Long and highly repetitive “correct' responses cause training collapse. At step 361, the clip
+ratio and high repetition ratio for correct responses become greater than O. This large number of
+positive signals for repetitive patterns is fatal to training. We refer to these samples as pseudo-positive
+samples. We attempt to treat pseudo-positive samples as incorrect samples and assign 0 rewards
+instead of +1 rewards, but this does not help much. The model learns to repeat content in ways that
+the LCP function can not detect, as detailed in Appendix B. Verifiers can not identify pseudo-positive
+samples. While PRM has the potential to detect them, it currently fails to do so because such patterns
+are not included in its training data. This highlights a need for future PRM development to not only
+assess the correctness of steps but also evaluate the quality of patterns.
+The model learns repetitive patterns quickly, leading to collapse within 5 gradient steps. From
+the unusual metrics at step 361 to the training collapse at step 365, the model rapidly learns to repeat
+content. Our training setup ensures one gradient step per training step, meaning the collapse happens
+within just 5 gradient steps.
+This is implemented using a function from Open-Reasoner-Zero (Hu et al., 2025).
+9

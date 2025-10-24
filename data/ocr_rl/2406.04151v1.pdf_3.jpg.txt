@@ -1,0 +1,203 @@
+ generates the thought ht+1 ~ Te(-le, u, h1, @1, 01,., ht, at, Ot) first and the subsequent action
+@t+1 ~ Te(·le, u, h1, @1, 01, ..., ht, @t, Ot, ht+1). The trajectory is represented as:
+T=(h1,a1,O1,..,OT-1,hT,aT)~πθ(T|e,),
+(1)
+T
+T
+πe(ht,atle,u,Ct-1) =
+πo(atle, u,ct-1, ht) To(htle,u,Ct-1),
+To(T|e,u) =
+(2)
+t=1
+t=1
+where T is the interaction rounds, and Ct-1 = (h1, @1 , O1, ., ht-1, @t-1, Oot-1) represents the inter-
+active history up to t - 1. The final reward r(e, u, 7) E [0, 1] is then computed.
+3
+ AGENTGYM: Platform, Benchmark Suite and Trajectory Set
+AGENTGYM is a framework designed to help
+Table 1: Comparison of AGENTGYM with other
+the community easily evaluate and develop
+ agent frameworks covers several aspects: the num-
+ generally-capable LLM-based agents. It fea-
+ ber of environments, presence of an interactive
+ tures diverse interactive environments and tasks
+platform and its usage, availability of trajectory
+with a unified format, i.e., ReAct format [35]. It
+ sets, support for evolution, and the evolution mode.
+supports real-time feedback and concurrency,
+ Frameworks
+Env.
+ Inter. Plat.
+Traj.
+Evol.
+and is easily scalable. We include 14 envi-
+AgentBench [36]
+B
+Eval
+No
+No
+ ronments and 89 tasks across web navigating.
+AgentBoard [31]
+12
+Eval
+No
+No
+AgentOhana [18]
+10
+No
+Yes
+No
+text games, house-holding tasks, digital games,
+Pangu-Agent [37]
+6
+No
+Yes
+Single-Env
+embodied tasks, tool-using and programming.
+AGENTGYM (Ours)
+4
+Eval & Train
+Yes
+Multi-Env
+They are challenging for current LLM-based
+ agents. For web navigating task, we introduce
+Table 2: Statistics of AGENTGYM, including the
+WebArena (WA) [24] and WebShop (WS) [25].
+ count of task types, instruction set size, evaluation
+We include MAZE (MZ) and Wordle (WD) [28]
+set size, size of trajectory sets (AGENTTRAJ and
+in text games. We choose ALFWorld (ALF)
+AGENTTRAJ-L), and average rounds of each envi-
+[29] for house-holding tasks. We include Sci-
+ronment.
+World (Sci) [26] and BabyAI (Baby) [27] in
+Env.
+Task Num
+Instr.
+Eval.
+Traj
+Traj-L Rounds
+embodied tasks. We choose TextCraft (TC) [30]
+WA
+3
+812
+20
+WS
+1
+6910
+200
+1000
+3930
+5.1
+for digital games. We get Tool-Weather (WT),
+MZ
+240
+25
+100
+215
+4.3
+Tool-Movie (MV), Tool-Academia (AM), Tool-
+WD
+980
+500
+955
+4.3
+>
+ Sheet (ST) and Tool-TODOList (TL) [31] for
+ALF
+6
+3827
+200
+500
+2420
+13.3
+Sci
+30
+2320
+200
+1000
+2120
+19.9
+ tool using tasks. We establish BIRD (BD) [32]
+Baby
+40
+900
+90
+400
+810
+5.7
+for programming tasks. See Appendix C for
+TC
+1
+544
+100
+300
+374
+8.0
+WT
+343
+environment details. The comparison between
+20
+160
+311
+5.5
+MV
+238
+20
+100
+215
+4.0
+AGENTGYM and other frameworks is demon-
+1
+AM
+1
+20
+20
+0
+0
+strated in Table 1.
+ST
+20
+20
+0
+0
+TL
+155
+20
+70
+135
+5.6
+BD
+1
+3200
+200
+2000
+3000
+1.0
+Platform architecture and
+components.
+Total
+89
+20509
+1160
+6130
+14485
+ Recognizing the diverse dependencies inherent
+to different agent environments, AGENTGYM
+deploys separate services for each environment in a user-friendly manner to prevent conflicts. The
+clients can communicate with environments using HTTP protocol. At the core of this architecture is
+the controller, which acts as a conduit for interactions between agents and environmental services,
+providing an encapsulated, unified interface of environmental functions or operations for agents to
+ invoke. Additionally, we implement user-friendly components such as the evaluator, trainer, and
+ data collection pipeline to support community development. Figure 4 in Appendix D illustrate the
+architecture design of the platform.
+Instruction collecting and benchmark construction.  We have collected 20509 instructions and
+ queries across environments and tasks. For tasks that already have an abundance of instructions, such
+as WebShop and ALFWorld, we primarily rely on their original source. Meanwhile, for tasks with
+fewer instructions, like tool-using tasks, we expand upon them using self-instruct and instruction
+evolution methods, specifically by prompting GPT-4 to generate new instructions [33; 34]. The details
+ are in Appendix C. We then extract a diverse and challenging subset Qevat of 1160 instructions from
+each environment to construct a benchmark suite AGENTEvAL, which can comprehensively evaluate
+LLM-based agents. The remained instruction set is denoted as Q = Ueee Qe, where Qe means the
+remained instructions of environment e.
+4

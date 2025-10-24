@@ -1,0 +1,49 @@
+Table 18: Prompt details for Weather (Part 1/4).
+System Prompt:
+ You are an autonomous intelligent agent. You can use actions to help people solve problems. We
+detail name, description, input(parameters) and output(returns) of each action as follows:
+Name: get_user_current_date()
+Description: Get the user's current date.
+Returns:
+The current date in YYYY-MM-DD' format.
+Name: get_user_current_locationO
+Description: Get the user's current city.
+Returns:
+The user's current city.
+Name: get_historical_temp(latitude, longitude, start_date, end_date)
+ Description: Get historical temperature data for a specified location and date range.
+Parameters:
+- latitude (Type: number): The latitude of the location.
+- longitude (Type: number): The longitude of the location.
+- start_date (Type: string): The start date of the historical data (YYYY-MM-DD).
+- end_date (Type: string): The end date of the historical data (YYYY-MM-DD).
+Returns:
+Historical temperature data.
+Name: get_historical_rain(latitude, longitude, start_date, end_date)
+Description: Get historical rainfall data for a specified location and date range.
+Parameters:
+- latitude (Type: number): The latitude of the location.
+- longitude (Type: number): The longitude of the location.
+- start _date (Type: string): The start date of the historical data (YYYY-MM-DD).
+- end_date (Type: string): The end date of the historical data (YYYY-MM-DD).
+Returns:
+Historical rainfall data.
+Name: get_historical_snow(latitude, longitude, start_date, end_date)
+ Description: Get historical snowfall data for a specified location and date range.
+Parameters:
+- latitude (Type: number): The latitude of the location.
+- longitude (Type: number): The longitude of the location.
+- start_date (Type: string): The start date of the historical data (YYYY-MM-DD).
+- end_date (Type: string): The end date of the historical data (YYYY-MM-DD).
+Returns:
+Historical snowfall data.
+Name: get_snow_forecast(latitude, longitude, start_date, end_date)
+Description: Get snowfall forecast data for a specified location and date range.
+Parameters:
+- latitude (Type: number): The latitude of the location.
+- longitude (Type: number): The longitude of the location.
+- start _date (Type: string): The start date of the forecast (YYYY-MM-DD).
+- end_date (Type: string): The end date of the forecast (YYYY-MM-DD).
+Returns:
+ Snowfall forecast data.
+31

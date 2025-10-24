@@ -1,0 +1,64 @@
+Prompt
+Prompt
+If we express 3x² +  - 4 in the form a(x - h)2 + k,then 
+Suppose the roos of the polynomial x -mz +n are positive
+what is k?
+prime integers (not necessarily distinct). Given that m < 20,
+how many possble values o n are there?
+Response
+We complete the square.fFirst, we factor out of the
+Response
+Let p and q be the prime roots.f Then, we know that 
+terms 3x2 + z to get3(x2 + ).f We can square z + 
+m = p + q and n = pq.f Since m < 20, the primes p 
+to get x² ++ ,sot 
+ and q must both be less than 20.t
+(x² +
+The primes Ies than 20 are 2, 3,5, 7, 11, 13, 17, 19.f
+3.
+36
+Now we lst al posible pairs (p, q) such that p +q < 20.f
+11
+3 t
+:3fc -
+36
+remembering to also include the cases in which p = q:t
+6
+3 (x -
+1
+(2,2),(2,3), (2,5), (2, 7), (2, 11), (2, 13), (2, 17)t
+6/
+12
+(3, 3), (3, 5), (3, 7),(3, 11),(3, 13)t 
+(5,5),(5,7), (5, 11), (5,13)t
+(7,7),(7,11)
+There are 7 + 5 + 4 + 2 = 18 pairs in total.t Each pair 
+produces a value for n, and furthermore, t these values are
+all distinct, because every positive integer has a umique prime
+49
+We see that k
+12
+factorization.t Thus, there are18possible values for n.t
+Figure B.1: Examples of solutions separated into its reasoning steps on the MATH dataset. Steps
+ are highlighted using distinct colors. f denotes the reasoning step boundary.
+Advantage Estimation Once the estimated values V&(st) are obtained, the advantages A(st, @t)
+ are computed using the GAE (Schulman et al., 2016):
+A(st,at) ≈AGAE(st, at)
+(13)
+(1-X)(A(1) + XA(2) + x²A(3)
+(14)
+)8++
+(15)
+t+t+Vb(st++1)-
+-1
+Vb(st+t)
+(16)
+where Ot = rt + V(st+1) - V(st) is the temporal difference error, 入 is the GAE parameter, and
+ is the discount factor. Also, we have:
+rt+rt+1+·.·+
+1rt+k-1+V(st+k)—Vb(st).
+(17)
+Adjusting the GAE parameter X allows for a trade-off between bias and variance in the advantage
+estimates. However, as we discuss in Appendix C.6, we found that X = 1 works best in our exper-
+iments (similar to the findings of Trung et al. (2024) and Ahmadian et al. (2024). In this case, the
+16

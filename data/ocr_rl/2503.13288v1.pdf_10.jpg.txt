@@ -1,0 +1,217 @@
+A Implementation Details
+B
+Algorithm of Φ-Decoding
+The pseudo code of Φ-Decoding is presented in
+A.1 Calculation of FLOPS
+Algorithm 1. To make a high-level overview of Φ-
+Following (Kaplan et al., 2020), we calculate the
+ Decoding, we also provide the pipeline in Figure 6.
+ inference-time FLOPS to measure the computa-
+tional efficiency.  The definition of the metric
+Question
+FLOPS is:
+FLOPS  6nP
+(12)
+Timestamp t
+Step
+where n represents the total number of the output
+Rollout
+tokens, and P is the number of parameters of the
+LLM. In the tables above, we report the average
+ results of FLOPS across the benchmarks.
+In-Width
+Pruning
+Next
+timestamp
+A.2  Inference Setup
+Step
+We provide the detailed implementation setup in
+Foresight
+Table 5. Considering the huge cost ahead, the hy-
+√
+ perparameters are merely searched within a very
+Calculate
+small range. We leave it for future works to derive
+ Step Value
+ the optimal experimental configuration.
+&
+Sample
+Task
+Hyper-Parameter Setup
+√
+LLaMA3.1-8B-Instruct
+In-Depth
+GSM8K
+M=4 
+N=4
+(Tmin,Tmax)=(4,8)
+K=3
+6=0.7
+Pruning
+MATH-500
+M=4
+N=4
+(Imin,Tmax)=(4,8)
+K=3
+6=0.7
+GPQA
+M=4
+N=4
+(Tmin,Tmax)=(1,8)
+K=3
+6=0.7
+ReClor
+M=4
+N=4
+(Tmin,Lmax)=(4,8)
+K=3
+6=0.7
+break
+LogiQA
+M=4
+N=4
+(Tmin,Tmax)=(4,8)
+K=3
+6=0.7
+ARC-C
+M=4
+N=4
+(Tmin,Tmax)=(4,8)
+K=3
+6=0.7
+AIME2024
+(Tmin,Tmax)=(32,64)
+Complete
+M=3
+N=2
+K=3
+6=0.7
+Mistralv0.3-7B-Instruct
+&
+N=4
+ Sample
+GSM8K
+M=4
+(Tmin,Tmax)=(2,8)
+K=3
+6=0.7
+MATH-500
+M=4 
+N=4
+(Imin,Tmax)=(1,8)
+K=3
+6=0.7
+GPQA
+M=4
+N=4
+(Tmin,Tmax)=(1,8)
+K=3
+6=0.7
+ReClor
+M=4
+N=4
+(Tmin,Tmax)=(2,8)
+K=3
+6=0.7
+N=4
+LogiQA
+M=4
+(Tmin,Tmax)=(2,8)
+K=3
+6=0.7
+N=4
+K=3
+Step Sequence
+ARC-C
+M=4
+(Tmin,Tmax)=(2,8)
+6=0.7
+Qwen2.5-3B-Instruct
+GSM8K
+M=4 
+N=4
+(Tmin,Tmax)=(4,8)
+K=3
+6=0.7
+Figure 6: Overall pipeline of Φ-Decoding.
+MATH-500
+M=4
+N=4
+(Tmin,Tmax)=(4,8)
+K=3
+6=0.7
+GPQA
+M=4
+N=4
+(Tmin,Tmax)=(3,8)
+K=3
+8=0.7
+ReClor
+M=4
+N=4
+(Imin,Emax)=(4,8)
+K=3
+6=0.7
+LogiQA
+M=4
+N=4
+(min,Lmax)=(4,8)
+K=3
+6=0.7
+N=4
+K=3
+C
+Generalization to Smaller LLMs
+ARC-C
+M=4 
+(Tmin,Tmax)=(4,8)
+6=0.7
+LLaMA3.1-70B-Instruct
+ Besides the generalization to 70B-sized backbone,
+GSM8K
+M=4 
+N=4
+(Imin,Tmax)=(7,8)
+K=3
+6=0.7
+MATH-500
+M=4
+N=4
+(Tmin,Tmax)=(3,8)
+K=3
+6=0.7
+we also supplement the evaluations on 3B-sized
+ReClor
+M=4
+N=4
+(Tmin,Tmax)=(2,8)
+K=3
+6=0.7
+model.
+ Table 8 presents the performances on
+LogiQA
+M=4
+N=4
+(Tmin,Tmax)=(6,8)
+K=3
+6=0.7
+Qwen2.5-3B-Instruct model.
+DeepSeek R1-Distill-LLaMA-8B
+AIME2024|M=4N=4
+(Tmin,Tmax)=(16,32)
+K=3
+6=0.7
+Compared with the auto-regressive chain-of-
+thought baseline, Φ-Decoding provides obvious
+Table 5: Experimental setup of Φ-Decoding. M denotes
+ performance gains across 6 reasoning benchmarks,
+the step beam size. N is the number of rollouts for
+improving the average performance by 3.80%.
+ each step beam. Tmin and Tmax represent the least and
+ the most foresight step number respectively. K is the
+D
+Accuracy of Step Value Estimation
+ number of clusters while & means the early-stopping
+threshold using clustering.
+ To measure whether the estimated step value aligns
+with the actual rewards, we conduct the analysis

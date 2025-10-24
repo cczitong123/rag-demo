@@ -1,0 +1,49 @@
+RhoMath 1.1B
+DeepSeekMath 7B
+45%
+↑
+Method
+40%
+VinePPO
+PPO
+35%
+5.0%
+30%
+KL[nelITref ]
+Figure 6: Task accuracy as a function of KL divergence during training on the MATH dataset.
+VinePPO achieves higher accuracy, reflecting more efficient credit assignment and focused updates.
+ (Lin et al., 2024), both of which have been trained on diverse mathematical and natural language
+corpora. Having different sized models allows evaluating the effect of scaling. We focus on math-
+ematical reasoning datasets MATH (Hendrycks et al., 2021), consisting of competition-level math-
+ematical problems, and GSM8K (Cobbe et al., 2021), containing simpler grade-school level math
+word problems. Both datasets are well-established and present a range of difficulty levels that allow
+for comprehensive evaluation. For each dataset, we finetune the base LLMs on its respective training
+sets to obtain the initial SFT policy (Tref). In all experiments, we employ full-parameter finetuning
+to allow utilization of models' full capacity (Sun et al., 2023; Biderman et al., 2024).
+ Evaluation We evaluate model performance on the test sets of each dataset, using accuracy
+(Pass @ 1) as our primary metric, which measures the correctness of the final answers produced by
+the models. As our baseline, we adopt the standard PPO framework, as commonly implemented for
+LLM finetuning (Ouyang et al., 2022; Huang et al., 2024). Additionally, we compare them against
+RL-free methods that doesn't have explicit credit assignment mechanisms: RestEM (Singh et al.,
+2024), a form of Iterative Rejection Finetuning (Yuan et al., 2023; Anthony et al., 2017) and DPO+
+(Pal et al., 2024), variant of DPO with strong performance on reasoning tasks. All methods are
+initialized from the same SFT checkpoint to ensure a fair comparison.
+Training Details and Hyperparameters  To ensure standard PPO (and its value network) has a
+healthy training and our evaluation reflects its full potential, we first focus our hyperparameter search
+on PPO parameters (such as KL penalty coefficient, batch size, minibatch size, GAE X, number of
+epochs per iteration) and apply all well-known techniques and best practices (Huang et al., 2024;
+Ivison et al., 2024) in PPO tuning (Refer to Appendix C.2 for the full list). Following previous work
+(Pal et al., 2024; Singh et al., 2024), we set the task reward R to be a binary function that only checks
+final answer against the ground truth. VinePPO borrows the exact same hyperparameters from PPO
+and only modifies the advantage A(st, at) estimation, keeping the rest of the pipeline unchanged.
+This allows us to isolate the effect of accurate credit assignment. We found that sampling K = 9
+trajectories in VMc performs well; the effect of varying K is fully analyzed in Section 6.1. For the
+other baseline, we closely follow the original setup while ensuring consistency in training conditions
+for a fair comparison. We choose the best checkpoint based on a held-out validation set for all
+experiments. Full implementation details, including all hyperparameters and training procedures,
+ are provided in Appendix C.6.
+6RESULTS
+We evaluate the effect of accurate credit assignment on four key measures of model finetuning ef-
+ficiency and success: task performance, KL divergence, temperature tolerance, and computational
+efficiency. Our experimental setup is designed to control for and isolate the impact of credit assign-
+ment on each of these measures.

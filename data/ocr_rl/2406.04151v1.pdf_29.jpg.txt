@@ -1,0 +1,14 @@
+Table 17: Prompt details for WebArena (Part 2/2).
+Instruction:
+Observation:
+Tab 0 (current): Projects · Dashboard · GitLab
+[1] RootWebArea 'Projects · Dashboard · GitLab' focused: True
+[271] link 'Skip to content'
+[398] link 'Dashboard'
+[482] button " hasPopup: menu expanded: False
+[1947] textbox 'Search GitLab' required: False
+[1907] generic 'Use the shortcut key <kbd>/</kbd> to start a search'
+URL: http://gitlab.com/
+OBJECTIVE: Checkout merge requests assigned to me
+PREVIOUS ACTION: None
+30

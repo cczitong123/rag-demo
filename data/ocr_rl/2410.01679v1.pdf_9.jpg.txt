@@ -1,0 +1,50 @@
+ReasoningProgress
+Figure 10: Visualizing the Mean Absolute Error (MAE) of the value predictions at different point
+of the reasoning chain. Value Network in PPO fails to generalize as the reasoning chain progresses,
+while VinePPO's value estimates become more accurate as the model become more deterministic.
+(a) Value
+(b) TopActi
+100%
+Q
+75%
+Method
+VinePPO
+50%
+PPO
+5
+Random
+000
+400
+500
+Step
+Step
+Figure 11: (a) Value prediction accuracy formulated as a classification problem, where a prediction
+is considered correct if it falls within 0.05 of the ground truth. (b) Accuracy of identifying the top
+action in a set of five possible next states. VinePPO consistently outperforms the value network
+from the same initial state and evaluate if the method correctly identifies the resulting next state
+with the highest ground truth value. As shown in Figure 11.b, PPO's value network performs near
+chance levels for much of the training, with slight improvements over time. In contrast, VinePPO
+ consistently identifies the top action with high accuracy throughout training.
+Error Per Reasoning Step To understand value computation mechanisms, we visualize the pre-
+diction error at each reasoning step within a trajectory. As shown in Figure 10, PPO's estimation
+error increases as reasoning progresses. We hypothesize this occurs because early steps have lower
+diversity and resemble training data more, allowing the value network to rely on memorization.
+Later, as space of states become much larger, they become unfamiliar and the network struggles to
+generalize. VinePPO's prediction error decreases with reasoning progression. We attribute this to
+the model becoming more deterministic in later steps as it conditions on bigger and longer context.
+This determinism enables more accurate estimates from the same number of MC samples.
+8
+DISCUSSION
+Accurate credit assignment has profound implications on the performance of RL tuning of LLMs.
+As we've demonstrated, standard PPO, despite outperforming most RL-free baselines, suffers from
+suboptimal value estimation. More importantly, its scaling behavior is concerning; PPO struggles
+with increasingly diverse trajectories and tends to perform worse as tasks become more complex.
+VinePPO, on the other hand, is a viable alternative. As shown in Section 6.4, it offers lowered mem-
+ory requirements and better performance with the same computational budget. VinePPO could also
+be a particularly attractive option for frontier LLMs as even doubling the post-training compute is
+negligible compared to their pre-training costs (Ouyang et al., 2022)7. Given the major investments
+in pre-training compute and data collection of these models, it is imperative for model developers
+to employ post-training methods that provide more accurate updates, avoiding the high-variance
+ adjustments caused by inferior credit assignment. Additionally, VinePPO offers a straightforward
+For example, InstructGPT used nearly 60 times more compute for pre-training (Ouyang et al., 2022).
+10

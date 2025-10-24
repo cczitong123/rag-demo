@@ -1,0 +1,41 @@
+4.2 Mitigating Bias with X-Return
+One-step temporal difference (TD) errors have high bias and perform poorly when the value func-
+tion is not well-initialized, resulting in inefficient learning. To address this, we incorporate X-
+return (Schulman et al., 2015) to improve the updates for Q-function and V-function. By definition,
+we know that V"(sh) is the sum of reward gained by next n actions and V"(sh+n), or formally,
+V"(sh) =ET~π [Vπ(Sh+n) +△,n(T)],
+where 7 is a trajectory and
+π(ah+|Sh+t)
+△h,n(T)=
+[r(sh+l,ah+t) -βlog 
+Tref(ah+lSh+t))
+=0
+Given a trajectory T = [so, ao,"": , SH,@aH, we use the empirical samples to estimate the n-step
+ return and define the empirical n-step return as:
+G(sh)= Va(sh+n)+ △An(T).
+It is worth noticing that G3(sh) is exactly the target in (4.3). Now we are able to define A-return,
+which is the weighted average of all n-step returns:
+(sh)， if入<1
+G,(Sh) =
+if入=1
+We replace the target for value updates in (4.3) from one-step return G
+where Φ and 0 is the copy of Φ and 0 but are not counted into the back-propagation gradients. Now
+we have the loss function for the value network as follows:
+Lv(b) =EsneD [(G6(8h)- V(sh)]
+(4.6)
+loss for Q-function (which is parameterized by Te) with X-return is:
+Lπ(0) = E(sn,an,sh+1)~D[(Vs(sh) + βlog πθ(ahn|sh) - T(sh,ah) - (
+G,可(Sh+1)²
+(Vb(sh)+βl0og mre(ahsh)
+πθ(an18h)
+=E(sh,@h,Sh+1)~D
+—r(Sh,ah)—G6(sh+1)
+(4.7)
+4.3  Reweighting Offine Data with Importance Sampling
+As we have mentioned in Remark 4.1, the optimization objective (4.1) and (4.2) agree with Bellman
+equation only when the dataset is online sampled from Tg. However, in the offline setting, the data
+is pre-collected from Tref, causing a distributional shift between the behavior policy Tref which
+generated the data, and the target policy To. In order to mitigate this mismatch, we employ
+importance sampling to reweight the offline data to match the distribution of trajectories generated
+by the current policy. It enables us to leverage ofline datasets in an online RL framework.
+7

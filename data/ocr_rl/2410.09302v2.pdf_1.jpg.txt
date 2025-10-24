@@ -1,0 +1,46 @@
+key procedures is to align language models with human preferences or task-specific requirements
+by reinforcement learning (RL) (Bai et al., 2022; Touvron et al., 2023). Canonically, the alignment
+training pipeline consists of two stages (Ouyang et al., 2022). In the first stage, a reward model
+under the Bradley-Terry model (Bradley and Terry, 1952) is trained on human or environment-
+labeled preference data. Then the language model is trained by online RL algorithms like Proximal
+Policy Optimization (PPO) (Schulman et al., 2017) with the reward signals provided by the reward
+ model trained in the first stage.
+ Despite the good performance achieved, online RL methods usually involve sampling during
+training, which is both costly and unstable compared to offline methods (Choshen et al., 2020).
+These issues are overcome by ofline preference learning methods, of which the representative is
+Direct Preference Optimization (DPO) (Rafailov et al., 2024). DPO and its follow-ups (e.g., Zha0
+et al. (2023); Azar et al. (2024)) treat the language model as the policy model and reward model
+simultaneously and train the model on ofline pairwise preference data directly, therefore eliminating
+the need for a separate reward model. Although simple, direct preference learning has been shown
+to be effective and efficient in LLM alignment (Tunstall et al., 2023).
+However, in practice, sometimes it is hard to acquire pairwise data required by the above
+methods. This issue becomes particularly severe in the context of math problem solving or code
+ generation when generating high-quality data requires domain-specific expertise (Saunders et al.,
+2022; Bowman et al., 2022). This drawback of DPO is circumvented by the recently proposed
+ Direct Reward Optimization (DRO) (Richemond et al., 2024). DRO formulates the LLM generation
+task as a bandit and adopts the soft actor-critic (SAC) framework (Haarnoja et al., 2018), where
+the advantage is directly parameterized by the language model. Consequently, DRO inherits the
+advantage of offline policy gradient and gets rid of the dependency on pairwise data.
+Table 1: A comparison between DQO, ofline learning algorithms, including supervised fine-tuning
+(SFT), reject sampling (RS) (Dong et al., 2023), DPO (Rafailov et al., 2024), KTO (Ethayarajh
+et al., 2024), DRO (Richemond et al., 2024) and online algorithm PPO (Schulman et al., 2017).
+DQO enjoys all the benefits listed in the left-most column.
+SFT|RS|DPO|KTODRO|PPODQO
+ Free from online sampling during training
+Learn from negative samples
+X
+Learn from unbalanced samples
+X
+ Ability to use process supervision
+ Nevertheless, DRO treats the process as a bandit problem, which neglects the intrinsic long-
+horizon nature of a wide spectrum of tasks that require complex multi-step reasoning like math
+problem solving and code generation (Kang et al., 2024; Miao et al., 2024), where an erroneous
+reasoning is almost fatal. Previous RL research found that if rewards are only provided at the
+end of the episode, discovering this sparse reward signal is a hard exploration problem and sparse
+reward functions may not be able to meaningfully distinguish between a wide range of different
+policies, which makes the training ineffcient (Riedmiller et al., 2018; Wilcox et al., 2022). In the
+meanwhile, recent studies show that signals from process reward models (PRMs) can further boost
+the performance of language model (Zhang et al., 2024a; Lightman et al., 2023). The positional
+information of PRM scores usually implies the critical mistakes in the reasoning and therefore
+provides stronger supervision signals. However, if the whole generation process is simplified as a
+2

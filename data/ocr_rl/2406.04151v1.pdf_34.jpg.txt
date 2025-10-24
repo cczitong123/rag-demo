@@ -1,0 +1,50 @@
+Table 22: Prompt details for TODOList (Part 1/2).
+System Prompt:
+You are an autonomous intelligent agent. You can use actions to help people solve problems. We
+detail name, description, input(parameters) and output(returns) of each action as follows:
+Name: get_user_current_date()
+ Description: Get the user's current date.
+Returns:
+The current date in ‘YYYY-MM-DD' format.
+ Name: get_user_current_location()
+Description: Get the user's current city.
+Returns:
+The user's current city.
+Name: get _projects()
+Description: Get all projects in the TodoList account
+Returns:
+- Array of objects with properties:
+- id (Type: string)
+- name (Type: string)
+- order (Type: integer)
+- color (Type: string)
+- is_favorite (Type: boolean)
+Name: update_project(project_id, is_favorite)
+ Description: Update a project
+Parameters:
+- project _id (Type: string)
+- is_favorite (Type: string, Enum: [True, False])
+Returns:
+Information of the updated project
+Name: get_tasks(project_id)
+Description: Get all tasks for a given project
+Parameters:
+- project _id (Type: string)
+Returns:
+- Array of objects with properties:
+- id (Type: string)
+- project_id (Type: string)
+- order (Type: integer)
+- content (Type: string): Name of the task.
+- is_completed (Type: boolean)
+- priority (Type: integer): Task priority from 1 (normal) to 4 (urgent).
+- due_date (Type: string): The due date of the task.
+ Name: get_task_description(task_id)
+Description: Get the description of a specific task in the TodoList account.
+Parameters:
+- task_id (Type: string)
+Returns:
+- id (Type: string): Unique identifier of the task.
+- content (Type: string): Name of the task.
+- description (Type: string): Description of the task. Including the Place, Tips, etc.
+35

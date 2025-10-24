@@ -1,0 +1,46 @@
+Table 14: Prompt details for Wordle.
+System Prompt:
+You are an expert wordle player. Welcome to the game of Wordle. Your objective is to guess
+a hidden 5 letter word. You have 6 attempts to guess it correctly and you should try to guess
+it in as few attempts as possible. When guessing the word, you should format your word as a
+space separated sequence of letters, like "s h i r e” for example. After guessing the word, you
+will receive feedback from the game environment in the form of a sequence of 5 space separated
+letters like "b y g g b", where each letter indicates some information about the hidden word. The
+environment will return one of three letters - *“b","“g", or "y”' - for each letter in the word you
+ guessed. We describe the meaning of each letter below:
+"b": If the environment returns a *b", it means that the letter at that position in your guessed word
+is not in the hidden word.
+"y": If the environment returns a “y", it means that the letter at that position in your guessed
+word is in the hidden word but is not in the correct position.
+"g": If the environment returns a “g", it means that the letter at that position in your guessed
+word is in the hidden word and is in the correct position.
+As a note, if you guess an invalid word (e.g. not a 5 letter word or a word not in the vocabulary),
+the environment will respond with an "invalid word" message. In general though, you should use
+this information returned by the environment to update your belief about what the hidden word
+might be and adjust your next guess accordingly.
+Instruction:
+ Now let's start a new game. Remember, the word you guess should be strictly in the vocabulary.
+ You should return your thought and your word strictly in the formation mentioned above.
+Table 15: Prompt details for BIRD.
+System Prompt:
+ Given you a description of a SQLite database system, I will ask you a question, then you should
+help me operate the SQLite database with SQL to ans wer the question.
+You have to explain the problem and your solution to me and write down your thoughts. After
+thinking and explaining thoroughly, you should give a SQL statement to solve the question. Your
+response should be like this:
+Thought: Your thought here.
+Action: SELECT * FROM table WHERE condition;
+You MUST put SQL in markdown format without any other comments. Your SQL should be in
+One line. Every time you can only execute one SQL statement.
+Instruction:
+ debit_card_specializing contains tables such as customers, gasstations, products, transactions_1k,
+yearmonth. Table customers has columns such as customerid, client segment, currency. cus-
+tomerid is the primary key. Table gasstations has columns such as gas station id, chain id, country.
+chain segment. gas station id is the primary key. Table products has columns such as product id,
+ description. product id is the primary key. Table transactions_1k has columns such as transaction
+id, date, time, customer id, card id, gas station id, product id, amount, price. transaction id is
+the primary key. Table yearmonth has columns such as customer id, date, consumption. is the
+primary key. The date of yearmonth is the foreign key of client segment of customers.
+Among the transactions made in the gas stations in the Czech Republic, how many of them are
+taken place after 2012/1/1?
+28

@@ -1,0 +1,38 @@
+SAUNDERS, W., YEH, C., WU, J., BILLS, S., OUYANG, L., WARD, J. and LEIKE, J. (2022)
+Self-critiquing models for assisting human evaluators. CoRR .
+SCHULMAN, J., MoRITz, P., LEVINE, S., JoRDAN, M. and ABBEEL, P. (2015). High-dimensional
+continuous control using generalized advantage estimation. arXiv preprint arXiv:1506.02438 .
+SCHULMAN, J., WoLSKI, F., DHARIWAL, P., RADFORD, A. and KLIMOV, O. (2017). Proximal
+policy optimization algorithms. arXiv preprint arXiu:1707.06347 .
+SHANI, L., ROSENBERG, A., CASSEL, A., LANG, O., CALANDRIELLO, D., ZIPORI, A., NOGA, H.,
+KELLER, O., PIOT, B., SzPEKTOR, I. ET AL. (2024). Multi-turn reinforcement learning from
+preference human feedback. arXiv preprint arXiv:2405.14655 .
+SHAO, Z., WANG, P., ZHU, Q., Xu, R., SoNG, J., ZHANG, M., LI, Y., Wu, Y. and GuO, D.
+(2024). Deepseekmath: Pushing the limits of mathematical reasoning in open language models.
+arXiv preprint arXiv:2402.03300 .
+SHENG, G., ZHANG, C., YE, Z., Wu, X., ZHANG, W., ZHANG, R., PENG, Y., LIN, H. and WU,
+C. (2024). Hybridflow: A fexible and effcient rlhf framework. arXiv preprint arXiv:2409.19256
+SNELL, C. V., KosTRIKOV, I., Su, Y., YANG, S. and LEVINE, S. (2023). Offine rl for natural
+language generation with implicit language q learning. In The Eleventh International Conference
+on Learning Representations.
+TEAM, G., ANIL, R., BORGEAUD, S., Wu, Y., ALAYRAC, J.-B., Yu, J., SORICUT, R., SCHALK-
+WYK, J., DA1, A. M., HAUTH, A. ET AL. (2023). Gemini: a family of highly capable multimodal
+models. arXiv preprint arXiv:2312.11805 .
+TEAM, G., MESNARD, T., HARDIN, C., DADASHI, R., BHUPATIRAJU, S., PATHAK, S., SIFRE, L.,
+RIVIERE, M., KALE, M. S., LoVE, J. ET AL. (2024). Gemma: Open models based on gemini
+research and technology. arXiv preprint arXiv:2403.08295 .
+TORNE, M., BALSELLS, M., WANG, Z., DESAI, S., CHEN, T., AGRAWAL, P. and GUPTA, A.
+(2023). Breadcrumbs to the goal: goal-conditioned exploration from human-in-the-loop feedback.
+In Proceedings of the 37th International Conference on Neural Information Processing Systems.
+TOUVRON, H., MARTIN, L., STONE, K., ALBERT, P., ALMAHAIRI, A., BABAEI, Y., BASHLYKOV,
+N., BATRA, S., BHARGAVA, P., BHOSALE, S. ET AL. (2023). Llama 2: Open foundation and
+fine-tuned chat models. arXiv preprint arXiv:2307.09288 .
+TUNSTALL, L., BEECHING, E., LAMBERT, N., RAJANI, N., RASUL, K., BELKADA, Y., HUANG,
+S., VON WERRA, L., FoURRIER, C., HABIB, N. ET AL. (2023). Zephyr: Direct distillation of
+lm alignment. arXiv preprint arXiv:2310.16944 .
+WANG, H., HAO, S., DoNG, H., ZHANG, S., BAO, Y., YANG, Z. and WU, Y. (2024a). Offine
+reinforcement learning for 1lm multi-step reasoning. arXiv preprint arXiv:2412.16145 .
+WANG, X., LI, B., SONG, Y., XU, F. F., TANG, X., ZHUGE, M., PAN, J., SONG, Y., LI, B.,
+SINGH, J. ET AL. (2024b). Opendevin: An open platforrm for ai software developers as generalist
+agents. arXiv preprint arXiv:2407.16741 .
+22

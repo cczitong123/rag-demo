@@ -1,0 +1,146 @@
+Rollout
+PRM
+ Sum-form 
+Min-form
+ 2 + √2 - (3 + 3√2), and let c
+3i. Let w be the
+Process
+sampling
+Process
+ Sampling
+Adv.
+Adv.
+result when z is rotated around c by π/4 counter-clockwise.Find w.
+Reward
+probability
+Reward*
+probability
+To find w, v
+need to rotate z around c by nt /4 counter-dockwise.
+0.97
+←
+2.54
+0.04
+-0.14
++
+around another complex number
+First, we find the vectorfrom c toz, whichisz - c.Then, we rotate
+thisvector byπ/4 counter-dockwiseusing thefrmula e (2一),
+0.75
+1.57
+0.04
+-0.19
+where θ = π/4.
+Finally, we ado
+back to the
+esult to find w
+0.99
+0.82
+←
+0.04
+0.23
+Let'so
+by step
+0.90
+-0.17
+0.04
+-0.27
+1.z
+- c=(2 +v2-(3+ 3v2)i) - (2 - 3i)= 3v2 -√2i
+-0.53
+-1.07
+-0.11
+0.32
+s+is+
+2.Ri/4
+0.70
+-0.54
+0.04
+0.21
+3.em/4、(z-c)=(+)·(3v2-V2i)=4+ 2i
+-0.70
+-1.24
+-0.17
+0.25
+4.w = c+ enti/4 (z - c) = (2 - 3i) +(4+ 2i) = 6-i
+-0.22
+-0.54
++
+-0.03
+0.08
+Therefore,th final answer is [6-.
+-0.32
+-0.32
++
+-0.05
+-0.05
+After RL updating
+Question
+Question
+Letz = 2 +√2 -(3 +3v2)i,andletc =2-3i. Letw bethe
+Letz = 2 + v2 - (3 + 3v2)i, and letc = 2 - 3i. Let w be the
+esult when z b rotated around c by T/4 counter-dockwise. Find w
+result when z is rotated around c by T/4 counter-dockwise. Find w
+ Response
+Response
+To find w, we need to rotate z around c by n/4 counter-
+To find the result, we follow these steps:
+clockwise. This can be done using the fornula for rotation of
+1. Translate z so that c is at the origin:
+a complex number around another conplex number.
+(2 + v2-(3+ 3√2)i)-(2-3i) = v2-3v2i
+First, we find the veetor from c to z, which is z
+c. Then, we
+2. Rotate the translated conplex number by π/4 co
+rotate this veetor by π/4 counter-clockwise using the
+furmula ein (- c), where B = π/4.
+clockwise.It iscquivalent tonultiplyingitbyeti/
+Finall we ad cbacktotheresult tofind w.
+(+)·(vz-3v2) = 
+'The final answer wil be placed within \hoxed[.
+= 4 - 2i
+(a) The response of the model after updating using the
+<onitthe
+caleulation steps which are all correet.>
+sum-form credit assignment method. The model
+3. Translate the result back
+ so that c is at its original posit
+learns to only output thinking steps without
+actually solving the problem!
+'Therefore, the result of the rotation is 6 - Si.
+ (b) The response of the model ater updating using the
+min-form credit assignment method.
+Figure 1: Comparison of summation-form and min-form credit assignment. Adv. and Process reward*
+in the table means advantage and transformed process reward, respectively. The incorrect steps in the
+rollout are highlighted in red, and our PRM reasonably assigns negative scores to these steps. For
+simplicity, advantage baseline and KL penalty terms are omitted in advantage calculation here, and
+discount factor  and transform temperature T are set to 1. Arrows indicate changes in sampling
+probability, with larger changes marked by contoured arrows.
+ For steps before the worst step, their existence as the input state induces LLM to generate the worst
+step. (ii) Steps after the worst step actually do not contribute to the objective.
+Therefore, we define the min-form credit assignment function as follows: For a n-step response, let
+step w be the worst step, i.e., w = arg min(r?, .•· , rR). The return G and state-action value Q
+ functions are defined as follows:
+[min(r?,..,rR),
+ift≤w
+G(st, at|T) =
+(3)
+10,
+ift>w
+Q"(st,at) = E [G(st,at|T)]
+(4)
+where T = (s1, @1, r7, -*: , 8n, an,r) denotes the trajectory. Eq. (4) is a quantitative expression of
+the above three-fold analysis of the objective. To implement this in the simplest way possible, we
+ transform the process rewards in trajectory T using:
+exp(-r2/T)
+r
+(5)
+Dn
+=1 exp(-r²/T)
+where T is the transform temperature, and r2* is the transformed process reward. The transform
+function assigns higher weights to lower rewards. After transformation, the rest of code remains
+unchanged. We explain this as follows. As the transform temperature T →> 0+, Eq. (5) yields
+rP*
+ r2, for the worst step w and r?*
+= 0 for i ≠ w. Setting  = 1, the return becomes: (i) For step
+4

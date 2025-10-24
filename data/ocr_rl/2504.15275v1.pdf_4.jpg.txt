@@ -1,0 +1,59 @@
+t≤w,
+G+
+.r*=ru=min(r，.··,rn)
+(6)
+i=t
+(ii) For t > w, Gt = 0. The return exactly matches Eq. (3) without altering the return computation logic.
+Simple implementation. To align with widely adopted token-level PPO loss, we convert step-level
+rewards to token-level rewards. We exclusively assign the transformed process reward to the final
+token of each step, with all other tokens receiving a reward of 0. To preserve algorithmic fexibility.
+we also support verifiable rewards assigned to the last token of the complete response, which can be
+used alongside process rewards.
+Analysis. Min-form credit assignment restricts the range of value function to be the same as that of
+the reward function, which contributes to stabilizing RL training. In contrast, for the summation-form
+credit assignment, the range of value is determined by the range of reward and the number of steps,
+causing excessive value as the number of steps increases and unintended reward hacking.
+We now visualize the differences between summation-form and our min-form credit assignment using
+a real training example. As shown in Figure 1, incorrect steps are highlighted in red, with arrows
+showing the magnitude and direction of changes in sampling probability. Steps with relatively large
+changes in sampling probability are marked by contoured arrows. Note that the first 3 steps are the
+thinking, and the subsequent 6 steps are the solution.
+Figure 1 shows that summation-form credit assignment significantly alters sampling probabilities,
+increasing the sampling probabilities for thinking steps and decreasing that for incorrect solution
+steps. However, this results in a shotcut towards reward hacking: the model learns to only output
+thinking steps without actually solving the problem! In other words, the model hacks the implicit
+pattern inside high-reward steps, i.e., thinking. In contrast, our min-form credit assignment reduces
+sampling probabilities across all steps, with the largest reduction at the first incorrect step. This aligns
+with the behavior of verifiable rewards (an incorrect final answer leads to a reduction in sampling
+probability of all steps) and assigns advantages more rationally based on step correctness.
+3.2Advantage Estimation
+Following the token-level rewards in § 3.1, we are ready to compute advantages. We compare
+several advantage estimators, including GAE (Schulman et al., 2017), RLOO (Ahmadian et al., 2024),
+GRPO (Shao et al., 2024), and REINFORCE++ (Hu, 2025), as discussed in & 5.3. RLOO are strong
+enough to produce stable and effective results.
+ For a single prompt, LLM generates K responses. The maximum generation length is limited to
+N. Let r and r* ( = 1, ** , N) denote the verifiable reward and token-level transformed process
+rewards for response y ( = 1, * : , K), respectively. The token-level advantage for y; is formulated 
+as follows:
+=1
+Ai,t = r²
+rk
+(7)
+K
+(K
+1)N
+k≠
+token-level baseline
+RLOO with verifiable reward
+RLOO with token-level transformed process rewards
+where t = 1, -: : , V. Specifically: (i) for verifiable rewards, we directly adopt RLOO. (ii) For process
+rewards, we employ a token-level baseline to avoid reward hacking, as discussed in the second case
+in § 5.1. Moreover, we normalize the baseline with the max generation length V instead of response
+length to avoid length biases, similar to concurrent work (Liu et al., 2025).
+4 Experiments
+4.1 PRM Training and Evaluation
+To conduct our RFT experiments, we first require a PRM to provide process rewards. We train our
+ PRM based on Qwen2.5-Math-7B due to its strong performance in mathematical tasks. Follow-
+ing Lightman et al. (2023), we treat the PRM training as a binary classification task. We replace the
+final layer of the model with a value head and train the model on the PRM800K dataset (Lightman
+5

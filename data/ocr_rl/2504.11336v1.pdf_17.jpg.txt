@@ -1,0 +1,74 @@
+Preprint. Under review.
+D.2 GPT4-as-Judge
+Unconditional generation. System prompt used and an example
+ Unconditional generation
+System prompt: You are evaluating two story generation models. First, analyze the
+outputs and note their properties. Then, make an argument for why one model is
+ better than the other, or state that both models perform similarly. Finally, Respond
+with WINNER: Story 1/2 (depending on which is better) or respond with DRAW if
+both are equal.
+User
+Story 1:
+"Once upon a time, there was a naughty bee named Buzzy.Buzzy loved to fly
+around the big tree and play with the other bees.One day, Buzzy saw a
+→
+big, juicy flower and wanted to eat it.But the flower was too high up
+for Buzzy to reach.\n\nBuzzy had an idea!He flew up to the top of the
+ tree and found a long stick.He used the stick to reach the flower and
+→
+ eat it.Buzzy was very happy and flew back down to tell the other bees
+about his adventure.\n\nThe other bees were impressed with Buzzy's
+→
+cleverness.They all decided to try and reach the flower too.They
+→
+worked together and used their wings to fly up to the top of the
+tree.Buzzy was proud of them and they all shared the delicious flower
+→
+together.From that day on, Buzzy and the other bees were known as the
+best bee team in the forest.",
+Story 2:
+"once upon a time, there was a naughty bee named Buzzy.Buzzy loved to fly
+→
+around the big tree and play with the other bees.One day, Buzzy saw a
+→
+big, juicy flower and wanted to eat it.But the flower was too high up
+→
+for Buzzy to reach.\n\nBuzzy had an idea!He flew up to the top of the
+→
+tree and found a long stick.He used the stick to reach the flower and
+eat it.Buzzy was very happy and flew back down to tell the other bees
+about his adventure.\n\nThe other bees were impressed with Buzzy's
+→
+cleverness.They all decided to try reaching the flower too.They
+→
+worked together and soon they were all able to reach the flower and
+ eat it.Buzzy was proud of his friends and they all had a fun day
+→
+ playing together."
+Judge
+"Both stories have similar structures, characters, and plotlines. They
+both follow the adventure of a bee named Buzzy who uses a stick to
+→
+→
+reach a flower that was too high up. The other bees in both stories
+→
+are impressed by Buzzy's cleverness and decide to try reaching the
+→
+flower too. In\nHowever, there are subtle differences in the way the
+stories are told. Story 1 ends with a stronger conclusion, stating
+→
+that Buzzy and the other bees were known as the best bee team in the
+forest. This gives a sense of accomplishment and closure to the story.
+On the other hand, Story 2 ends on a more casual note, stating that
+→
+they all had a fun day playing together. (n\nIn terms of language and
+→
+style, Story 1 uses more descriptive language and provides more
+detaiis, such as the bees using their wings to fly up to the top of
+→
+the tree. Story 2 is more straightforward and uses simpler
+language.\n\nIn conclusion, while both stories are similar, Story 1
+→
+is slightly better due to its stronger conclusion and more
+→ descriptive language.\n\nWINNER: Story 1"
+18

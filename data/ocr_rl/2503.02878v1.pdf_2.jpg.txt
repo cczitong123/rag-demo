@@ -1,0 +1,107 @@
+Language Models can Self-Improve at State-Value Estimation for Better Search
+ of natural language sequences:
+3.1. Generating Rollouts
+(rsi|,Usa|x) ~V(c,80,··.,si)
+(2)
+ An iteration k of self-taught lookahead starts with a dataset
+Drollout: of natural language tasks for the current iteration.
+Note that because V& is an LLM, rsalx is generated
+ For each ;  Drolloutk, we rollout the search tree using
+first, and v'salx is then conditionally generated.
+We
+To and Vo, . Using tree search enables us to collect a diverse
+will denote rsalα ~ Res(Vs(z, so,* ,si)) and Usalα ~
+set of states so that the value model trained on these states'
+Val(V(c, so, :*: , si). While previous work (Zhou et al.,
+values can better generalize to unseen states and tasks. We
+2024; Koh et al., 2024b; Yao et al., 2024; Yu et al., 2024) do
+empirically demonstrate this generalization in S4. When
+generate rationales during state evaluation, usually they are
+visiting state sy on the trajectory {so,:': , sy} during tree
+ generated purely to leverage the performance improvements
+search, we compute sy's lookahead value, Us§*
+ of LLMs when asked to rationalize (Wei et al., 2022) and are
+ subsequently discarded. As described in $3, we explicitly
+{Val(V(,8o,·.,88i+1)
+Us ← max 
+(3)
+use these rationales for self-improvement.
+aEAs3
+where  is the discount factor and sj+1 ← T(s§, α). These
+3. Better State-Value Estimation with
+ lookahead values capture a better estimate of the true value
+of sj as they account for ss's successor states. In $6, we de-
+Self-Taught Lookahead
+ scribe how generating and learning from these y's is similar
+Unlike neural models traditionally used for state-value es
+to fitted value iteration.
+timation in the learning to search literature (Silver et al.,
+2017), an LLM can leverage both conventional numeri-
+Action-outcome rationales. However, alone, these looka-
+cal values and natural language reasoning to estimate state
+head values fail to reflect why a given state is valuable as
+value. Through our STL method, we train LLM value mod-
+they do not capture (1) which action yielded the best (high-
+els that learn to better assign values to states based on their
+est value) successor state and (2) why the best successor
+expected future utility by constructing and learning from
+ state was assigned a high value by V.
+rationales that explicitly capture domain-specific state tran-
+To better capture the state transition dynamics, we also
+sition dynamics. For instance, without understanding these
+ generate action-outcome rationales when visiting
+transitions, it might not be clear whether a CLosE (X) but-
+a
+ state s. These rationales are of the form “{action}
+ton on a website interface exits the current view or the
+entire workflow' in web tasks . While MCTS-based meth-
+{outcome-state} {value-rationale}
+where
+a ct ion is sampled from the optimal actions from the max
+ods (Zhang et al., 2024a) may learn how transitions affect
+value assignment implicitly i.e. through the backup of termi-
+in (3), outcome-state is the successor state derived
+nal state rewards, we explicitly learn from these transitions
+from taking the action, and value-rationale is the
+rationale for the evaluation of this successor state generated
+via supervised fine-tuning (SFT) on natural language repre-
+by Vo-  Fine-tuning on these rationales will enable a
+sentations of future actions and states, and value estimation
+value model to predict the result of taking an action and
+rationales. We find that this explicit approach allows us to
+employ more compute-efficient search methods ($5) while
+incorporate this prediction (lookahead) into the current
+state's value estimate. Formally, we can define these
+maintaining or improving performance (S4) and leverage
+action-outcome rationales Os3:
+the demonstrated generalization improvements of learning
+from rationales (Nye et al., 2021; Zelikman et al., 2022).
+Oss  a*ls+1Res(V(, 80,*·* , 8,8j+1))
+(4)
+Learning better state-value estimates from the state tran-
+where -lI denotes concatenation, s$+1 ← T(ss, a), and 
+sition dynamics is also ideal for self-improvement as the
+environment provides state transition outcomes, so our ap-
+α* E arg max 
+Val(V(Zi, 80,. , 8j,T(sj,a)))}
+（5）
+proach does requires neither ground truth reward, human.
+aEA
+demonstrations, nor labels. STL thus assumes a static pol-
+icy model Te and only trains the value model through one or
+The training data set for iteration k is thus a set of tuples:
+more iterations of self-improvement. We denote the value
+Dk = (Sk, Os Us,). Depending on the task, it might be nec-
+ model initialized with a base LLM Vo and the value model
+essary to automatically filter out tuples that have malformed
+used in a subsequent iteration k to assign values and gener-
+rationales or account for the same state seen multiple times
+ate rationales V, . Figure 1 presents the method in full, but
+in different iterations (see §4.2).
+this section enumerates the data generation, training, and in-
+ference steps in more detail (see Algorithm 1 in Appendix A
+3.2. Fine-Tuning the Value Model
+for a concisely written algorithm).
+We start training the new value model Ve+ from the initial
+I This is a known problem in UX design.
+ or base LLM value model Voo. We can then train using

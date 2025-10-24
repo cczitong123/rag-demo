@@ -1,0 +1,102 @@
+Preprint. Under review.
+A Appendix
+A.1 Reproducibility statement
+Code and datasets for all experiments are currently in preparation and will be released.
+A.2   Implementation details
+Training details: All results are reported on the pretrained-Llama 3.2-1B model. We con-
+ducted experiments by sweeping over learning rates of 1e-5, 2e-5, and 1e-6, using the
+ AdamW optimizer with a linear learning rate scheduler for one epoch, and reporting the
+best result. We use the masked cross-entropy loss specified in S 3.2. We use p = 0.5 for all
+experiments. All experiments were run on 4xA6000 GPUs or 4xL40S GPUs. We will also
+ provide the full list of hyperparameters and release code and datasets used.
+A.3 Ablations - Autoregressive architectures
+ In this section we also compare against other autoregressive architectures. We use mamba
+as a representative model class for state space models. We observe that using TRELAwNEY-
+Random improves on next token prediction on state space architectures as well.
+Path planning G(*,*)
+G(2.5) G(5,5) G(20,5) G(2,10)
+ NTP
+0.50
+0.20
+0.05
+0.50
+R!
+Z TRELAWNEY
+1.0
+0.998
+0.049
+0.50
+NTP
+TRELAWNEY
+1.0
+0.997
+0.048
+0.511
+NTP
+ TRELAWNEY 1.0
+0.998
+0.048
+0.50
+Table 2: Mamba-1.5B - Results on star graph
+A.4 Ablations - Model sizing
+To compare the effects of model size on TRELAwNEY-Random, we perform on 0.5B (Qwen2.5-
+0.5B), 1B (Llama-3.2-1B) and 3B (Llama-3.2-3B) models. We do not account for architectural
+differences between the Qwen 0.5B model and the 1B and 3B Llama models.
+The smallest model is unable to solve the longest graph that we test for G(2, 10), while the
+1B model is able to solve the graph when allowed to generate z. Finally, the 3B model, is
+able to solve the graph with only autoregressive generation when trained with TRELAWNEY.
+This hints at TRELAWNEY being more effective on larger models, potentially learning better
+representations, and being easily scalable. Interestingly, larger models can solve the simplest
+ graphs (G(2, 5), G(5, 5)) autoregressively. We speculate that this could be due to pre-caching
+improving with scale as previously observed by Wu et al.
+Path planning G(*,*)
+Path planning G(*,*)
+G(2,5) G(5,5) G(20,5) G(2,10)
+G(2,5) G(5,5) G(20,5) G(2,10)
+ NTP
+0.50
+0.20
+0.05
+0.50
+ NTP
+1.0
+1.0
+0.05
+0.50
+< TRELAWNEY 1.0
+1.0
+0.874
+0.533
+TRELAWNEY
+1.0
+1.0
+1.0
+1.0
+NTP
+n
+NTP
+TRELAWNEY
+1.0
+1.0
+0.847
+0.514
+ TRELAWNEY
+1.0
+1.0
+1.0
+1.0
+NTP
+ NTP
+1.0
+一
+ TRELAWNEY 1.0
+1.0
+0.931
+0.523
+ TRELAWNEY
+1.0
+1.0
+1.0
+Table 3: Qwen/Qwen2.5-0.5B
+Table 4: meta-llama/ Llama-3.2-3B
+13

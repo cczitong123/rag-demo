@@ -1,0 +1,22 @@
+Language Models can Self-Improve at State-Value Estimation for Better Search
+Game-of-2 4 Generation Prompt
+Use numbers and basic arithmetic operations (+ - * /) to obtain 2In eachach step, you are only allowed to
+choose two of the remaining numbers to obtain a new number.
+Follow the example format exactly.
+{few shot examples}
+{input}
+Figure 9. Generation prompt for the Game-0 f-24 policy.
+Game-of -2 4 Evaluation Prompt
+Evaluate if given numbers can reach 24 (sure/likely/impossible) Follow the example format exactly. Only
+evaluate the last example.
+few shot examples
+{input}
+Figure 10. Evaluation prompt for Game-of-24. This prompt was only used to prompt base models.
+Additionally, we serve base and fine-tuned models using vLLM 9 (Kwon et al., 2023) for efficient value estimation of new
+states during search.
+E. Significance Testing
+In $4.1, we use the paired bootstrap test to test the statistical significance of our experimental results. Following Berg-
+ Kirkpatrick et al. (2012), we set b = 106. We also run the significance test twice: once for score (average reward) and a
+separate time for success rate.
+9 docs. vllm.ai/en/latest/
+17

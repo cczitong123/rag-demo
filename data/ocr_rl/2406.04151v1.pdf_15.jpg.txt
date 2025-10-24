@@ -1,0 +1,49 @@
+A  Limitations
+This paper proposes a novel framework named AGENTGYM. It includes an interactive platform
+with diverse environments and tasks, an agent benchmark AGENTEvAL, and two collections of
+ expert trajectories AGENTTRAJ and AGENTTRAJ-L. Additionally, we introduce a novel algorithm,
+AGENTEvOL, to explore the evolutionary capabilities of generally-capable LLM-based agents.
+Despite the contributions and the fact that our method performs well, our work still has some
+limitations. Firstly, for computational efficiency, we do not perform multiple samplings in each
+iteration. However, in the analysis in Section 5.3, we find that more sampling leads to better results,
+although the improvement is not significant. In the future, we hope to increase the number of samples
+ K to a larger value when suffcient computational resources are available, to explore the upper
+limits of our method. Secondly, although we validate the effectiveness of our method on three
+different models (Llama2-Chat-7B, Llama-2-Chat-13B, and DeepSeek-Coder-1.3B), we hope t0
+verify it on stronger and larger base models in the future to explore the potential for building more
+generally-capable agents.
+B Broader Impacts
+The proposed AGENTGYM and AGENTEvOL facilitate the self-evolution of generally-capable agents,
+and our focus is on the self-evolution of capabilities, but it is crucial to consider safety and ethical
+issues during usage. Agents must not be allowed to violate human values. Therefore, it is essential to
+strengthen supervision and regulation when eliciting agents’ self-evolution capabilities. In the future,
+we hope to improve the framework's functionality to align agents with human values.
+C Details of Environments in AGENTGYM
+WebShop (WS) [25]. WebShop is an interactive web environment for web shopping. The agents
+are given instructions, and need to buy a product that matches the specifications. The agents can
+click a button on the webpage or search for something by the search engine. WebShop contains
+12k instructions and provides over one million real products from amazon.com. We select 6910
+instructions. For AGENTTRAJ, we collect 1000 trajectories with SOTA models (700) and human
+annotations (300). For AGENTTRAJ-L, we collect 3930 trajectories with SOTA models (3430) and
+ human annotations (500). We take the success rate as the evaluation metric and set the maximum
+round to 10.3
+WebArena (WA) [24]. WebArena is a realistic and reproducible web environment. It contains four
+categories: E-commerce platforms, social forum platforms, collaborative development platforms,
+ and content management systems. It supports 12 different web browsing actions. The observation
+space consists of a web page URL, the opened tabs, and the web page content. Completing tasks in
+this highly realistic environment requires the agent to possess strong memory, high-level planning.
+common sense, and reasoning abilities. The reward from the environment is consistent with the
+original paper. We filter 20 evaluating test instances from the original dataset for three main sub-tasks:
+ Information-seeking, Site Navigation and Content & configuration operation. We take the success
+rate as the evaluation metric and set the maximum round to 25.4
+MAZE (MZ) [28].  MAZE is a word game. Agents, acting as players, can know their own position,
+the goal position, and the directions where there are walls around them. Agents decide to move one
+square in one of four directions (up, down, left, or right) each time, receiving a reward of -1 for every
+move until they reach the goal position. We use GPT-4-Turbo to add thoughts to the trajectories
+sampled by LMRL-Gym and create our dataset. For AGENTTRAJ, we include 100 trajectories. For
+AGENTTRAJ-L, we include 215 trajectories. We take the success rate as the evaluation metric and set
+the maximum round to 15.?
+https://github.com/princeton-nlp/WebShop/blob/master/LICENSE.md
+4https://github.com/web-arena-x/webarena/blob/main/LICENSE
+https://github.com/abdulhaim/LMRL-Gym/blob/main/LICENSE
+16

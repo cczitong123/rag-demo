@@ -1,0 +1,42 @@
+Preprint. Under review.
+C Algorithmic reasoning
+C.1 Examples
+We provide examples of the data augmentation schema used in Daug for the strongly
+connected components task.Looking at the examples in the data, we see many repeated
+ states t in the trace. The rule used to pick z was likely more beneficial, since the first change
+in the trace state contains more information than a random trace state.
+ Strongly connected components - Examples
+Prefix:
+"strongly_connected_components:
+A: [[0 0 0 0 0 0],
+[0 0 0 0 0 0] ,
+[0 0 0 0 1 0] ,
+[0 0 0 1 1 0] ,
+[0 0 1 1 1 0] ,
+[0 0 0 0 0 1]] ,
+initial_trace: [0 1 2 3 4 5] trace | scc_id:",
+Completion:
+"[0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5],
+[0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5],
+[0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5],
+[0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5],
+[0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 2 5], [0 1 2 2 2 5],
+[0 1 ２ ２ 2 5], [0 １ 2２ 2 ２ 5], [0 １ 2 2 2 5]， [0 １ ２ ２ ２ 5], [0 １ 2 2 ２ 5],
+[0 1 2 2 2 5], [0 1 2 2 2 5] 1 [0 1 2 2 2 5]"
+Completion for TRELAwNEY-Rule-Based:
+"[0 1 2 3 4 5], <T> [0 1 2 3 2 5], </T> [0 1 2 3 4 5], [0 1 2 3 4 5],
+[0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5],
+[0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5],
+[0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5],
+[0 1 ２ 3 4 5], [0 １ 2 3 4 5], [0 １ 2 3 4 5], [0 １ 2 3 4 5], [0 １ 2 3 4 5],
+[0 1 ２ 3 2 5], [0 １ 2２ 2 ２ 5], [0 １ 2 2 2 5], [0 １ 2 ２ 2 5], [0 １ 2 2 ２ 5],
+[0 1 2 2 2 5], [0 １ 2 2 ２ 5], [0 1 2２ 2 5], [0 1 2 2 2 5] 1 [0 １ 2 2 2 5]"
+Completion for TRELAwNEY-Random:
+"[0 1 2 3 4 5], <T> [0 1 2 3 4 5] </T> [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5],
+[0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5],
+[0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5],
+[0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5],
+[0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 2 5],
+[0 1 2 ２ ２ 5], [0 １ 2 2 2 5]， [0 １ ２ 2 2 5], [0 １ 2 2 ２ 5], [0 1 ２ 2 2 5],
+[0 1 2 2 2 5], [0 1 2 2 2 5], [0 1 2 2 2 5] 1 [0 1 2 2 2 5]"
+15

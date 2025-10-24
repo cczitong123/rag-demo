@@ -1,0 +1,71 @@
+ et al., 2023) in 2 stages. In the first stage, we freeze the LLM parameters and train only the value
+head with a learning rate 10-4 for 3 epochs. In the second stage, we unfreeze the LLM parameters
+ and fine-tune all parameters with a learning rate 10-6 for 1 epoch.
+We evaluate our PRM, named PURE-
+PRM-7B, using 3 methods: Best-of-N
+Table 1: Results of BoN evaluation. Rows marked with
+(BoN) method, ProcessBench (Zheng et al.,
+* are taken from Xiong et al. (2024).
+2024), and PRMBench (Song et al., 2025).
+Method
+GSM8K
+MATH
+For BoN evaluation, we use rollout data
+Pass@ 1 *
+83.9
+42.4
+from Xiong et al. (2024). For each ques-
+Majority Voting@ 1024 *
+89.7
+57.4
+tion in GSM8K (Cobbe et al., 2021) and
+Deepseek-PRM-7B BoN@ 1024 *
+93.0
+58.1
+MATH (Hendrycks et al., 2021), they uses
+ PURE-PRM-7B BoN@ 1024
+91.6
+62.6
+Deepseek-7B (DeepSeek-AI, 2024) to gen-
+erate K = 1024 answers. We score each
+step using our PRM, transform process rewards using Eq. (5), and compute an outcome score by
+summing the transformed rewards for each answer.
+The answer with the highest outcome score
+is selected as the final answer. Our PURE-PRM-7B achieves BoN@ 1024 accuracy of 91.6% on
+GSM8K and 62.6% on MATH, performing comparably to the best results of 93.0% and 58.1%
+reported by Xiong et al. (2024)
+On ProcessBench (Zheng et al., 2024), which assesses the PRM's ability to identify the first process
+error, our PRM achieves a state-of-the-art average F1 score of 57.5, surpassing the previous best
+F1 score of 56.5 reported in the benchmark. Detailed scores for each subset of ProcessBench are
+provided in Appendix A. On PRMBench (Song et al., 2025), which evaluates the fine-grained error
+detection capabilities of PRMs, our PURE-PRM-7B ranks third among open-source PRMs2. These
+results demonstrate that our PRM achieves top performance and is suitable for fine-tuning LLMs.
+4.2  RL Settings
+Reward types. Our framework supports 3 types of rewards: process reward only (PURE-PRM),
+verifiable reward only (PURE-VR), which matches the training setup of Deepseek R1-Zero, and a mix
+of both (PURE-PRM+VR). For verifiable rewards, a reward of +1 is assigned if the generated answer
+matches the ground-truth answer; otherwise, a reward of 0 is given. No format-related rewards.
+RL dataset. We use the RFT dataset from SimpleRL (Zeng et al., 2025). It samples around 8,000
+problems from MATH dataset (Hendrycks et al., 2021) with difficulty lv.3-5. For ground-truth (GT)
+answers, PURE-PRM method does not use GT answers. PURE-VR method requires GT answers
+for all problems. For PURE-PRM+VR, GT answers are randomly assigned to 1/10 of the problems,
+leading to about 800 problems with GT answers and 7,200 open problems. This setup aims to explore
+the effectiveness of process rewards as the main signal for RL training.
+Hyperparameters. We use veRL (Sheng et al., 2024) to conduct experiments on 3 models: Qwen2.5-
+7B (Yang et al., 2024a), Qwen2.5-Math-7B, Qwen2.5-Math-1.5B (Yang et al., 2024b). We use a
+constant learning rate of 10-6 for PURE-VR and PURE-PRM+VR and 5 × 10-7 for PURE-PRM.
+Training steps are set to 500 for Qwen2.5-Math series and 1000 for Qwen2.5-7B. Other shared
+hyperparameters are set as follows: prompt batch size of 64, group size of 8 (generating 8 responses
+per prompt), training mini-batch size of 512, maximum generation length of 8192 tokens, sampling
+temperature of 1.0, KL coefficient of 10-3, transform temperature in Eq (5) of 0.1, save interval for
+ checkpoints of 50 steps.
+Baselines. We compare our method with 3 state-of-the-art RFT methods: (i) Eurus-2-7B-PRIME (Cui
+et al., 2025): A model based on Qwen2.5-Math-7B fine-tuned with implicit PRM. (i) SimpleRL-
+Zoo (Zeng et al., 2025): A re-implementation of Deepseek R1's training recipe on several base
+models. (ii) Qwen2.5-7B-DPO-Zero (Xiong et al., 2025): A model based on Qwen2.5-Math-7B
+fine-tuned with iterative DPO.
+Evaluation metrics. At test time, we evaluate performance on 5 competition-level mathematical
+benchmarks, including AIME24 (Li et al., 2024), AMC23 (Li et al., 2024), MATH500 (Hendrycks
+et al., 2021), Minerva Math (Lewkowycz et al., 2022), OlympiadBench (He et al., 2024). We report
+2The official leaderboard is at https: //prmbench. github.io/.
+6

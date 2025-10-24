@@ -1,0 +1,50 @@
+Hugo Touvron, Louis Martin, Kevin Stone, Peter Albert, Amjad Almahairi, Yasmine Babaei, Niko-
+lay Bashlykov, Soumya Batra, Prajwal Bhargava, Shruti Bhosale, Dan Bikel, Lukas Blecher,
+Cristian Canton-Ferrer, Moya Chen, Guillem Cucurull, David Esiobu, Jude Fernandes, Jeremy
+Fu, Wenyin Fu, Brian Fuller, Cynthia Gao, Vedanuj Goswami, Naman Goyal, Anthony Hartshorn,
+et al. 2023. Llama 2: Open Foundation and Fine-tuned Chat Models. CoRR, abs/2307.09288
+Mark Towers, Ariel Kwiatkowski, Jordan Terry, John U Balis, Gianluca De Cola, Tristan Deleu,
+Manuel Goulao, Andreas Kallinteris, Markus Krimmel, Arjun KG, et al. 2024. Gymnasium: A
+standard interface for reinforcement learning environments. arXiv preprint arXiv:2407.17032.
+Luong Quoc Trung, Xinbo Zhang, Zhanming Jie, Peng Sun, Xiaoran Jin, and Hang Li. 2024. ReFT:
+Reasoning with Reinforced Fine-tuning. In Proceedings of the 62nd Annual Meeting of the As-
+sociation for Computational Linguistics (Volume 1: Long Papers), ACL 2024, pages 7601-7614,
+Bangkok, Thailand. Association for Computational Linguistics.
+Jonathan Uesato, Nate Kushman, Ramana Kumar, H. Francis Song. Noah Y. Siegel, Lisa Wang.
+Antonia Creswell, Geoffrey Irving, and Irina Higgins. 2022. Solving math word problems with
+ process- and outcome-based feedback. CoRR, abs/2211.14275.
+Ziyu Wan, Xidong Feng, Muning Wen, Stephen Marcus McAleer, Ying Wen, Weinan Zhang, and
+ Jun Wang. 2024. AlphaZero-like Tree-search can Guide Large Language Model Decoding and
+Training. In Forty-first International Conference on Machine Learning, ICML 2024, Vienna,
+Austria. OpenReview.net.
+Peiyi Wang, Lei Li, Zhihong Shao, R. X. Xu, Damai Dai, Yifei Li, Deli Chen, Y. Wu, and Zhifang
+ Sui. 2024. Math-shepherd: Verify and reinforce llms step-by-step without human annotations.
+CoRR, abs/2406.06592.
+Yuxi Xie, Anirudh Goyal, Wenyue Zheng, Min-Yen Kan, Timothy P. Lilicrap, Kenji Kawaguchi,
+and Michael Shieh. 2024. Monte Carlo Tree Search Boosts Reasoning via Iterative Preference
+Learning. CoRR, abs/2405.00451.
+Shusheng Xu, Wei Fu, Jiaxuan Gao, Wenjie Ye, Weilin Liu, Zhiyu Mei, Guangju Wang, Chao Yu,
+and Yi Wu. 2024. Is DPO Superior to PPO for LLM Alignment? A Comprehensive Study. In
+Forty-first International Conference on Machine Learning, ICML 2024, Vienna, Austria. Open-
+Review.net.
+Zheng Yuan, Hongyi Yuan, Chengpeng Li, Guanting Dong, Chuanqi Tan, and Chang Zhou. 2023.
+Scaling Relationship on Learning Mathematical Reasoning with Large Language Models. CoRR,
+abs/2308.01825.
+Dan Zhang, Sining Zhoubian, Yisong Yue, Yuxiao Dong, and Jie Tang. 2024. ReST-MCTS*: LLM
+Self-training via Process Reward Guided Tree Search. CoRR, abs/2406.03816.
+Lianmin Zheng, Liangsheng Yin, Zhiqiang Xie, Chuyue Sun, Jeff Huang, Cody Hao Yu, Shiyi Cao,
+Christos Kozyrakis, Ion Stoica, Joseph E. Gonzalez, Clark Barrett, and Ying Sheng. 2024. Sglang:
+Efficient execution of structured language model programs. CoRR, abs/2312.07104.
+Rui Zheng, Shihan Dou, Songyang Gao, Yuan Hua, Wei Shen, Binghai Wang, Yan Liu, Senjie Jin,
+Qin Liu, Yuhao Zhou, Limao Xiong, Lu Chen, Zhiheng Xi, Nuo Xu, Wenbin Lai, Minghao Zhu,
+Cheng Chang, Zhangyue Yin, Rongxiang Weng, Wensen Cheng, Haoran Huang, Tianxiang Sun,
+Hang Yan, Tao Gui, Qi Zhang, Xipeng Qiu, and Xuanjing Huang. 2023. Secrets of RLHF in
+Large Language Models Part I: PPO. CoRR, abs/2307.04964.
+Shuyan Zhou, Frank F. Xu, Hao Zhu, Xuhui Zhou, Robert Lo, Abishek Sridhar, Xianyi Cheng.
+Tianyue Ou, Yonatan Bisk, Daniel Fried, Uri Alon, and Graham Neubig. 2024. WebArena:
+A Realistic Web Environment for Building Autonomous Agents. In The Twelfth International
+Conference on Learning Representations, ICLR 2024, Vienna, Austria. OpenReview.net.
+Daniel M. Ziegler, Nisan Stiennon, Jeffrey Wu, Tom B. Brown, Alec Radford, Dario Amodei, Paul F.
+Christiano, and Geoffrey Irving. 2019. Fine-tuning Language Models from Human Preferences.
+CoRR, abs/1909.08593.
+14

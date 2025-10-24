@@ -1,0 +1,48 @@
+core component that connects the agent and the environment. It is responsible for evaluating the
+agent, collecting data, and training the agent.
+E More Implementation Details
+The learning rate for both the BC phase and the evolution phase is set to 1 x 10-5 . For the BC baseline
+on the complete trajectory set, we run 3 epochs, while for evolution, we run 1 epoch per iteration.
+When evaluating models that have not been fine-tuned on expert trajectories, we use a few-shot
+approach; when evaluating models that have been trained on expert trajectories, we use a zero-shot
+approach. In evaluation, we set the temperature to O. In the exploration step of AGENTEvOL, we
+set the temperature to 0.7. With eight A100-80GB GPUs, the complete evolution process based on
+Llama-2-Chat-7B (four iterations) takes approximately twenty hours, and testing takes about one hour.
+When performing evolution with both successful and failed trajectories, we include a BC objective
+ to stabilize the training procedure following previous work [59]. The DPO objective and the BC
+ objective are assigned equal weights. We use a learning rate of 1 x 10-6 here because it provides
+more stable training.
+F More Experiments
+E.1  Interactive Rounds in Main Experiments
+Interactive rounds reflect the efficiency of an agent in solving tasks. Table 7 shows the interactive
+rounds of each model/agent across tasks. We also present the evaluation performance in Table 7 for
+better and clearer illustration. We find that agents trained with AGENTTRAJ-L and AGENTEvOL
+both demonstrate high efficiency, indicating that they can complete tasks in a small number of rounds.
+Additionally, we observe a trend: agents that require fewer interactive rounds to complete the same
+task generally perform better. This may be because underperforming agents often struggle to find the
+optimal path to achieve the final goal or exceed the maximum number of rounds. For example, in
+ALFWorld and BabyAI, AGENTEvOL achieves the best performance as well as the fewest interactive
+rounds.
+F.2Case Study
+Here, we select two cases to demonstrate the performance comparison before and after the agent
+evolution, illustrating the effectiveness of AGENTEvOL.
+The first case is shown in Figure 5. In this case, the user's instruction is “Find me slim fit, straight
+leg men's pants with elastic waist, long sleeve, relaxed fit for everyday wear with color: black, and
+size: large, and price lower than 50.00 dollars.’ Before evolution, the agent can not effectively utilize
+specific information from the environment's feedback and directly chooses an item that exceeds the
+target price, resulting in task failure. However, after evolution, the agent is able to engage in multiple
+rounds of interaction with the environment, accurately parse the details of the items returned by the
+environment, and select a product with the correct color, size, and price attributes.
+The second case comes from the BabyAI environment, as shown in Figure 6. In this environment,
+the agent's task is to pick up the green box in a room. The agent before evolution cannot effectively
+understand spatial relationships and fails to perceive that the target object is right in front of it,
+leading to incorrect decisions. After receiving the positional information returned by the environment,
+it repeatedly moves forward until it reaches the interaction limit. After evolution, the agent can
+accurately determine its position and directly execute the correct "pickup green box 1" action.
+G Prompt Details
+The prompt for each task comprises two components: the system prompt and the instruction. The
+system prompt provides the initial scenario for each task. The instruction provides specific queries
+for each task. For consistency, the same prompt template is utilized for human annotation, AI-based
+annotation of trajectories, and evaluation across all tasks. The prompt details for the WebShop are
+shown in Table 8. Table 9 presents the specifications for ALFWorld. The TextCraft's prompt details
+20

@@ -1,0 +1,7 @@
+Preprint. Under review.
+Wilson Wu, John Xavier Morris, and Lionel Levine. Do language models plan ahead for
+future tokens? In First Conference on Language Modeling.
+ Zhilin Yang, Zihang Dai, Yiming Yang, Jaime Carbonell, Russ R Salakhutdinov, and Quoc V
+Le. Xlnet: Generalized autoregressive pretraining for language understanding. Advances
+in neural information processing systems, 32, 2019.
+12

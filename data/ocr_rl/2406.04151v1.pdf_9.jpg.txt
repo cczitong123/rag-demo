@@ -1,0 +1,48 @@
+and web tasks [69; 47; 49; 70; 20; 19; 22; 10; 71; 59]. However, like RL-based methods, these
+works only explore within a single environment or task. With AGENTGYM, this work explores agent
+evolution using the novel AGENTEvoL method, conducting exploration across multiple environments.
+7Conclusion
+ In this work, we present a new framework named AGENTGYM that includes an interactive platform
+with diverse agent environments and tasks, a benchmark named AGENTEvAL, and trajectory sets
+called AGENTTRAJ and AGENTTRAJ-L. Additionally, we propose a novel algorithm AGENTEvOL,
+and take the initial step in exploring the self-evolution of generally-capable LLM-based agents across
+multiple environments. Empirical results demonstrate the effectiveness of our framework and our
+method. We also perform sufficient ablation and analysis to investigate how our method works. We
+hope our work can help the AI community develop more advanced generalist LLM-based agents.
+References
+ [1]  Michael J. Wooldridge and Nicholas R. Jennings. Intelligent agents: theory and practice. Knowl.
+Eng. Rev., 10(2):115-152, 1995.
+[2] David Silver, Julian Schrittwieser, Karen Simonyan, Ioannis Antonoglou, Aja Huang, Arthur
+Guez, Thomas Hubert, Lucas Baker, Matthew Lai, Adrian Bolton, Yutian Chen, Timothy P.
+Lillicrap, Fan Hui, Laurent Sifre, George van den Driessche, Thore Graepel, and Demis Hassabis.
+Mastering the game of go without human knowledge. Nat., 550(7676):354-359, 2017.
+[3] David Silver, Thomas Hubert, Julian Schrittwieser, Ioannis Antonoglou, Matthew Lai, Arthur
+Guez, Marc Lanctot, Laurent Sifre, Dharshan Kumaran, Thore Graepel, et al. A general
+reinforcement learning algorithm that masters chess, shogi, and go through self-play. Science,
+362(6419):1140-1144, 2018.
+[4]  Scott E. Reed, Konrad Zolna, Emilio Parisotto, Sergio Gomez Colmenarejo, Alexander Novikov,
+Gabriel Barth-Maron, Mai Gimenez, Yury Sulsky, Jackie Kay, Jost Tobias Springenberg, Tom
+Eccles, Jake Bruce, Ali Razavi, Ashley Edwards, Nicolas Heess, Yutian Chen, Raia Hadsell,
+Oriol Vinyals, Mahyar Bordbar, and Nando de Freitas. A generalist agent. Trans. Mach. Learn.
+Res.,2022,2022.
+[5] Zhiheng Xi, Wenxiang Chen, Xin Guo, Wei He, Yiwen Ding, Boyang Hong, Ming Zhang.
+Junzhe Wang, Senjie Jin, Enyu Zhou, Rui Zheng, Xiaoran Fan, Xiao Wang, Limao Xiong.
+Yuhao Zhou, Weiran Wang, Changhao Jiang, Yicheng Zou, Xiangyang Liu, Zhangyue Yin,
+Shihan Dou, Rongxiang Weng, Wensen Cheng, Qi Zhang, Wenjuan Qin, Yongyan Zheng,
+Xipeng Qiu, Xuanjing Huan, and Tao Gui. The rise and potential of large language model based
+agents: A survey. CoRR, abs/2309.07864, 2023.
+[6] Linxi Fan, Guanzhi Wang, Yunfan Jiang, Ajay Mandlekar, Yuncong Yang, Haoyi Zhu, Andrew
+Tang, De-An Huang, Yuke Zhu, and Anima Anandkumar. Minedojo: Building open-ended
+embodied agents with internet-scale knowledge. In Sanmi Koyejo, S. Mohamed, A. Agarwal,
+Danielle Belgrave, K. Cho, and A. Oh, editors, Advances in Neural Information Processing
+Systems 35: Annual Conference on Neural Information Processing Systems 2022, NeurIPS
+2022, New Orleans, LA, USA, November 28 - December 9, 2022, 2022.
+[7]  Russell K Standish. Open-ended artificial evolution. International Journal of Computational
+Intelligence and Applications, 3(02):167-175, 2003.
+[8]  Tim Taylor, Mark A. Bedau, Alastair Channon, David H. Ackley, Wolfgang Banzhaf, Guillaume
+Beslon, Emily L. Dolson, Tom Froese, Simon J. Hickinbotham, Takashi Ikegami, Barry Mc-
+Mullin, Norman H. Packard, Steen Rasmussen, Nathaniel Virgo, Eran Agmon, Edward Clark,
+Simon McGregor, Charles Ofria, Glen E. P. Ropella, Lee Spector, Kenneth O. Stanley, Adam
+Stanton, Christopher Steven Timperley, Anya E. Vostinar, and Michael J. Wiser. Open-ended
+evolution: Perspectives from the OEE workshop in york. Artif. Life, 22(3):408-423, 2016.
+10

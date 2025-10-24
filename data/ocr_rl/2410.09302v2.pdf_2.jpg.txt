@@ -1,0 +1,42 @@
+single action, the process rewards will be aggregated and the positional information will be lost,
+implying that DRO cannot effciently utilize process supervision.
+ In order to overcome the aforementioned issues, in this paper, we propose Direct Q-function
+optimization (DQO), an ofline RL algorithm for LLMs. In DQO, the responding procedure is
+formulated as a Markov Decision Process (MDP) and our goal is to learn an optimal policy under
+KL-regularization. Our algorithm adopts the framework of soft Q-learning, where the Q-function
+is directly parameterized by the language model. Then both the Q-function network and the
+value network are updated to fit the offine data according to Soft Bellman Equation. The MDP
+formulation makes DQO a multi-step learning algorithm, and can therefore exploit process reward
+signals. A holistic comparison of our method and other alignment methods is shown in Table 1.
+Specifically, our contributions are summarized as follows
+· We propose Direct Q-function optimization, or DQO, an offline RL algorithm for LLMs. DQO
+formulates the LLM reasoning process as an MDP and adopt soft-actor-critic framework to fit
+the Q-value and V-value, where the Q-function is directly parameterized by the policy network.
+Compared to previous methods, DQO learns from offline and negative or unbalanced samples.
+Moreover, the MDP formulation, compare to bandit, is more favorable for long-horizon tasks and
+able to exploit process rewards.
+· We introduce a practical instantiation of DQO, which equips DQO with X-return and importance
+sampling. These techniques stabilize the training process and ensure a good performance.
+· We empirically compare DQO with a wide range of widely used alignment algorithms on math
+problem-solving tasks. Experiment results show that DQO outperforms these baselines on both
+several math-problem-solving datasets. Moreover, as shown by our experiment, when process
+rewards are available, the performance of DQO can be further boosted, indicating that DQO can
+benefit from process rewards.
+2Related Work
+Reinforcement Learning for Language Model Alignment Aligning language models with
+human preferences, or reinforcement learning with human feedback (RLHF), dates back to the work
+of Wirth et al. (2017) and Christiano et al. (2017). It has been widely applied to a bunch of recent
+models including GPT-4 (Achiam et al., 2023), Gemini (Team et al., 2023), and Llama (Touvron
+et al., 2023), leading to the surprising performance of these models. The alignment procedure usu-
+ally takes place after supervised finetuning (SFT). In the canonical approaches of RLHF (Ouyang
+et al., 2022; Bai et al., 2022; Munos et al., 2024), a reward model is first trained with preference data
+and then the model is updated with Proximal Policy Optimization (PPO). Another line of works,
+initiating from Direct Preference Optimization (DPO) (Rafailov et al., 2024), include SLiC (Zha0
+et al., 2023), IPO (Azar et al., 2024), KTO (Ethayarajh et al., 2024) and so on. These approaches
+are featured by directly parameterizing the reward models with the language model and then train-
+ing on offine preference data. Following DPO, one branch of works, including GSHF (Xiong et al.,
+2024a), SPPO (Wu et al., 2024) and INPO (Zhang et al., 2024b), adapts DPO or its variant to
+online samples and iterative training and resulted to state-of-the-art models. On the other hand,
+Richemond et al. (2024) adapted ofine reinforcement learning algorithm to direct preference learn-
+ing and proposed Direct Reward Optimization (DRO), which combined ofline policy learning with
+3

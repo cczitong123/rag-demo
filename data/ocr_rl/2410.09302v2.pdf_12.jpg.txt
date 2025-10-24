@@ -1,0 +1,50 @@
+for each prefix and examine the completion. We give a positive score to a prefix if there is at least
+one correct completion. Please refer to Appendix A.1 for more details.
+Table 7: Experiment results for DQO augemented by process scores. With process rewards, when
+using greedy decoding, the performance of DQO is further enhanced by 0.53% on GSM8K and
+0.32% on MATH. The performance when doing sampling also increase on GSM8K and maintains
+almost the same on MATH.
+Dataset
+GSM8K
+MATH
+ Decoding
+ Greedy | Sample Greedy |
+ Sample
+ Gemma
+39.65
+37.89±1.02
+17.04
+16.14±0.21
+DQO
+64.51
+64.00±0.3724.90
+24.84±0.29
+DQOw/ PS|
+65.04
+64.55±0.6625.22
+24.70±0.38
+We conduct the experiments on Gemma, and the results are summarized in Table 7. Equipped
+with our estimated process scores, we see a further improvement. Specifically, on GSM8K, using
+our process scores further increases the performance by 0.53% for greedy decoding and 0.55% for
+sampling. On MATH, process scores also boost the model's performance by a further 0.32% when
+doing greedy decoding and maintains almost the same to DQO without process reward for sampling.
+The results imply that DQO can be further enhanced by utilizing process scores.
+6Conclusion
+In this work, we propose DQO, an offline reinforcement learning algorithm for enhancing the lan-
+guage model's ability in multi-step reasoning. Compared to previous online methods like PPO,
+the offine nature of DQO bypasses the requirement of an extra reward model and online sampling
+during training. Previous ofline methods usually formulate the LLMs’ responding process as a
+bandit problem, which usually fails to capture the implicit long-horizon and multi-step nature of
+those tasks requiring a long chain of thought. In contrast, DQO frames the tasks as a Markov
+decision process and further employs a soft actor-critic framework to learn the V-function and the
+Q-function, which is directly parameterized by the language model. To verify the effectiveness of
+DQO, we conduct extensive experiments on math-problem-solving datasets, and empirical results
+show that DQO outperforms all our baselines
+AAdditional Experiment Details
+A.1 Dataset Construction and Evaluation
+Dataset Construction  In this section, we provide details about our training set construction.
+For each dataset, we sample 20 responses for every problem in it. For generation, we employ
+format guide on MATH and GSM8K to make the language models? generation follow some specific
+format and directly feed the problems in Numina and AIME24 to LLM. Please refer to Figure 1
+for the prompt templates we used. We then wrap the prompts with the default chat template
+13

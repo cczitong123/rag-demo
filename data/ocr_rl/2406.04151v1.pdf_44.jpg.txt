@@ -1,0 +1,13 @@
+Table 32: Prompt details for Sheet (Part 4/4).
+Name: finishO
+Description: Return an answer and finish the task
+Returns:
+- result (Type: array[array[Anyll): Return all cell values or an error message.
+Instruction:
+Now new trial starts. You should perform actions to accomplish the goal: Product Update: The
+table in “Sheet1” contains the product inventory information, and [[Product', “Today Sold'],
+['beef', ‘5'], ['pork', “2'], ['chicken', ‘8'], [°lamb', “12'], ['duck', ‘3'], ['fish', ^23'], ['shrimp',
+'21'], ['salmon', “12'], ['apple', 100′], [banana', ^287'], ['orange', “234'], ['carrot', ‘12'}] is
+today's sales data. Please update the product information in “Sheet1" in time and then sort by
+"Quantity" in descending order. Give me one action.
+45

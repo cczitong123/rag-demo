@@ -1,0 +1,100 @@
+Language Models can Self-Improve at State- Value Estimation for Better Search
+Ethan Mendes ' Alan Ritter 
+Abstract
+that train on human demonstrations or rejection sampled
+trajectories. However, collecting ground-truth rewards can
+Collecting ground truth task completion rewards
+be costly. For example, in interactive domains like web
+or human demonstrations for multi-step rea-
+tasks, data collection can cost thousands of dollars (Yao
+S
+soning tasks is often cost-prohibitive and time-
+et al., 2022a). This constraint motivates the need for new
+2
+consuming, especially in interactive domains like
+0
+methods that can perform self-supervised training of the
+web tasks. To address this bottleneck, we present
+2
+ policy or value LLM without ground truth rewards.
+self-taught lookahead, a self-supervised method
+that leverages state-transition dynamics to train
+ In this paper, we introduce self-taught lookahead (STL),
+M
+ a value model capable of effectively guiding lan-
+a technique that enables an LLM-based value model to im-
+guage model-controlled search. We find that mod-
+ prove itself by bootstrapping an initial value function and
+4
+erately sized (8 billion parameters) open-weight
+leveraging the environment's state transition dynamics with-
+value models improved with self-taught looka-
+ out requiring any ground-truth rewards. To the best of our
+head can match the performance of using a fron-
+knowledge, this is the first demonstration that an LLM-based
+tier LLM such as gpt-4o as the value model.
+value function can self-improve without labels or rewards.
+Furthermore, we find that self-taught lookahead
+We show that using this self-improved value model during
+improves performance by 20% while reducing
+search can outperform computationally expensive MCTS
+costs 37x compared to previous LLM-based tree
+ methods (Zhou et al., 2024), while reducing inference costs 
+search, without relying on ground truth rewards.
+by an order of magnitude.
+V
+The self-taught lookahead (STL) process (Figure 1) begins
+8
+1. Introduction
+by generating self-improvement data through a single step
+广
+of lookahead within a tree search. Analogous to the Bell-
+8
+While current large language models (LLMs) have exhibited
+man update, this lookahead refines the estimated value of a
+0
+impressive intrinsic reasoning capabilities (Wei et al., 2022;
+state by leveraging information about potential future states.
+3
+Wang et al., 2022), recent work (Yao et al., 2024; Xie et al.,
+However, unlike classical reinforcement learning (RL) meth-
+0
+2024) has demonstrated that eliciting more deliberate rea-
+ods, which rely on explicit environment rewards, STL uses a
+soning through explicit tree search improves performance
+large language model (LLM) to estimate state values. Specif-
+2
+on complex multi-step reasoning tasks. During this search
+ically, we fine-tune a value model to reason about the utility
+V
+process, a policy LLM proposes possible actions from the
+of a state by predicting the next best action, its resulting
+current state, and a value LLM evaluates and selects the
+state, and a corresponding rationale for the value of that
+most promising states to explore. Recent work has found
+state. During training, the model is fine-tuned using rollouts
+the strength of the value model to be strongly correlated with
+of states and actions within the environment. At inference
+overall performance (Chen et al., 2024; Liu et al., 2024a).
+time, the value model simulates a step of lookahead to pro-
+vide more accurate value judgments. STL, therefore, more
+Much prior work on LLM-based tree search simply prompts
+an off-the-shelf LLM to serve as both the policy and value
+explicitly captures the paradigm of “verbal reinforcement
+learning" than previous work (Shinn et al., 2024) by learn-
+models during the search process, where performance is con-
+ing from a natural language representation of the mechanics
+strained by the capabilities of this model. Recent approaches
+of a traditional RL algorithm.
+have addressed this constraint by utilizing ground truth task
+completion rewards during Monte Carlo tree search (MCTS)
+ By learning to simulate the entire process of lookahead
+to guide node selection. Zhou et al. (2024) show that MCTS
+ rather than only iterated values, STL can leverage the strong
+using these rewards can outperform gradient-based methods
+ generalization improvements of LLMs resulting from this
+sort of rationalization (Nye et al., 2021; Zelikman et al.,
+'Georgia Institute of Technology. Correspondence to: Ethan
+2022). Our results ($4) demonstrate that tree search with
+Mendes <emendes3@ gatech.edu>.
+an STL fine-tuned 1lama-3.1-8b-instruct value

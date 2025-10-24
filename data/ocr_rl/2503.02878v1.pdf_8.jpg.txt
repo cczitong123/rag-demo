@@ -1,0 +1,92 @@
+Language Models can Self-Improve at State-Value Estimation for Better Search
+et al., 2023; Zhang et al., 2024b). Other work has trained
+References
+agents from tree search generated data, but these methods
+Aksitov, R., Miryoosefi, S., Li, Z., Li, D., Babayan, S., Kop-
+usually require ground truth reward (Gandhi et al., 2024;
+parapu, K., Fisher, Z., Guo, R., Prakash, S., Srinivasan, P.,
+Putta et al., 2024; Zhang et al., 2024a). While prior work has
+et al. Rest meets react: Self-improvement for multi-step
+explored self-improving reasoning agents, these approaches
+reasoning llm agent. arXiv preprint arXiv:2312.10003,
+fail to generalize beyond the instructions encountered during
+2023.
+self-improvement (Patel et al., 2024) or require fine-tuning
+ frontier models like gpt -4 o to achieve generalization (Yu
+Bellman, R. Dynamic Programming. Princeton University
+et al., 2024).
+Press, 1957.
+7. Conclusion
+Berg-Kirkpatrick, T., Burkett, D., and Klein, D. An em-
+pirical investigation of statistical significance in nlp. In
+We propose self-taught lookahead (STL) as an eficient
+Proceedings of the 2012 joint conference on empirical
+method to improve the value model employed during search.
+methods in natural language processing and computa-
+This effciency primarily takes the form of reward and hu-
+tional natural language learning, Pp. 995-1005, 2012.
+man demonstration-free improvement, where models in-
+stead learn from state-transition dynamics. However, we
+Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J. D.,
+also show that because STL allows us to perform self-
+Dhariwal, P., Neelakantan, A., Shyam, P., Sastry, G.,
+improvement on small models that can be deployed with
+Askell, A., et al. Language models are few-shot learners.
+Advances in neural information processing systems, 33:
+less exhaustive search algorithms, search with STL models
+yields significant reductions in both cost and environmental
+1877-1901, 2020.
+usage. Therefore, the STL framework could help enable the
+ more realistic training and deployment of agent systems.
+Chen, B., Shu, C., Shareghi, E., Collier, N., Narasimhan, K.,
+and Yao, S. Fireact: Toward language agent fine-tuning.
+arXiv preprint arXiv:2310.05915, 2023a.
+Impact Statement
+Chen, M., Tworek, J., Jun, H., Yuan, Q., Pinto, H. P. D. O.,
+Our STL method enables LLMs to self-improve at search by
+Kaplan, J., Edwards, H., Burda, Y., Joseph, N., Brockman,
+capturing the mechanics of traditional RL algorithms in nat-
+G., et al. Evaluating large language models trained on
+ural language. While we leverage this technique for better
+code. arXiv preprint arXiv:2107.03374, 2021.
+state-value estimation, it can likely apply to other settings.
+Additionally, we show in §5, that STL requires significantly
+Chen, Y., Mendes, E., Das, S., Xu, W., and Ritter, A. Can
+less compute overhead than similarly performing methods.
+language models be instructed to protect personal infor-
+thus reducing the energy consumption required for search
+mation? arXiv preprint arXiv:2310.02224, 2023b.
+during inference, helping to improve the sustainability of
+agent deployment. Finally, having models self-improve
+Chen, Z., White, M., Mooney, R., Payani, A., Su, Y.,
+without human supervision may enable agents to take unin-
+and Sun, H. When is tree search useful for llm plan-
+ tended and potentially harmful actions. While investigating
+ning? it depends on the discriminator. arXiv preprint
+these harms is out of the scope of this work, we encourage
+arXiv:2402.10890, 2024.
+future research in this area.
+Devlin, J., Chang, M.-W, Lee, K., and Toutanova, K. Bert:
+Pre-training of deep bidirectional transformers for lan-
+Acknowledgments
+guage understanding. In Proceedings of the 2019 confer-
+We would like to thank Microsoft's Azure Accelerate Foun-
+ence of the North American chapter of the association for
+dation Models Research Program and NVIDIA's Academic
+computational linguistics: human language technologies,
+volume 1 (long and short papers), pp. 4171-4186, 2019.
+Grant Program for providing computational resources to
+support this work. This research is supported in part by the
+Dubey, A., Jauhri, A., Pandey, A., Kadian, A., Al-Dahle,
+NSF under grant number HIS-2052498 and SMA-2418946.
+A., Letman, A., Mathur, A., Schelten, A., Yang, A., Fan,
+Any opinions, findings, and conclusions or recommenda-
+A., et al. The llama 3 herd of models. arXiv preprint
+tions expressed in this material are those of the author(s) and
+arXiv:2407.21783, 2024.
+do not necessarily reflect the views of the National Science
+Foundation.
+Feng, X., Wan, Z., Wen, M., McAleer, S. M., Wen, Y.,
+Zhang, W., and Wang, J. Alphazero-like tree-search can
+guide large language model decoding and training. arXiv
+preprint arXiv:2309.17179, 2023.

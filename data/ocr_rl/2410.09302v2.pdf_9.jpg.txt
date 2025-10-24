@@ -1,0 +1,39 @@
+two different decoding strategies for GSM8K and MATH, greedy decoding and sampling. We set
+the sampling parameters to the same as when we generated the training corpus. For each prompt
+in the dataset, we sample with 5 different seeds and report the mean and standard deviation of
+the performance. For AIME24, we follow the convention and sample 30 responses for each problem
+and report the average passing rate.
+5.3 Empirical Results and Case Studies
+Our main results are shown in Table 2 and Table 3 respectively for Qwen2.5-QwQ and Gemma.
+From Table 2, we see that all the methods improve the performance of the base models by a
+significant margin. Particularly, on GSM8K, DQO improves the performance from 76.57% to
+83.01% for greedy decoding and 69.32% to 81.95% for sampling. This improvement surpasses
+RS and other baselines by a margin of at least 0.98% for greedy decoding and 0.88% for greedy
+generation. On MATH and AIME24, we observe a much more significant performance improvement
+over the baselines. On MATH dataset, as for greedy decoding, DQO improves the performance
+from 58.56% to 74.22% and such improvement surpasses all other baselines by a margin of more
+than 2.82%. As for sampling, DQO also surpasses all other baselines by a margin of more than
+1.27% on MATH and 2.22% on AIME24. These results indicate the superior performance of DQO
+over all other baselines on Qwen2.5-QwQ model
+ In terms of Gemma results, we see that DQO also enjoys considerable advantages. As demon-
+strated in Table 3, we see that all considered methods result in significant improvement. Specifically,
+on GSM8K, DQO improves the base model's performance by a margin of 24.86% for greedy decod-
+ing and 26.11% for sampling. These results surpass the improvement obtained by DPO by margins
+of 1.05% as for greedy decoding and is comparable to the performance of DRO when sampling.
+The advantage is even more compared to other baseline methods. On the MATH dataset, we see
+that DQO also improves the model's performance by a prominent margin of 7.86% and 8.70%
+for greedy generation and sampling, respectively. This improvement slightly surpasses DRO and
+surpasses other baseline methods by a margin of at least 2.28% for greedy decoding and 2.56% for
+sampling. In summary, DQO results in promising improvement over the base models under all the
+scenarios and outperforms all our baseline methods.
+Case Study  In DQO, we formulate the LLM reasoning process as a Markov Decision Process
+rather than bandit and incorporate a trainable value function for each state to provide progress
+supervision. Here we provide a prompt-response pair from Gemma-generated GSM8K training
+set to demonstrate how learned V-value provide progress supervision. We extract the V-function
+value at each double-break-line and manually check the correctness of each line of the response.
+The results are presented in Table 4. The response makes a mistake at the beginning of the fifth
+segment (where $$x=y$$ is erroneous). Correspondingly, the trained value model predicts high V-
+values from the first segment to the fourth segment. After that, the predictions drop significantly,
+which indicates that the value model introduced in DQO can serve as an informative process
+supervision. We refer the readers to Appendix B.2 for additional cases.
+10

@@ -1,0 +1,54 @@
+Weather (WT) [31].  The Weather Environment allows LLM agents to utilize a weather tool to
+access data on temperature, precipitation, and air quality for various locations and time periods.
+It includes 18 different actions that agents can use to achieve weather-related objectives. This
+environment leverages Python code to integrate the Open-Meteo API and implement the necessary
+functions. If the agent's final answer matches the reference answer, it receives a reward of 1; otherwise,
+it receives a reward of 0. We expand the original dataset of 20 queries to a total of 343 queries by
+using GPT-3.5-Turbo and GPT-4-Turbo for augmentation using self-instruct and instruction evolution.
+Finally, we select 20 questions as the evaluating set, leaving the remaining questions as the training
+set. For AGENTTRAJ, we annotate 160 trajectories with SOTA models (140) and human annotators
+(20). We also refine the annotations with human review to ensure accuracy. For AGENTTRAJ-L, we
+annotate 311 trajectories with SOTA models (230) and human annotators (81). We take the success
+rate as the evaluation metric and set the maximum round to 10.10
+Movie (MV) [31].  The Movie Environment grants LLM agents to utilize the movie tool for
+accessing cinematic data, including film details, personnel, and production companies. It offers 16
+distinct actions that agents can use to achieve various movie-related objectives. This tool integrates
+the API and data from The Movie Database, implementing the necessary functions to establish its
+capabilities. If the agent's final answer matches the reference answer, it receives a reward of 1;
+otherwise, it receives a reward of 0. To enhance the dataset, we expand the original 20 questions to
+ 238 by using GPT-3.5-Turbo and GPT-4-Turbo for query augmentation. GPT-4-Turbo is employed
+to annotate 100 trajectories in AGENTTRAJ, and the annotations are further corrected through
+human annotations to ensure accuracy. We also use GPT-4-Turbo to annotate 215 trajectories for
+AGENTTRAJ-L. We select 20 questions for the evaluating set, with the remaining questions designated
+as the training set. We take the success rate as the evaluation metric and set the maximum round to
+12.
+Academia (AM) [31]. The Academia Environment equips LLM agents with the academic tools
+to query information related to computer science research, including academic papers and author
+details. It offers 7 different actions for achieving various academic research objectives. During its
+development, it utilizes data from the Citation Network Dataset, crafts the necessary functions, and
+subsequently constructs the Academia tool. If the agent's final answer matches the reference answer,
+it receives a reward of 1; otherwise, it receives a reward of 0. The original 20 questions are used as
+the evaluating set. We take the success rate as the evaluation metric and set the maximum round to
+12.
+ TODOList (TL) [31].  The TodoEnvironment enables LLM agents to query and amend personal
+agenda data through the todo tool, offering 11 different actions. This tool is implemented based on
+the TodoList APl. If the agent's final ans wer or operations matches the reference ones, it receives a
+reward of 1; otherwise, it receives a reward of 0. To enhance the dataset, we expand the original 20
+questions to 155 using GPT-3.5-Turbo and GPT-4-Turbo for data augmentation. For AGENTTRAJ, we
+annotate 70 trajectories with GPT-4-Turbo. For AGENTTRAJ-L, we annotate the queries to get 135
+trajectories with GPT-4-Turbo (96) and human annotators (39). The annotations are further refined
+by human review to ensure accuracy. Finally, we select 20 questions for the evaluating set, with the
+remaining questions designated as the training set. We take the success rate as the evaluation metric
+and set the maximum round to 15.
+Sheet (ST) [31].  The Sheet Environment allows LLM agents to use the sheet tool to access and
+modify spreadsheet data, providing 20 different actions for operating on an Excel sheet. This tool is
+built upon the Google Sheets API. The reward returned by the environment is based on the similarity
+between the table manipulated by the agent and the reference table, with a value range of [0, 1]. The
+original 20 questions are used as the evaluating set. We take reward as the evaluation metric and set
+the maximum round to 15.
+BIRD (BD) [32]. Code ability is a crucial aspect of capability for LLM-based agents. In this
+environment, we focus on database management ability. We wrap the BIRD-SQL dataset and provide
+a unified API for agents to interact with. BIRD-SQL is a bench for large-scale database-grounded
+10https://github.com/hkust-nlp/AgentBoard. The codebase is licensed under an Apache-2.0 License and the
+ dataset is licensed under a GNU General Public License, version 2.
+18

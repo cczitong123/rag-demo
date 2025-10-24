@@ -1,0 +1,82 @@
+DeepSeekMath 7B
+.2x Faste
+80%
+Method
+76%
+VinePPO
+PPO
+72%
+68%
+10
+20
+30
+40
+Wall Clock (Hours)
+Figure D.7: Accuracy vs. Wall Clock Time for both methods measured on the same hardware
+throughout the entire training. Since the responses to GSM8K problems are short, VinePPO is even
+ faster per-iteration in our setup and it reaches PPO's peak performance in fewer iterations and less
+ overall time.
+MATH - DeepSeekMath 7B - PPO
+Training Step: 120
+Training Step: 360
+MAE: 0.20
+MAE: 0.16
+1.00
+1.00
+1.00
+1.00
+0.75 -
+0.75
+0.75 -
+0.75
+0.50
+0.50
+0.50
+0.50
+0.25
+0.25
+0.25
+0.25
+0.00
+0.00-
+0.00-
+0.00-
+0.00 0.25 0.50 0.75 1.00
+0.00 0.25 0.50 0.75 1.00
+0.00 0.25 0.50 0.75 1.00
+0.00 0.25 0.50 0.75 1.00
+540
+Trainir
+660
+Trainin
+840
+Training Step: 960
+MA
+MAE: 0.11
+1.00
+0.09
+1.00
+1.00
+1.00
+0.75
+0.75-
+0.75
+0.75
+0.50-
+0.50-
+0.50-
+0.50
+0.25
+0.25
+0.25
+0.25
+0.00-
+0.00 -
+0.00-
+0.00
+0.00 0.25 0.50 0.75 1.00
+0.00 0.25 0.50 0.75 1.00
+0.00 0.25 0.50 0.75 1.00
+Figure D.8: Distribution of predicted values for each state vs. ground truth (computed using 256
+MC samples) during training. MAE denotes the Mean Absolute Error (MAE).
+25

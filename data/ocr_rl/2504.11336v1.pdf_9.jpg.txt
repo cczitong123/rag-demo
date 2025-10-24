@@ -1,0 +1,49 @@
+Preprint. Under review.
+Acknowledgements
+We thank Sean Welleck, Yingshan Chang, and Amanda Bertsch for discussions on early
+ scoping of this work, Daman Arora and Fahim Tajwar for inputs on experimental details and
+Vaishnavh Nagarajan and Nishant Subramani for feedback on the project. AT acknowledges
+funding from Google. YJ is supported by the Google PhD Fellowship.
+References
+ Kushal Arora, Layla El Asri, Hareesh Bahuleyan, and Jackie Chi Kit Cheung. Why expo-
+ sure bias matters: An imitation learning perspective of error accumulation in language
+generation. ar Xiv preprint ar Xiv:2204.01171, 2022.
+Gregor Bachmann and Vaishnavh Nagarajan. The pitfalls of next-token prediction. arXiu
+preprint arXiv:2403.06963, 2024.
+Mohammad Bavarian, Heewoo Jun, Nikolas Tezak, John Schulman, Christine McLeavey,
+Jerry Tworek, and Mark Chen. Efficient training of language models to fill in the middle.
+ar Xiv preprint ar Xiv:2207.14255, 2022.
+Eric Bigelow, Ari Holtzman, Hidenori Tanaka, and Tomer Ullman. Forking paths in neural
+text generation. arXiv preprint ar Xiv:2412.07961, 2024.
+Tom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared D Kaplan, Prafulla
+ Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, et al.
+Language models are few-shot learners. Advances in neural information processing systems,
+33:1877-1901, 2020.
+Sumanth Dathathri, Andrea Madotto, Janice Lan, Jane Hung, Eric Frank, Piero Molino,
+Jason Yosinski, and Rosanne Liu. Plug and play language models: A simple approach to
+controlled text generation. ar Xiv preprint ar Xiv:1912.02164, 2019.
+Deepseek, Aixin Liu, Bei Feng, Bing Xue, Bingxuan Wang, Bochao Wu, Chengda Lu, Cheng-
+gang Zhao, Chengqi Deng, Chenyu Zhang, Chong Ruan, et al. Deepseek-v3 technical
+report. ar Xiv preprint ar Xiv:2412.19437, 2024.
+ Li Du, Hongyuan Mei, and Jason Eisner. Autoregressive modeling with lookahead attention.
+ar Xiv preprint ar Xiv:2305.12272, 2023.
+Ronen Eldan and Yuanzhi Li. Tinystories: How small can language models be and still
+speak coherent english? arXiv preprint arXiv:2305.07759, 2023.
+Fabian Gloeckle, Badr Youbi Idrissi, Baptiste Roziere, David Lopez-Paz, and Gabriel Syn-
+naeve. Better & faster large language models via multi-token prediction. arXiv preprint
+arXiv:2404.19737,2024.
+Shansan Gong, Mukai Li, Jiangtao Feng, Zhiyong Wu, and LingPeng Kong. Diffuseq: Se-
+quence to sequence text generation with diffusion models. arXio preprint arXio:2210.08933,
+2022.
+Jiatao Gu, James Bradbury, Caiming Xiong, Victor OK Li, and Richard Socher. Non-
+autoregressive neural machine translation. ar Xiv preprint arXiv:1711.02281, 2017.
+Danijar Hafner, Jurgis Pasukonis, Jimmy Ba, and Timothy Lillicrap. Mastering diverse
+domains through world models. ar Xiv preprint ar Xiv:2301.04104, 2023.
+Tengda Han, Weidi Xie, and Andrew Zisserman. Video representation learning by dense
+predictive coding. In Proceedings of the IEEE/CVF international conference on computer vision
+workshops, pp. 0-0, 2019.
+ Edward S. Hu, Kwangjun Ahn, Qinghua Liu, Haoran Xu, Manan Tomar, Ada Langford,
+Dinesh Jayaraman, Alex Lamb, and John Langford. The belief state transformer. In
+The Thirteenth International Conference on Learning Representations, 2025. URL https: //
+openreview.net/forum?id=ThRMTCgpvo.
+10

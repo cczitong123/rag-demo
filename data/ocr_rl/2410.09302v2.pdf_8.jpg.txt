@@ -1,0 +1,75 @@
+Table 3: Experiment results for gemma-1.1-it-7B model. We use bold for the best performance
+and underline for the second best performance. DQO significantly improves the base model's
+performance. On GSM8K, DQO surpasses all other baselines by a significant margin. On MATH
+dataset, DQO achieves a comparable performance with DRO when doing greedy decoding and
+outperforms all the baseline when doing sampling at inference.
+ Dataset
+GSM8K
+MATH
+ Decoding
+Greedy|
+ Sample
+Greedy
+ Sample
+gemma-1.1-it-7B
+39.65
+37.89±1.02
+17.04
+16.14 ±0.21
+gemma-1.1-it-7B + SFT
+53.45
+46.14±1.07
+21.64
+18.84±0.47
+53.60
+53.17±0.94
+gemma-1.1-it-7B + RS
+21.74
+20.77 ±0.26
+gemma-1.1-it-7B + DPO
+63.46
+62.76±0.48
+23.18
+23.44±0.30
+gemma-1.1-it-7B + KTO
+50.49
+49.29±0.74
+18.56
+18.58±0.17
+ gemma-1.1-it-7B + DRO
+62.92
+63.00±0.92
+24.56
+24.10±0.37
+ gemma-1.1-it-7B + DQO
+64.51
+64.00±0.37
+24.90
+24.84±0.29
+Models and Dataset Constructions
+5.1
+We select Qwen2.5-Math-7B2 (Yang et al., 2024b) and gemma-1.1-it-7B3 (Gemma) (Team et al.,
+2024) as our base model.  To enhance the long chain-of-thought ability, we further fine-tune
+Qwen2.5-Math-7B with 4096 randomly sampled trajectories from a public SFT dataset QwQ-
+LongCoT-Verified-130K4, in which the responses were generated using QwQ-32B-Preview. Then
+we obtain the fine-tuned model denoted as Qwen2.5-QwQ. Leveraging Qwen2.5-QwQ's higher pro-
+ficiency, we train it on more challenging Olympiad-level problems from NuminaMATH (LI et al.
+2024) (Numnina), while Gemma is trained on GSM8K (Cobbe et al., 2021) and MATH (Hendrycks
+et al., 2021) to better align with its skill level and scope. For each base model and problem set, we
+rollout the base model and sample 20 responses for each problem in the training set and then label
+all these responses as positive and negative responses. These labeled responses are then utilized to
+construct our training set for each baselines and we refer the readers to Appendix A.1 for detailed
+procedure of the construction.
+5.2 Baselines and Evaluation
+We select SFT, reject sampling (RS), DPO, KTO and DRO as our baselines and implement our
+ method based on HybridFlow (Sheng et al., 2024). Please refer to Appendix A.2 for th training
+details of the baselines and our method.
+We employ three widely used dataset to evaluate the models, namely GSM8K (Cobbe et al.
+2021), MATH (Hendrycks et al., 2021) and AIME245, where AIME24 refers to American Invita-
+tional Mathematics Examination 2024. Since problems from AIME24 is much harder than those
+from GSM8K and MATH, we only applt AIME24 to Qwen2.5-QwQ-based models. We consider
+2https:/huggingface.co/Qwen/Qwen2.5-Math-7B
+3https://huggingface.co/google/gemma-1.1-7b-it 
+4 https:/huggingface.co/datasets/qingy2024/QwQ-LongCoT-Verified-130K
+5 https:/ /huggingface.co/datasets/di-zhang-fdu/AIME_1983_2024
+9

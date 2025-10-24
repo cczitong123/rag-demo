@@ -1,0 +1,98 @@
+AGENTGYM
+ Env Clients
+ Env Servers C2
+Reasoning and Acting
+ Web
+WebShop
+BabyAl
+HTT
+ALFWorld
+and...o
+WebShop
+Thought:1think shoud
+M
+WebArena
+search for pillows.@
+Single Task
+ Embodied
+ Multi-Tasks
+WebArena
+[Sep tem I Sep] 
+_ALFWorld
+HTTP
+TextCraft
+ Science World
+ General Data
+cienceWorld
+BabyAl
+1. Data Prepare
+2. Behavioral Clone
+ Trajectory
+多
+Game
+CFormats
+TextCraft
+HTTP
+4. Multi-task 
+3. Exploring &
+MAZE/Wordle
+Tool Lsing
+BIRD-SQI
+Evaluation
+Learning
+% Tool
+General Domain Chat
+AgentEvo
+Exploration
+Weather/ Todo
+HTTP
+Instruction: Hello! Can
+ Evolve 
+Movie
+Movie / Sheet
+Chinese for me?
+Feedback
+Response: Sure!
+ Code
+HTTP
+the translation... @
+BIRD-SQL
+TodoList
+Figure 2: Overview of the AGENTGYM framework. It covers fourteen environments spanning diverse
+categories. Each environment is deployed as an HTTP service, and clients provide encapsulated,
+unified interfaces for agents, facilitating interaction with environments. We gather expert-annotated
+ trajectories from diverse environments, called AGENTTRAJ. We then let the agent perform behavioral
+cloning on this set to obtain a base generally-capable agent. With our AGENTEvOL method, we
+explore the agent's evolution across various environments and tasks. Finally, we evaluate the agent
+comprehensively using the proposed benchmark suite AGENTEvAL.
+This set is used to train a base generally-capable agent, bootstrapping further agent exploration and
+evolution. For a fair comparison, we also collect a larger trajectory set AGENTTRAJ-L with the same
+ pipeline to train an agent that serves as the maximum performance achievable through BC. Note that
+AGENTTRAJ-L is an extension of AGENTTRAJ.
+3. Initial investigation of self-evolution for generally-capable LLM-based agents based on
+ environmental feedback. Starting from the base generally-capable agent, we propose AGENTEvOL,
+a novel method to explore agent evolution across multiple environments. Our focus is on investigating
+whether agents can evolve themselves when facing previously unseen tasks and instructions, which
+requires them to perform exploration and learn from new experiences. Experimental results show
+ that the evolution of agents is very pronounced, even achieving comparable or better performance
+than SOTA models. Moreover, we perform sufficient ablation and analysis to show how our method
+works.
+ In summary, we present AGENTGYM, a new framework that includes an interactive platform of
+ multiple agent environments, a benchmark suite AGENTEvAL, and two trajectory sets AGENTTRAJ
+ and AGENTTRAJ-L. We also propose a new algorithm AGENTEvOL to explore self-evolution in
+ generally-capable LLM-based agents. We will release the whole suite, algorithm implementations,
+and agent checkpoints. We hope that AGENTGYM will help the community to develop new algorithms
+ and advancements towards better generalist LLM-based agents.
+2
+Preliminaries
+We define the collection of environments as &. For a specific e E &, we formalize the agent task in
+the environment as a partially observable Markov decision process (POMDP) (U, S, A, O, T,r)e
+with instruction space U, state space S, action space A, observation space O, deterministic state
+transition function T : S × A → S, and reward function r : S × A →→ R.
+Given a task instruction u in environment e, the LLM-based agent parameterized by 0 gener-
+ates an action a1 ~ Te(-le,u) based on its policy To. Then, the state space is transitioned to
+81 E S, and the agent receives feedback o1 E O. Subsequently, the agent interacts with the 
+environment until the task ends or exceeds the maximum number of steps. We adopt ReAct
+[35] to modeling agent outputs, where the LLM-based agent generates a reasoning thought be-
+fore outputting an action. Thus, at time step t, given the history and current feedback, the agent
+3

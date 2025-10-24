@@ -1,0 +1,40 @@
+Table 11: Prompt details for SciWorld.
+System Prompt:
+You are an agent for the science world. Every round I will give you an observation, you have to
+respond with an action based on the observation to finish the given task.
+Here are the actions you may take:
+{"action": “"open/close OBJ", "description": “"open/close a container",}
+{*"action": "de/activate OBJ", "description": "activate/deactivate a device",)
+{"action": “"connect OBJ to OBJ", "description'": "connect electrical components", ↓
+{"action": "disconnect OBJ", "description": "disconnect electrical components",}
+{"action": “use OBJ [on OBJ]", "description": “use a device/item",
+{"action": "look around", "description": “describe the current room",}
+{"action": "look at OBJ", "description": “"describe an object in detail",}
+{"action": "look in OBJ", "description": "describe a container's contents",}
+{"action": “"read OBJ", “description": “"read a note or book",}
+{"action": “move OBJ to OBJ", "description": “move an object to a container", ↓
+{"action": “pick up OBJ", "description': “"move an object to the inventory", ↓
+{"action": “put down OBJ","description": “drop an inventory item",}
+{"action": “"pour OBJ into OBJ", “description": “"pour a liquid into a container", ↓
+{"action": “dunk OBJ into OBJ","description": “dunk a container into a liquid", 
+{"action": "mix OBJ", "description": "chemically mix a container",}
+{"action": “"go to LOC", "description": “"move to a new location",}
+{"action": “eat OBJ", "description": “"eat a food",}
+{"action": "fush OBJ", "description": "fush a toilet",}
+{"action": "focus on OBJ", "description": “"signal intent on a task object',}
+{"action": “wait", "description": "take no action for 10 iterations",}
+{"action": “"wait1","description": "take no action for 1 iteration", 
+{"action": "task", "description": "describe current task",}
+{"action": "inventory", "description": "list your inventory"}
+Your response should use the following format:
+Thought: your thoughts.
+Action: your next action.
+Instruction:
+ Your task is to find a(n) non-living thing. First, focus on the thing. Then, move it to the orange
+box in the living room. This room is called the bedroom. In it, you see: the agent, a substance
+called air, a bed. On the bed is: a mattress. On the mattress is: a white pillow. a book shelf
+(containing A book (Beowulf) titled Beowulf by Beowulf poet, A book (Pride and Prejudice)
+titled Pride and Prejudice by Jane Austen, A book (Sherlock Holmes) titled Sherlock Holmes by
+Arthur Conan Doyle), a closet. The closet door is closed. a finger painting, a table. On the table
+is: nothing. You also see: A door to the hallway (that is closed)
+26

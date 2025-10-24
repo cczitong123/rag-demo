@@ -1,0 +1,54 @@
+AGENTGYM: Evolving Large Language Model-based
+Agents across Diverse Environments
+Zhiheng Xi* f , Yiwen Ding*, Wenxiang Chen*,
+Boyang Hong, Honglin Guo, Junzhe Wang, Dingwen Yang, Chenyang Liao,
+Xin Guo, Wei He, Songyang Gao, Lu Chen, Rui Zheng, Yicheng Zou,
+4
+Tao Guif, Qi Zhang, Xipeng Qiu, Xuanjing Huang, Zuxuan Wu, Yu-Gang Jiang
+707
+Fudan NLP Lab & Fudan Vision and Learning Lab
+un
+J
+Abstract
+6
+Building generalist agents that can handle diverse tasks and evolve themselves
+口
+across different environments is a long-term goal in the AI community. Large
+language models (LLMs) are considered a promising foundation to build such
+A
+agents due to their generalized capabilities. Current approaches either have
+LLM-based agents imitate expert-provided trajectories step-by-step, requiring
+human supervision, which is hard to scale and limits environmental exploration; or
+they let agents explore and learn in isolated environments, resulting in specialist
+agents with limited generalization. In this paper, we take the first step towards
+building generally-capable LLM-based agents with self-evolution ability. We
+1一
+identify a trinity of ingredients: 1) diverse environments for agent exploration
+5
+and learning, 2) a trajectory set to equip agents with basic capabilities and prior
+1
+[tO°
+knowledge, and 3) an effective and scalable evolution method. We propose
+AGENTGYM, a new framework featuring a variety of environments and tasks
+for broad, real-time, uni-format, and concurrent agent exploration. AGENTGYM
+6
+also includes a database with expanded instructions, a benchmark suite, and
+high-quality trajectories across environments. Next, we propose a novel method,
+AGENTEvOL, to investigate the potential of agent self-evolution beyond previously
+2
+seen data across tasks and environments. Experimental results show that the
+evolved agents can achieve results comparable to SOTA models. We release the
+AGENTGYM suite, including the platform, dataset, benchmark, checkpoints, and
+algorithm implementations.
+Project site: https://agentgym.github.io
+AGENTGYM suite: https://github.com/WooooDyy/AgentGym
+Introduction
+Developing agents capable of performing a wide spectrum of tasks across diverse environments at
+ human-level has been a long-standing goal for AI community, and significant endeavors have been
+undertaken [1; 2; 3; 4; 5]. Similar to human learning, an agent starts by acquiring basic knowledge
+and skills through imitation [4; 6]. As it progresses, the agent is expected to continuously learn and
+adapt to previously unseen tasks by interacting with different environments [7; 8; 6; 9]. Moreover, it
+may harness a rich source of insights and wisdom from its own experiences as well as those of others,
+developing a certain level of generalization ability [10; 11]. Figure 1 illustrates this evolution process.
+* Equal Contribution.
+t Correspondence to: zhxi22@m.fudan.edu.cn, ftgui, qzb@fudan.edu.cn

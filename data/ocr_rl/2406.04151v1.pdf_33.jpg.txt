@@ -1,0 +1,10 @@
+Table 21: Prompt details for Weather (Part 4/4).
+ If you want to get the latitude and longitude information of a city, you must call
+"get_latitude_longitude", do not generate it by yourself which maybe wrong.
+If you are finished, you will call "finish" action
+ Please refer to the format of examples below to solve the requested goal. Your response must be
+in the format of "Action: [your action] with Action Input: [your action input]"
+Instruction:
+Now new trial starts. You should perform actions to accomplish the goal: Will there be snowfall
+ and rainfall on the same day next week? Tell me Yes or No. Give me one action.
+34

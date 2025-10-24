@@ -1,0 +1,58 @@
+Stop Summation: Min-Form Credit Assignment Is All
+Process Reward Model Needs for Reasoning
+Jie Chengl,2, Ruixi Qiaol,2, Lijun Li3, Chao Guo', Junle Wang4,
+Gang Xiongl.2, Yisheng Ly1,2*, Fei-Yue Wang1,2
+1State Key Laboratory of Multimodal Artificial Intelligence Systems, CASIA
+2School of Artificial Intelligence, University of Chinese Academy of Sciences
+5
+2
+3Shanghai Artificial Intelligence Laboratory 4 Tencent
+00
+Abstract
+A
+Process reward models (PRMs) have proven effective for test-time scaling of
+2
+Large Language Models (LLMs) on challenging reasoning tasks. However, reward
+hacking issues with PRMs limit their successful application in reinforcement fine-
+tuning. In this paper, we identify the main cause of PRM-induced reward hacking:
+the canonical summation-form credit assignment in reinforcement learning (RL),
+A
+which defines the value as cumulative gamma-decayed future rewards, easily
+induces LLMs to hack steps with high rewards. To address this, we propose PURE:
+Process sUpervised Reinforcement lEarning. The key innovation of PURE is a
+min-form credit assignment that formulates the value function as the minimum of
+future rewards. This method significantly alleviates reward hacking by limiting
+1
+the value function range and distributing advantages more reasonably. Through
+V
+5
+extensive experiments on 3 base models, we show that PRM-based approaches
+7
+enabling min-form credit assignment achieve comparable reasoning performance to
+verifiable reward-based methods within only 30% steps. In contrast, the canonical
+5
+sum-form credit assignment collapses training even at the beginning! Additionally,
+1
+when we supplement PRM-based fine-tuning with just 10% verifiable rewards,
+'t0S2
+we further alleviate reward hacking and produce the best fine-tuned model based
+on Qwen2.5-Math-7B in our experiments, achieving 82.5% accuracy on AMC23
+and 53.3% average accuracy across 5 benchmarks. Moreover, we summarize the
+2.
+observed reward hacking cases and analyze the causes of training collapse. Code
+CAIX
+and models are available at: https: //github.com/CJReinforce/PURE
+1Introduction
+ Reinforcement fine-tuning (RFT) of large language models (LLMs) for reasoning tasks has shown
+promise in developing advanced problem-solving abilities. Recent advancements, such as DeepSeek
+R1-Zero (Gu0 et al., 2025) and Kimi K1.5 (Team et al., 2025), have demonstrated strong reasoning
+skills through RFT with verifiable rewards, which provide sparse feedback for the entire response.
+However, as response length increases, sparse rewards potentially lead to inefficient learning (Sutton
+& Barto, 2018; Andrychowicz et al., 2017).
+In contrast, process reward models (PRMs) offer dense feedback at each step of a response. PRMs
+have proven effective in improving LLMs’ performance on challenging reasoning tasks through
+test-time scaling (Lightman et al., 2023; Wang et al., 2023; Guan et al., 2025). However, successful
+applications of PRM in RFT for LLMs remains limited (Setlur et al., 2024). A key challenge of PRMs
+ is that the neutral network-generated rewards can lead to reward hacking during training (Weng, 2024;
+* Corresponding author
+Preprint. Under review.

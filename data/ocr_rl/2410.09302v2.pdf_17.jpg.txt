@@ -1,0 +1,80 @@
+Table 9: Experiment results for Qwen2-7B-Instruct model. We use bold for the best and underline
+for the second best. DQO significantly improves the base model's performance. This improvement
+surpass all the baselines when doing greedy decoding. As for sampling, DQO is comparable to
+DPO and surpass all other baselines.
+Dataset
+GSM8K
+MATH
+AIME24
+ Decoding
+Greedy
+ Sample
+Greedy
+ Sample
+Qwen2-7B-Instruct
+76.19
+60.77±1.62
+53.74
+50.27±0.45
+8.55
+Qwen2-7B-Instruct + SFT
+85.06
+84.06±0.66
+54.98
+54.52±0.44
+9.66
++ RS
+84.15
+84.43±0.59
+57.50
+54.76±0.49
+Qwen2-7B-Instruct
+8.11
+Qwen2-7B-Instruct
++ DPO
+85.35
+85.67±1.01
+58.68
+54.98±0.41
+9.97
+86.35
+83.52±0.64
+Qwen2-7B-Instruct
++ KTO
+58.84
+55.05 ±0.19
+9.22
+86.73
+82.56±0.48
+58.50
+54.08±0.25
+Qwen2-7B-Instruct
++ DRO
+8.44
+Qwen2-7B-Instruct + DQO
+87.95
+85.13±0.47
+59.14
+56.23±0.32
+10.56
+response.
+References
+ACHIAM, J., ADLER, S., AGARWAL, S., AHMAD, L., AKKAYA, I., ALEMAN, F. L., ALMEIDA, D.
+ALTENsCHMIDT, J., ALTMAN, S., ANADKAT, S. ET AL. (2023). Gpt-4 technical report. arXiu
+preprint arXiv:2303.08774 .
+ALAWWAD, H. A.,ALHOTHALI, A.,NASEEM, U., ALKHATHLAN, A. and JAMAL, A.(2024).
+Enhancing textbook question answering task with large language models and retrieval augmented
+generation. arXiv preprint arXiv:2402.05128 .
+AZAR, M. G., GUO, Z. D., PIOT, B., MuNOs, R., RoWLAND, M., VALKO, M. and CALAN-
+DRIELLO, D. (2024). A general theoretical paradigm to understand learning from human prefer-
+ences. In International Conference on Artificial Intelligence and Statistics. PMLR.
+BAI, Y., JoNES, A., NDoUSSE, K., AsKELL, A., CHEN, A., DAsSARMA, N., DRAIN, D., FoRT,
+S., GANGULI, D., HENIGHAN, T. ET AL. (2022). Training a helpful and harmless assistant with
+reinforcement learning from human feedback. arXiv preprint arXiv:2204.05862
+BOWMAN, S. R.,HYUN, J., PEREZ, E., CHEN, E.,PETTIT, C.,HEINER, S., LUKOSIUTE, K.,
+AsKELL, A., JoNEs, A., CHEN, A. ET AL. (2022). Measuring progress on scalable oversight for
+large language models. arXiu preprint arXiu:2211.03540 .
+BRADLEY, R. A. and TERRY, M. E. (1952). Rank analysis of incomplete block designs: I. the
+method of paired comparisons. Biometrika 39 324-345.
+7https://huggingface.co/Qwen/Qwen2-7B-Instruct
+18

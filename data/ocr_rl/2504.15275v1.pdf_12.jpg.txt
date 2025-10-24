@@ -1,0 +1,49 @@
+Amrith Setlur, Chirag Nagpal, Adam Fisch, Xinyang Geng, Jacob Eisenstein, Rishabh Agarwal,
+Alekh Agarwal, Jonathan Berant, and Aviral Kumar. Rewarding progress: Scaling automated
+process verifiers for llm reasoning. arXiv preprint arXiv:2410.08146, 2024.
+Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei Zhang
+Mingchuan Zhang, YK Li, Y Wu, et al. Deepseekmath: Pushing the limits of mathematical
+reasoning in open language models. arXiv preprint arXiv:2402.03300, 2024.
+Guangming Sheng, Chi Zhang, Zilingfeng Ye, Xibin Wu, Wang Zhang, Ru Zhang, Yanghua Peng.
+Haibin Lin, and Chuan Wu. Hybridflow: A fexible and efficient rlhf framework. arXiv preprint
+arXiv:2409.19256,2024.
+Mingyang Song, Zhaochen Su, Xiaoye Qu, Jiawei Zhou, and Yu Cheng. Prmbench: A fine-grained
+and challenging benchmark for process-level reward models. arXiv preprint arXiv:2501.03124,
+2025.
+Richard S Sutton and Andrew G Barto. Reinforcement learning: An introduction. MIT press, 2018.
+Kimi Team, Angang Du, Bofei Gao, Bowei Xing, Changjiu Jiang, Cheng Chen, Cheng Li, Chenjun
+Xiao, Chenzhuang Du, Chonghua Liao, et al. Kimi k1. 5: Scaling reinforcement learning with
+llms. arXiv preprint arXiv:2501.12599, 2025.
+Hugo Touvron, Louis Martin, Kevin Stone, Peter Albert, Amjad Almahairi, Yasmine Babaei, Nikolay
+ Bashlykov, Soumya Batra, Prajwal Bhargava, Shruti Bhosale, et al. Llama 2: Open foundation
+and fine-tuned chat models. arXiv preprint arXiv:2307.09288, 2023.
+Peiyi Wang, Lei Li, Zhihong Shao, RX Xu, Damai Dai, Yifei Li, Deli Chen, Yu Wu, and Zhifang Sui
+Math-shepherd: Verify and reinforce llms step-by-step without human annotations. arXiv preprint
+arXiv:2312.08935, 2023.
+Yuxiang Wei, Olivier Duchenne, Jade Copet, Quentin Carbonneaux, Lingming Zhang, Daniel Fried,
+Gabriel Synnaeve, Rishabh Singh, and Sida I Wang. Swe-rl: Advancing llm reasoning via
+reinforcement learning on open software evolution. arXiv preprint arXiv:2502.18449, 2025.
+Lilian Weng. Reward hacking in reinforcement learning. lilianweng.github.io, Nov 2024. URL
+https://lilianweng·github.io/posts/2024-11-28-reward-hacking/.
+Wei Xiong, Hanning Zhang, Nan Jiang, and Tong Zhang. An implementation of generative prm.
+https: //github.com/RLHFlow/RLHF-Reward-Modeling, 2024.
+Wei Xiong, Hanning Zhang, Chenlu Ye, Lichang Chen, Nan Jiang, and Tong Zhang. Self-rewarding
+correction for mathematical reasoning. arXiv preprint arXiv:2502.19613, 2025.
+An Yang, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chengyuan Li,
+ Dayiheng Liu, Fei Huang, Haoran Wei, et al. Qwen2. 5 technical report. arXiv preprint
+arXiv:2412.15115, 2024a.
+An Yang, Beichen Zhang, Binyuan Hui, Bofei Gao, Bowen Yu, Chengpeng Li, Dayiheng Liu,
+Jianhong Tu, Jingren Zhou, Junyang Lin, Keming Lu, Mingfeng Xue, Runji Lin, Tianyu Liu,
+Xingzhang Ren, and Zhenru Zhang. Qwen2.5-math technical report: Toward mathematical expert
+model via self-improvement. arXiv preprint arXiv:2409.12122, 2024b.
+Lifan Yuan, Wendi Li, Huayu Chen, Ganqu Cui, Ning Ding, Kaiyan Zhang, Bowen Zhou, Zhiyuan
+Liu, and Hao Peng. Free process rewards without process labels. arXiv preprint arXiv:2412.01981,
+2024.
+Tongtian Yue, Jie Cheng, Longteng Guo, Xingyuan Dai, Zijia Zhao, Xingjian He, Gang Xiong.
+Yisheng Lv, and Jing Liu. Sc-tune: Unleashing self-consistent referential comprehension in large
+vision language models. In Proceedings of the IEEE/CVF Conference on Computer Vision and
+Pattern Rec0gnition, pp. 13073-13083, 2024.
+Weihao Zeng, Yuzhen Huang, Qian Liu, Wei Liu, Keqing He, Zejun Ma, and Junxian He. Simplerl-
+zoo: Investigating and taming zero reinforcement learning for open base models in the wild. arXiv
+preprint arXiv:2503.18892, 2025.
+13

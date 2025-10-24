@@ -1,0 +1,111 @@
+Preprint. Under review.
+Path planning G(*,*)
+Alg Reasoning scc-
+G(2,5) G(5,5) G(20,5) G(2,10)
+scc-4 scc-5 scc-11 scc-12 scc-15
+ NTP
+0.50
+0.20
+0.05
+0.50
+1.00 0.990.62
+0.57
+0.27
+TRELAWNEY
+Fixed
+1.00
+1.00
+1.00
+0.52
+- Rule-Based 1.00
+1.00
+0.73
+0.62
+0.31
+Random 1.00
+1.00
+1.00
+0.50
+ Random
+1.000.978 0.718
+0.706
+0.476
+NTP
+TRELAWNEY
+Fixed
+1.00
+1.00
+1.00
+0.57
+Rule-Based 1.00
+1.00
+0.73
+0.65
+0.34
+Random 1.00
+1.00
+1.00
+0.91
+ Random
+1.00
+0.9980.776
+0.79
+0.512
+g NTP
+一
+TRELAWNEY
+- Fixed
+1.00
+1.00
+1.00
+1.00
+- Rule-Based 1.00
+1.00
+0.84
+0.76
+0.47
+-- Random 1.00
+1.00
+1.00
+0.91
+- Random
+1.000.9980.828
+0.8120.544
+Table 1: TRELAWNEY outperforms next token prediction across synthetic domains:
+ Path planning (Star Graph) and Algorithmic reasoning (Strongly connected components).
+Autoreg, Generated and Specified refer to inference methods of standard autoregressive
+ generation, model generated <T>-generation and user specified <T>-generation respectively.
+Fixed, Random and Rule-Based indicate the data augmentation strategies used in training.
+Bold indicates the best and underline indicates the second best.
+Unlike the star graph task — where failure typically occurs at a single critical decision
+point — the algorithmic reasoning tasks involve multiple branching points where errors can
+accumulate. In the strongly connected components subset, the state sequence t represents
+the graph execution trace and comprises multiple tokens, each corresponding to a distinct
+graph state. By segmenting the trace into these meaningful units, our augmentation schema
+is better able to capture intermediate reasoning steps and guide the model's planning
+process throughout the entire execution trace.
+ Choice of z. For simplicity, we fix the decision point ya at the second state in each trace.
+Unlike the star graph task, where the hard tokens are easy to extract, algorithmic reasoning
+tasks do not present a clear failure point — there can be many points in the trace at which
+misprediction causes the entire generation to diverge. We only pick z as a complete step tj
+ in the trace and how i is determined for each variant.
+Training. Data for all experiments are sub-selected from the original dataset. We train a
+ single model on problems of varying sizes. Since we do not test for length generalization,
+ we only report accuracies on problem sizes present in the training corpus. For strongly
+ connected components, all models are trained on 60,000 examples. We train two variants
+(See C.1) of our method:
+TRELAWNEY-rule-based: For every example in Daug, Z is chosen as the first change in the
+ trace provided. The position of z in the trace varies across graph sizes and graphs.
+TRELAWNEY-random: z is chosen as a single random state in the trace provided.
+Evaluation. We evaluate on 500 examples (CLRS-Text-test) per graph length. We evaluate the
+ models similar to the star-graph setting, and report the accuracies of the final answer.
+Results Results from Figure 5 show a trend that TRELAWNEY-Random consistently im-
+proves on next token prediction when using <T>-generation and, surprisingly, in standard
+autoregressive generation as well. TRELAWNEY-Rule-Based although being chosen more
+ strategically, performs worse than <T>-Random.
+4.3 Natural Language Planning
+ Story generation is inherently a planning task, as it requires the model to set long-term goals,
+maintain consistency, and control narrative flow. Although many narratives include complex
+elements like detailed backstories and conflict resolution, even simpler story generation
+ requires planning to produce coherent and logically structured output. We evaluate our
+7

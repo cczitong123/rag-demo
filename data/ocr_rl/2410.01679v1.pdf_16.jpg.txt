@@ -1,0 +1,58 @@
+Prompt
+Prompt
+Tobias is buying a new pair of shoes that costs $9s. He
+Tim rides his bike back and forth to work for each of his 5
+has been saving up his money each month for the past three
+workdays. His work is 20 miles away. He also goes for a
+months. He gets a $5 allowance a month. He also mows lawns
+weekend bike ride of 200 miles. If he can bike at 25 mph how
+and shovels driveways. He charges $15 to mow a lawn and $7
+much time does he spend biking a week?
+to shovel. After buying the shoes, he has $15 in change. If he
+mows 4 lawns, how many driveways did he shovel?
+Response
+Response
+He saved up $110 total because 95 + 15 = 110f
+He bikes 20 x 2 = 40 miles each day for work.f
+He saved $15 from his allowance because 3 x 5 = 15t
+ So he bikes 40 x 5 = 200 miles for workf
+ He earmed $60 mowing lawns because 4 x 15 = 60t 
+That means he bikes a total of 200+200 =400 miles for workt
+ So he bikes a total of 400 / 25=16 hours
+He earned $35 shoveling driveways because 110-60-15 = 35f
+####16t
+ He shoveled 5 driveways because 35 / 7 = 5.
+####s t
+Figure B.2: Examples of solutions separated into its reasoning steps on the GSM8K dataset. Steps
+ are highlighted using distinct colors. f denotes the reasoning step boundary.
+BREASONING STEP SEPARATION EXAMPLES
+ In this section, we outline the methodology used to segment solutions into discrete reasoning steps
+for the MATH and GSM8K datasets, as illustrated in Figures B.1 and B.2.
+For the MATH dataset, we begin by splitting solutions based on clear natural boundaries such as
+newline characters or punctuation marks (e.g., periods or commas). Care is taken to avoid splitting
+within mathematical expressions, ensuring that mathematical formulas remain intact. After this
+initial segmentation, if any resulting step exceeds 100 characters, we further try to divide it by
+identifying logical breakpoints, such as equal signs (=) within math mode.
+For the GSM8K dataset, we take a simpler approach, segmenting the reasoning steps by newlines
+alone as with this task newlines already serve as natural delimiters.
+C EXPERIMENTAL DETAILS
+C.1DATASETS
+We focus on mathematical reasoning datasets that require step-by-step solutions and are widely used
+to evaluate the reasoning capabilities of LLMs. Below is a brief overview of the datasets used in our
+experiments:
+MATH (Hendrycks et al., 2021) The MATH dataset contains problems from high school math
+competitions, covering a wide range of topics such as algebra, geometry, and probability. For our
+experiments, we use the OpenAI split provided by Lightman et al. (2024), which consists of 500
+ problems for testing and 12,500 problems for training. We further divide the training set into 11,500
+ problems for training and 500 problems for validation. Each problem includes a step-by-step solu-
+tion, ending in a final answer marked by \boxed} in the solution (e.g., "..so the smallest possible
+value of c is "). This marking allows for verification of the correctness of model-generated
+responses by comparing the final answer to the ground truth. We use the scripts provided by
+Lewkowycz et al. (2022), Lightman et al. (2024), and Sha0 et al. (2024) to extract and compare
+the final answers to the ground truth.
+GSM8K (Cobbe et al., 2021)  The GSM8K dataset comprises high-quality grade-school math
+problems, requiring basic arithmetic or elementary algebra to solve. Although simpler than the
+MATH dataset, GSM8K is still widely used to assess the reasoning capabilities of LLMs. It contains
+1,319 problems for testing and 7,473 for training. To create a validation set, we further split the
+training set into 7,100 problems for training and 373 for validation. Verifying the correctness of
+17

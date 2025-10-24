@@ -1,0 +1,49 @@
+Preprint. Under review.
+Nitish Shirish Keskar, Bryan McCann, Lav R Varshney, Caiming Xiong, and Richard Socher.
+Ctrl: A conditional transformer language model for controllable generation. arXiv preprint
+arXiv:1909.05858, 2019.
+Ouail Kitouni, Niklas S Nolte, Adina Williams, Michael Rabbat, Diane Bouchacourt, and
+Mark Ibrahim. The factorization curse: Which tokens you predict underlie the reversal
+curse and more. Adoances in Neural Information Processing Systems, 37:112329-112355, 2024.
+Ben Krause, Akhilesh Deepak Gotmare, Bryan McCann, Nitish Shirish Keskar, Shafiq Joty.
+Richard Socher, and Nazneen Fatema Rajani. Gedi: Generative discriminator guided
+sequence generation. ar Xiv preprint arXiv:2009.06367, 2020.
+Yann LeCun. A path towards autonomous machine intelligence version 0.9. 2, 2022-06-27.
+Open Review, 62(1):1-62, 2022.
+Jessy Lin, Yuqing Du, Olivia Watkins, Danijar Hafner, Pieter Abbeel, Dan Klein, and Anca
+ Dragan. Learning to model the world with language.
+Zhenghao Lin, Zhibin Gou, Yeyun Gong, Xiao Liu, Yelong Shen, Ruochen Xu, Chen Lin,
+Yujiu Yang, Jian Jiao, Nan Duan, et al. Rho-1: Not all tokens are what you need. arXiv
+preprint arXiv:2404.07965, 2024.
+Larisa Markeeva, Sean McLeish, Borja Ibarz, Wilfried Bounsi, Olga Kozlova, Alex Vitvitskyi,
+Charles Blundell, Tom Goldstein, Avi Schwarzschild, and Petar Velickovic. The clrs-text
+algorithmic reasoning language benchmark. ar Xiv preprint ar Xiv:2406.04229, 2024.
+Niklas Nolte, Ouail Kitouni, Adina Williams, Mike Rabbat, and Mark Ibrahim. Transformers
+can navigate mazes with multi-step prediction. ar Xiv preprint ar Xiv:2412.05117, 2024.
+Arnaud Pannatier, Evann Courdier, and Frangois Fleuret. C-gpts: A new approach to
+autoregressive models. In Joint European Conference on Machine Learning and Knowledge
+Discovery in Databases, pp. 143-159. Springer, 2024.
+Weizhen Qi, Yu Yan, Yeyun Gong, Dayiheng Liu, Nan Duan, Jiusheng Chen, Ruofei Zhang.
+and Ming Zhou. Prophetnet: Predicting future n-gram for sequence-to-sequence pre-
+training. arXiv preprint arXiv:2001.04063, 2020.
+Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena,
+Yanqi Zhou, Wei Li, and Peter J Liu. Exploring the limits of transfer learning with a
+unified text-to-text transformer. Journal of machine learning research, 21(140):1-67, 2020.
+ Stephane Ross, Geoffrey Gordon, and Drew Bagnell. A reduction of imitation learning
+and structured prediction to no-regret online learning. In Proceedings of the fourteenth
+international conference on artificial intelligence and statistics, Pp. 627-635. JMLR Workshop
+and Conference Proceedings, 2011.
+ Robert Tarjan. Depth-first search and linear graph algorithms. SIAM journal on computing, 1
+(2):146-160, 1972.
+Carl Vondrick, Hamed Pirsiavash, and Antonio Torralba. Anticipating visual representations
+from unlabeled video. In Proceedings of the IEEE conference on computer vision and pattern
+recognition, pp. 98-106, 2016.
+Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Fei Xia, Ed Chi, Quoc V
+ Le, Denny Zhou, et al. Chain-of-thought prompting elicits reasoning in large language
+models. Advances in neural information processing systems, 35:24824-24837, 2022.
+Sean Welleck, Kiante Brantley, Hal Daumé lii, and Kyunghyun Cho. Non-monotonic
+sequential text generation. In International Conference on Machine Learning, pp. 6716-6726.
+PMLR,2019.
+Ronald J Williams and David Zipser. A learning algorithm for continually running fully
+recurrent neural networks. Neural computation, 1(2):270-280, 1989.
+11

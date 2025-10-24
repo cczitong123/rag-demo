@@ -1,0 +1,110 @@
+GPQA (Rein et al., 2023), ReClor (Yu et al.
+ Inference-Time Scaling Law (LLaMA3.1)
+2020), LogiQA (Liu et al., 2021), and ARC-
+61
+AFS-Decoding
+Challenge (Clark et al., 2018).
+Furthermore,
+0.60
+—Predictive-Decoding
+↑
+Guided-Decoding
+we incorporate the competition-level benchmark
+594
+ToT-
+AIME (Jia, 2024) to highlight the scalability of Φ-
+58
+MCTS
+6x Speed Up-→
+ 57
+ Decoding to address more challenging scenarios.
+ 56 1
+Metrics  We report the Pass@ 1 accuracy (Acc.)
+655-
+54
+for each benchmark.
+To better illustrate the
+trade-off between efficiency and performance, the
+53
+16
+32
+64
+128
+FLOPS metric is also computed, following the def-
+Inference FLOPS (10~16)
+inition of (Kaplan et al., 2020). Please refer to
+Appendix A.1 for more evaluation details.
+Figure 3: Inference-time scaling law on LLaMA3.1-8B-
+ Instruct. The horizontal axis denotes the inference-time
+3.2 Baselines and Backbone LLMs
+computational cost, while the vertical axis represents
+ In the experiments, we compare Φ-Decoding with
+ the average performances on 6 benchmarks.
+the following 5 baseline methods.
+Auto-Regressive (CoT).  It produces the chain-
+The generation temperature is set to 0.6. Please
+of-thought reasoning through the auto-regressive
+ refer to Appendix A.2 for more implementation
+language generation.
+details.
+Tree-of-Thought (ToT) (Yao et al., 2024).
+It
+3.3 Main Results
+builds a tree structure for a given problem, where
+each node represents a reasoning step. We use the
+Table 1 presents the results on 6 reasoning bench-
+BFS version as the implementation.
+marks across 2 representative open-source LLMs.
+Monte Carlo Tree Search (MCTS). It con-
+b-Decoding significantly enhances the average
+structs a search tree and dynamically updates the
+performances of backbone LLMs. Compared
+step value via expanding and backtracking. We
+with the standard CoT strategy, Φ-Decoding can
+follow Reasoning as Planning (RaP) (Hao et al.,
+achieve the inference-time optimization without
+ 2023) for implementation.
+extra training. Specifically, notable average im-
+provements of 14.62% and 6.92% are observed in
+Guided Decoding (Xie et al., 2024).
+.It utilizes
+LLaMA3.1-Instruct and Mistral-v0.3-Instruct mod-
+self-evaluation at each step to perform a stochastic
+ els respectively.
+ beam search.
+Predictive Decoding (Ma et al., 2024).
+Φ-Decoding strikes a superior balance between
+. It pro-
+effectiveness and efficiency over strong base-
+poses the look-ahead strategy and leverages Model
+ Predictive Control to reweigh LLM distributions,
+lines. In general, Φ-Decoding outperforms the
+ producing non-myopic language modeling.
+four strong baselines by a large margin, with consis-
+For the 6 reasoning benchmarks in the main
+tent lower computational cost. Compared with the
+ recent promising MCTS-style method, Φ-Decoding
+experiments, all the baseline methods are eval-
+showcases a notable average improvement of 3.25-
+uated on two backbone LLMs: LLaMA3.1-8B-
+ Instruct (Dubey et al., 2024) and Mistral-v0.3-
+5.70%, achieved with one-third of the cost. When
+ 7B-Instruct (Jiang et al., 2023). To assess gen-
+contrasted with the recent SOTA baseline Predic-
+tive Decoding, Φ-Decoding shows remarkable su-
+eralization and scalability, we further evaluate the
+Qwen2.5-3B (Yang et al., 2024) and LLaMA3.1-
+ periority particularly in its adeptness at generaliz-
+70B (Dubey et al., 2024) LLMs, while also boost-
+ ing across various backbone LLMs.
+ing Deepseek R1-series LLM (i.e., R1-Distill-
+ 3.4  On the Inference-Time Scaling
+LLaMA-8B) (Guo et al., 2025) for competition-
+level tasks.
+Figure 3 presents the inference-time scaling law on
+All the experiments are implemented on A100 of
+ LLaMA3.1-8B-Instruct. From the scaling curves,
+ 80GB VRAM GPUs. The inference process is ac-
+Φ-Decoding presents the consistent superiority on
+celerated by the vLLM engine (Kwon et al., 2023).
+each computational budget, ranging from 8 × 1016

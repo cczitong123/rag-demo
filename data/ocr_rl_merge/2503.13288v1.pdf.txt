@@ -1,0 +1,1620 @@
+Φ-Decoding: Adaptive Foresight Sampling for Balanced Inference-Time
+Exploration and Exploitation
+Fangzhi Xu²,1*I
+Hang Yan2*
+Chang Ma3
+Haiteng Zhao4
+Jun Liu²
+Qika Lin5t
+Zhiyong Wult
+'Shanghai AI Lab
+2Xi'an Jiaotong University
+ 3The University of Hong Kong
+4Peking University
+ 5National University of Singapore
+{fangzhixu98,whucs2013wzy}@gmail.com hangyan666@outlook. com
+cma@cs.hku.hk
+zhaohaiteng@pku.edu.cn
+liukeen@xjtu.edu.cn 
+ linqika@nus.edu.sg
+Abstract
+(a) Auto-Regressive
+5
+ Efficiency
+2
+ Inference-time optimization scales computa-
+0
+tion to derive deliberate reasoning steps for
+ Performance
+2
+effective performance. While previous search-
+Preceding Steps
+ Global Optima
+based strategies address the short-sightedness
+of auto-regressive generation, the vast search
+(b) Search-Based
+space leads to excessive exploration and in-
+× Efficiency
+7
+sufficient exploitation. To strike an efficient
+balance to derive the optimal step, we frame
+Performance
+the decoding strategy as foresight sampling,
+ Global Optima
+leveraging simulated future steps to obtain glob-
+ally optimal step estimation. Built on it, we
+ propose a novel decoding strategy, named Φ-
+(c) Foresight Sampling
+Decoding. To provide a precise and expressive
+√Efficiency
+ estimation of step value, p-Decoding approxi-
+√Performance
+mates two distributions via foresight and clus-
+ Global Optima
+tering. Sampling from the joint distribution,
+ Simulated Steps
+V
+the optimal steps can be selected for exploita-
+8
+8
+tion. To support adaptive computation alloca-
+Figure 1: Comparisons of different decoding paradigms.
+2
+tion, we propose in-width and in-depth prun-
+(a) is auto-regressive decoding, which has high effi-
+3
+ing strategies, featuring a light-weight solution
+ciency but lacks global awareness. (b) represents search-
+to achieve inference efficiency. Extensive ex-
+based methods, which requires huge search space with
+3
+periments across seven benchmarks show Φ
+extensive time cost. (c) is the foresight sampling strat-
+0
+Decoding outperforms strong baselines in both
+egy. It leverages the simulated future steps to estimate
+5
+performance and efficiency. Additional analy-
+the step value, which can strike a balanced inference-
+2
+ sis demonstrates its generalization across vari-
+time exploration and exploitation.
+ous LLMs and scalability across a wide range
+!XI!
+of computing budgets.
+large-scale post-training on well-curated datasets.
+1Introduction
+ Nevertheless, the cost associated with the post-
+Large language models (LLMs) (Achiam et al.,
+training procedure hinders its reproducibility. This
+ 2023; Team et al., 2023) present remarkable per-
+naturally motivates us to explore the inference-time
+formances in solving reasoning-intensive tasks
+strategy for optimizing the LLM reasoning chains.
+through step-by-step thoughts (Wei et al., 2022).
+ Inference-time optimization involves employing
+Recent advancements (Team, 2024; Guo et al.,
+ more reasoning tokens that encode thinking steps
+ 2025) have significantly boosted LLM reasoning by
+to perform effective reasoning. However, the natu-
+*means equal contribution. Work done during Fangzhi's
+ral shortsightedness of auto-regressive generation,
+internship at Shanghai AI Lab.
+which predicts the next step only with preceding
+Idenotes corresponding author.
+steps, makes most inference algorithms unable to
+The code will be released at https://github.com/
+achieve global optima (Ma et al., 2024) (Fig. 1(a)).
+ xufangzhi/phi-Decoding, and the open-source PyPI pack-
+age is coming soon.
+Most previous work solves this by deliberately opti-
+
+mizing each step using search-based methods (Yao
+ exploitation. To efficiently allocate the computa-
+et al., 2024; Hao et al., 2023; Xie et al., 2024;
+ tions, Φ-Decoding introduces both the in-width and
+Wu et al., 2024), the expanding and backtrack-
+ in-depth pruning strategies, which provides adap-
+ ing of tree search algorithms enable LLMs to find
+tive inference-time scaling.
+ global-optimal reasoning paths (Fig. 1(b)). How-
+On diverse reasoning benchmarks, Φ-Decoding
+ever, the vast search space results in excessive ex-
+ improves the average performance of LLaMA3.1-
+ploration and insufficient exploitation. Conversely,
+Instruct-8B by >14% over auto-regressive CoT.
+if we could derive a precise estimation of globally-
+ Inference-time scaling across diverse computing
+ aware step values, an efficient balance between
+budgets shows the consistent superiority of Φ-
+inference-time exploration and exploitation could
+Decoding over other baselines, offering a balance
+be achieved.
+between performance (Accuracy) and computa-
+ Based on this, we frame the decoding strategy
+tional efficiency (#FLOPS). Further analysis of the
+ generalization across various backbone LLMs and
+as foresight sampling, as depicted in Fig. 1(c). It
+scalability to the competition-level task highlights
+relies on the future simulation to obtain the glob-
+ the superiority of Φ-Decoding.
+ally optimal estimation of the current step. Central
+The major contributions of our work are:
+to the foresight sampling is the critical task of how
+to estimate step value with the foresight steps. In-
+(1) An adaptive inference-time optimization al-
+tuitively, the step estimation with foresight can be
+gorithm o-Decoding without external auxiliary.
+ p-Decoding estimates the step value based on the
+derived either by incorporating the process reward
+ joint distribution derived from foresight paths. In-
+model (PRM) (Snell et al., 2024) or through model
+width and in-depth pruning strategies are intro-
+uncertainty (Ma et al., 2024). However, PRMs are
+ not widely available for all reasoning scenarios,
+duced to alleviate the overthinking issue.
+which poses challenges for scalability. Delegat-
+(2) Extensive experiments with state-of-the-art
+ ing the step assessment to model uncertainty risks
+performances. Φ-Decoding improves the average
+ the issue of local optima, potentially resulting in
+reasoning of LLaMA3.1-8B-Instruct by over 14%
+ across various reasoning benchmarks, presenting a
+suboptimal performance.
+ great trade-off between effectiveness and efficiency
+Another issue in stepwise exploration and ex-
+compared with baselines.
+ploitation is whether every step requires delibera-
+(3) Comprehensive analysis and insightful find-
+tion for decision-making. Naturally, more compu-
+ ings. Φ-Decoding proves its generalization abil-
+tational resources should be allocated to challeng-
+ity to various LLMs, ranging from the 70B-sized
+ing steps, while conserving compute for simpler
+model to R1-distilled LLM. Additionally, the
+steps. Previous inference-time optimization meth-
+ inference-time scaling across a wide range of com
+ods widely overlook this principle. In addition,
+ puting budgets reveals the consistent advantages,
+such concept of over-thinking has been widely ob-
+where Φ-Decoding matches the performance of the
+served in the o1-like attempts (Chen et al., 2024;
+suboptimal baseline with 6x efficiency.
+Manvi et al., 2024). Therefore, it is both intriguing
+ and promising to develop a light-weight solution
+2 Methodology
+that can adaptively balances computational work-
+ load without extra training.
+2.1Preliminary
+ In this paper, we propose a novel inference-time
+ In the context of auto-regressive language genera-
+optimization algorithm named Φ-Decoding, which
+tion, the selection of the current step at is based on
+ introduces an adaptive foresight sampling strategy
+the following probability distribution:
+to achieve efficient exploration and exploitation
+during inference. To give the reliable and expres-
+at ~ pe(at|c,a<t)
+(1)
+sive step value estimation, Φ-Decoding capitalizes
+on foresight paths to derive two distributions: one
+where c is the instruction or the input query, and
+from the derived step advantage values, captur-
+ a<t represents the preceding steps. 0 denotes the
+ing uncertainty discrepancies between successive
+LLM parameters, where po is derived from the
+steps, and another from alignment of these fore-
+ distribution of language modeling.
+sight paths via clustering. Sampling from the joint
+To overcome the short-sighted limitation of auto-
+ distribution, Φ-Decoding selects optimal steps for
+regressive generation and achieve efficient explo-
+
+Step Rollout
+Foresight
+Adva
+4F of
+djacen
+A,
+P
+T+ ,F+
+>
+Question
+Alignr
+Clustering
+In-Depth Pruning
+Figure 2: The overall framework of Φ-Decoding. We visualize the decoding process at the timestamp t. For
+simplicity, we set step beam size M as 2, the number of rollouts N as 3, and the number of clusters K as 2.
+ration, foresight sampling conditions the genera-
+Dynamic Advantage Estimation.
+We follow the
+tion process not only on the preceding steps a<t
+beam search strategy. At the timestamp t, we roll-
+but also on an estimation of future outcomes a>t:
+ out N candidate steps from each beam. Based on
+We use the Boltzmann distribution to model the
+the idea of foresight sampling, the probability Ft
+probabilities of different outcomes during the de-
+of the foresight path can be derived:
+coding process, incorporating both the influence of
+Ft = pe(a>t|c,at,a<t),
+preceding steps and an estimation of future states,
+(4)
+such as:
+where the index of the candidate step is omitted for
+simplicity.
+at ~pe(at|c,a<t)Ea>tpe(a>t|α,at,a<t)
+(2)
+To measure the advantage brought by the candi-
+ date step at, we define the calculation of Advantage
+It is non-trivial to have a precise calculation of
+At as:
+Ea>tpe(a>tc, at, a<t). Therefore, we try to de-
+rive an estimation of this future simulation quality.
+At=pe(a>t|c,at,a<t)
+- po(a>t-1|c,at-1,a<t-1)
+=Ft
+Ft-1
+at ~ pe(at|x,a<t)exp [R(c,a<t,a>t)/]
+(3)
+(5)
+ It is represented as the △ of the foresight prob-
+where R denotes the optimized function for step
+ability F between the adjacent steps. Notably, we
+value estimation based on the foresight steps. T
+ implement the calculation of pe with the averaged
+represents the temperature hyper-parameter, which
+log probability of the sequence, which alleviates
+ controls the diversity of generation.
+ the influence from the foresight length.
+Therefore, the ultimate objective of Φ-Decoding
+ Since the calculation of Advantage for each can-
+is to design the step value estimation function
+didate step is independent, it estimates the absolute
+R(c, a<t, a>t). We include the key techniques of
+value of the step. For better illustration, we define
+Φ-Decoding in Fig. 2, which depicts the decoding
+R(c,a<t,a>t) =
+= exp(At /T1).
+process at the timestamp t. The complete algo-
+Alignment Assessment by Clustering. One po-
+rithm as well as the overall decoding pipeline are
+tential risk of the uncertainty-based estimation is
+ presented in Appendix B.
+the issue of local optima. That is, LLMs may be
+ trapped in the incorrect step with exceptionally
+2.2  Step Value Estimation
+high confidence.
+To thoroughly optimize the formulation, we pro-
+To address this limitation, we introduce the def-
+pose to evaluate the foresight paths from advantage
+inition of alignment to provide the relative prefer-
+(absolute value) and alignment (relative value)
+ence among the foresight paths. This is achieved by
+
+employing a clustering strategy following the fore-
+There are in total M * N candidate steps at times-
+sight sampling process. Specifically, the foresight
+ tamp t. We then calculate the mean and variance
+paths at each timestamp are grouped into clusters.
+of these step confidence:
+ The number of clusters is defined as K. The align-
+ment value of at is determined based on the size of
+Llt
+1.9
+M *N
+M *N
+the cluster to which it belongs:
+(9)
+[Cluster(at)|
+where μ and o2 denote the mean and variance
+Ct =
+(6)
+#Foresight Paths
+values respectively. M * N is the number of can-
+ didates under the setting of step beam search as
+where |Cluster(at)| denotes the size of the cluster
+ defined in Sec. 2.2.
+at belongs to.
+ Based on this calculation, we exclude any steps
+Alignment actually provides the relative estima-
+with generation confidence that is exceptionally
+tion of the step value, which reflects the consistency
+low, ie., those with () < μ -
+- o. The remaining
+ among the foresight paths. The more closely the
+steps are kept for foresight:
+expected outcome aligns with those of other candi-
+dates, the greater the step value would be. Similarly,
+S={a(|μ
+-<}
+(10)
+we define R2(x, a<t,a>t) = exp(Ct/ T2).
+Adhering to this principle enables the attainment
+Sampling From Joint Distribution  Combining
+ of in-width pruning. Notably, the extent of pruning 
+the rewarding from R1 and R2, we can derive the
+ can be regulated by adjusting the threshold using
+definition of R function, which is in the form of:
+μ一
+ko, where k E Z+.
+R(x,a<t,a>t) = Norm(At) + Norm(Ct)
+In-Depth Pruning.
+ Foresight sampling enables
+exp(At/ T1)
+exp(Ct/T2)
+(7)
+the deliberate thinking of each step.  Previous
+Zat exp(At/ T1)
+Zat exp(Ct/T2)
+work (Wang and Zhou, 2024) uncovers that the
+early steps are much more important, necessitat-
+Replacing this formulation of R into Eq. 3, the
+ing increased computational resources for optimiza-
+objective becomes the sampling on the joint distri
+tion. As the final answer approaches, LLMs exhibit
+bution of Advantage and Alignment.
+ greater determination in their reasoning paths. Mo-
+In the implementation, we set 71 = 72 = 0.6
+tivated by it, we can save some computational costs
+ and combine R1 and R2 with equal weighting for
+with the strategy of early stopping.
+simplicity. We leave the discussion of the weighted
+ To avoid extra computing and make the solution
+version in future work.
+as simple as possible, we employ the clustering re-
+sult introduced in Sec. 2.2. In detail, we derive the
+ 2.3  Dynamic Pruning Strategy
+size of the largest cluster, written as |Clustermaz I-
+To optimize the computation allocation and allevi-
+ The condition of early-stopping is controlled by the
+ate the over-thinking issue, we introduce an effi-
+threshold:
+ cient and effective pruning strategy. It is designed
+[Clustermax]
+from two dimensions: in-width and in-depth. Fig-
+(11)
+#Foresight Paths
+ure 2 visualizes the function of the pruning strat-
+gies.
+Then, the LLM completes the remaining reason-
+ing steps under the auto-regressive setting. For
+ In-Width Pruning. Although foresight sampling
+convenience, we set 8 = 0.7 for all experiments.
+addresses the short-sightedness of language mod-
+ els, it inevitably introduces additional computa-
+3 Experiments
+tional cost. Intuitively, some steps with obvious
+ errors can be filtered out directly, without needing
+3.1 Evaluation Benchmarks and Metrics
+to simulate future steps. To achieve this, we assess
+Benchmarks
+ To comprehensively evaluate the
+the generation confidence of each step at based on
+LLM performances on downstream tasks, we
+ its probability:
+mainly include the following 6 representative
+reasoning benchmarks: GSM8K (Cobbe et al.,
+St = pe(at|,a<t).
+(8)
+2021), MATH-500 (Hendrycks et al., 2021),
+
+GPQA (Rein et al., 2023), ReClor (Yu et al.
+ Inference-Time Scaling Law (LLaMA3.1)
+2020), LogiQA (Liu et al., 2021), and ARC-
+61
+AFS-Decoding
+Challenge (Clark et al., 2018).
+Furthermore,
+0.60
+—Predictive-Decoding
+↑
+Guided-Decoding
+we incorporate the competition-level benchmark
+594
+ToT-
+AIME (Jia, 2024) to highlight the scalability of Φ-
+58
+MCTS
+6x Speed Up-→
+ 57
+ Decoding to address more challenging scenarios.
+ 56 1
+Metrics  We report the Pass@ 1 accuracy (Acc.)
+655-
+54
+for each benchmark.
+To better illustrate the
+trade-off between efficiency and performance, the
+53
+16
+32
+64
+128
+FLOPS metric is also computed, following the def-
+Inference FLOPS (10~16)
+inition of (Kaplan et al., 2020). Please refer to
+Appendix A.1 for more evaluation details.
+Figure 3: Inference-time scaling law on LLaMA3.1-8B-
+ Instruct. The horizontal axis denotes the inference-time
+3.2 Baselines and Backbone LLMs
+computational cost, while the vertical axis represents
+ In the experiments, we compare Φ-Decoding with
+ the average performances on 6 benchmarks.
+the following 5 baseline methods.
+Auto-Regressive (CoT).  It produces the chain-
+The generation temperature is set to 0.6. Please
+of-thought reasoning through the auto-regressive
+ refer to Appendix A.2 for more implementation
+language generation.
+details.
+Tree-of-Thought (ToT) (Yao et al., 2024).
+It
+3.3 Main Results
+builds a tree structure for a given problem, where
+each node represents a reasoning step. We use the
+Table 1 presents the results on 6 reasoning bench-
+BFS version as the implementation.
+marks across 2 representative open-source LLMs.
+Monte Carlo Tree Search (MCTS). It con-
+b-Decoding significantly enhances the average
+structs a search tree and dynamically updates the
+performances of backbone LLMs. Compared
+step value via expanding and backtracking. We
+with the standard CoT strategy, Φ-Decoding can
+follow Reasoning as Planning (RaP) (Hao et al.,
+achieve the inference-time optimization without
+ 2023) for implementation.
+extra training. Specifically, notable average im-
+provements of 14.62% and 6.92% are observed in
+Guided Decoding (Xie et al., 2024).
+.It utilizes
+LLaMA3.1-Instruct and Mistral-v0.3-Instruct mod-
+self-evaluation at each step to perform a stochastic
+ els respectively.
+ beam search.
+Predictive Decoding (Ma et al., 2024).
+Φ-Decoding strikes a superior balance between
+. It pro-
+effectiveness and efficiency over strong base-
+poses the look-ahead strategy and leverages Model
+ Predictive Control to reweigh LLM distributions,
+lines. In general, Φ-Decoding outperforms the
+ producing non-myopic language modeling.
+four strong baselines by a large margin, with consis-
+For the 6 reasoning benchmarks in the main
+tent lower computational cost. Compared with the
+ recent promising MCTS-style method, Φ-Decoding
+experiments, all the baseline methods are eval-
+showcases a notable average improvement of 3.25-
+uated on two backbone LLMs: LLaMA3.1-8B-
+ Instruct (Dubey et al., 2024) and Mistral-v0.3-
+5.70%, achieved with one-third of the cost. When
+ 7B-Instruct (Jiang et al., 2023). To assess gen-
+contrasted with the recent SOTA baseline Predic-
+tive Decoding, Φ-Decoding shows remarkable su-
+eralization and scalability, we further evaluate the
+Qwen2.5-3B (Yang et al., 2024) and LLaMA3.1-
+ periority particularly in its adeptness at generaliz-
+70B (Dubey et al., 2024) LLMs, while also boost-
+ ing across various backbone LLMs.
+ing Deepseek R1-series LLM (i.e., R1-Distill-
+ 3.4  On the Inference-Time Scaling
+LLaMA-8B) (Guo et al., 2025) for competition-
+level tasks.
+Figure 3 presents the inference-time scaling law on
+All the experiments are implemented on A100 of
+ LLaMA3.1-8B-Instruct. From the scaling curves,
+ 80GB VRAM GPUs. The inference process is ac-
+Φ-Decoding presents the consistent superiority on
+celerated by the vLLM engine (Kwon et al., 2023).
+each computational budget, ranging from 8 × 1016
+
+Models
+GSM8K
+Math-500
+GPQA
+ReClor
+LogiQA
+ARC-c
+Avg.
+FLOPS
+ LLaMA3.1-8B-Instruct
+ Auto-Regressive (CoT)
+70.28
+31.00
+26.56
+49.40
+33.33
+58.91
+44.91
+1.34 x 1016
+Tree-of-Thoughts
+75.74
+31.60
+31.25
+59.00
+45.93
+80.72
+54.04
+7.03 × 1017
+MCTS
+80.44
+34.40
+24.11
+61.40
+42.70
+79.95
+53.83
+17.90 × 1017
+Guided Decoding
+75.51
+31.20
+30.58
+60.20
+43.47
+81.74
+53.78
+6.54 × 1017
+ Predictive Decoding
+81.43
+34.00
+31.03
+64.00
+46.70
+84.56
+56.95
+6.89 × 1017
+Φ-Decoding
+86.58
+38.20
+34.60
+64.00
+48.39
+85.41
+59.53
+6.43 × 1017
+Mistral-v0.3-7B-Instruct
+Auto-Regressive (CoT)
+49.05
+12.20
+23.88
+52.20
+37.02
+69.54
+40.65
+0.81 x 1016
+Tree-of-Thoughts
+53.90
+10.80
+26.34
+55.60
+41.63
+73.63
+43.65
+4.99 × 1017
+MCTS
+60.12
+10.80
+22.77
+56.80
+40.71
+74.74
+44.32
+9.33 x 1017
+Guided Decoding
+53.90
+10.80
+27.46
+53.20
+36.71
+73.55
+42.60
+7.03 × 1017
+ Predictive Decoding
+58.00
+11.00
+22.10
+54.20
+39.78
+73.55
+43.11
+4.73 × 1017
+p-Decoding
+60.42
+16.40
+29.24
+58.20
+43.01
+78.16
+47.57
+3.55 × 1017
+ Table 1: Main results. The optimal results are highlighted in bold, whereas suboptimal results are underlined. The
+Avg. column indicates the averaged results across the six benchmarks. FLOPS denotes the calculated computational
+ cost, with lower values indicating lower costs.
+to 64 × 1016 FLOPS. Furthermore, when consid-
+incorporate the cluster of foresight steps to miti-
+ering similar performance levels (e.g., an average
+ gate the unreliability of the accumulated generation
+ performance of ~ 57%), Φ-Decoding demonstrates 
+ probability. The results demonstrate that the cluster 
+ over 6x efficiency compared to even suboptimal
+ can calibrate the sampling distribution, leading to
+methods. Meanwhile, it is observed that Predictive
+ 0.95%-1.97% average gains.
+Decoding and ToT also exhibit the stable improve-
+Dynamic pruning largely reduces the computa-
+ ment trend with the inference cost increasing.
+tional costs.
+ It is observed that the dynamic prun-
+4  Analysis
+ing strategy provides obvious efficiency improve-
+ment from the metric of FLOPS. Also, the dynamic
+4.1
+Ablation Studies
+pruning strategy surprisingly enhances model per-
+ Some key components of Φ-Decoding are ablated
+formance by eliminating distractions from negative
+rollouts during sampling.
+to verify their contributions to the overall perfor-
+ mances in Table 2. w/o foresight sampling indi-
+4.2
+ Generalization and Scalability
+ cates that the look-ahead process is ablated, relying
+Next, we analyze the generalization and scalability
+solely on step uncertainty for sampling. w/o cluster
+of p-Decoding to (i) larger backbone LLM; and (ii)
+ denotes that we simply sample on the foresight un-
+competition-level benchmarks.
+certainty distribution without considering the clus-
+ter distribution. w/o dynamic pruning means the
+Φ-Decoding still works when scaling to 70B
+ breadth and depth pruning strategies are ablated.
+model size.
+Figure 3 shows the results on
+We have the following findings.
+LLaMA3.1-70B-Instruct across four benchmarks.
+The model performance is further enhanced with
+Foresight sampling mitigates auto-regressive
+the proposed algorithm. It uncovers the superior
+ generation limitations with extra inference cost.
+As the basis of our sampling strategy, simulating
+generalization capability of Φ-Decoding.
+Lim-
+ited by space, we leave the discussion of smaller
+the future steps brings remarkable performance
+backbone LLM (i.e., Qwen2.5-3B-Inst.) for Ap-
+ gains (2.98%-6.09%). It proves the finding that the
+ pendix C. The experiments on the 3B-sized model
+short-sightedness of the standard auto-regressive
+also reflect the obvious advantages brought by Φ-
+language generation can be reduced by increasing
+ Decoding. Across the 6 reasoning benchmarks, Φ-
+ the inference-time computation.
+ Decoding improves the backbone LLM by 3.80%
+Cluster distribution is beneficial to the overall
+ in average. Combining all these generalization ex.
+performances.
+ As one of the contributions, we
+periments, it is concluded that Φ-Decoding works
+
+Models
+GSM8K
+Math-500
+GPQA
+ReClor
+LogiQA
+ARC-c
+IAvg.
+FLOPS
+LLaMA3.1-8B-Instruct
+Φ-Decoding
+86.58
+38.20
+34.60
+64.00
+48.39
+85.41
+59.53
+6.43 x 1017
+w/o foresight sampling
+81.80
+35.00
+30.58
+60.60
+46.39
+84.90
+56.55
+1.27 × 1017
+w/o cluster
+85.60
+37.40
+30.58
+61.00
+45.47
+85.32
+57.56
+6.37 × 1017
+w/o dynamic pruning
+86.35
+38.20
+29.46
+61.00
+46.39
+85.67
+57.85
+8.00 x 1017
+Mistral-v0.3-7B-Instruct
+p-Decoding
+60.42
+16.40
+29.24
+58.20
+43.01
+78.16
+47.57
+3.55 x 1017
+wlo foresight sampling
+57.54
+11.40
+25.22
+42.40
+36.70
+75.60
+41.48
+1.19 x 1017
+w/o cluster
+60.19
+15.00
+29.24
+56.60
+42.24
+76.45
+46.62
+3.55 x 1017
+w/o dynamic pruning
+59.97
+15.20
+26.56
+53.20
+36.41
+75.77
+44.52
+6.41 x 1017
+ Table 2: Ablation Studies on LLaMA3.1-8B-Instruct and Mistral-v0.3-7B-Instruct models. w/o foresight sampling
+ ablates the simulation of future steps. w/o cluster ablates the calculation of Alignment value. w/o dynamic pruning
+ ablates both of the pruning strategies.
+Tasks
+AR (CoT)
+Φ-Decoding
+△
+1.0
+60
+0.81
+Acc. of Step Value
+GSM8K
+92.27
+94.31
++2.04
+1 Task Acc.
+58
+MATH-500
+41.40
+44.80
++3.40
+67.60
+84.80
++17.20
+ ReClor
+56
+LogiQA
+51.00
+56.37
++5.37
+ 0.4-
+Table 3: Generalization experiments on LLaMA3.1-
+52
+70B-Instruct. The improvements over Auto-Regressive
+(CoT) are reported in the last columnn.
+50
+0.0
+Auto
+ToT
+Predictive
+Ours
+Regressive
+Decoding
+Methods
+AIME2024
+△
+LLaMA3.1-8B-Instruct
+9.17
+Figure 4: Analysis on the accuracy of step value esti-
++ Predictive Decoding
+13.33
++4.16
+mation. The bar in light blue represents the accuracy of
++ Φ-Decoding
+16.67
++7.50
+the step values, while the bar in dark blue denotes the
+averaged task performances.
+R1-Distill-LLaMA-8B
+37.81
++ Predictive Decoding
+20.00
+-17.81
++ Φ-Decoding
+46.67
++8.86
+ are exciting and insightful to implement inference-
+ time optimization aimed at addressing challenging
+Table 4: Results on AIME 2024.
+We compare Φ-
+ problems with LLM.
+ Decoding with Predictive-Decoding based on two back-
+bone LLMs: LLaMA3.1-8B-Instruct and R1-Distill-
+4.3
+Accuracy of Step Value Estimation
+LLaMA-8B.
+The core of these decoding approaches is to esti-
+mate the precise step value through self-rewarding.
+well with a wide size range of LLMs, showcasing
+ To measure how the estimated step value matches
+ the superiority.
+the actual rewards, we employ the calculation of
+the Accuracy of Step Value via distribution match.
+Our inference-time optimization can scale to
+Please refer to Appendix D for details. Based on
+improve performances on the competition-level
+the calculation, we visualize the results in Figure 4,
+task even with the strongest reasoning LLM.
+revealing the following finding.
+Table 4 shows the results on AIME 2024 bench-
+mark.
+ In addition to LLaMA3.1-8B-Instruct.
+The estimation of step value is positively corre-
+ and Mistral-v0.3-7B-Instruct., we also incorporate
+lated with the correctness of the final answer.
+the DeepSeek-R1 model, utilizing the R1-Distill-
+ Of the four inference-time decoding approaches il-
+LLaMA-8B variant due to resource constraints.
+lustrated in Figure 4, a more accurate estimation of
+ Even based on a well-trained deep thinking model,
+ the step value results in improved task performance.
+Φ-Decoding can still help push the upper bound-
+Among them, Φ-Decoding achieves the optimal es-
+ ary on the competition-level task. Such findings
+timation of step values as well as the final accuracy
+
+Ours (Afler Pruning)
+1 Ours (Saved)
+MATII-500 [LLaMA3.1]
+GSM8K[LLaMA
+GPQA [LLaMA3.1]
+RcClor [LLaMA3.1]
+LogiQA [LLaMA3.1
+ARC-C[LLaMA3.1]
+1.00
+0.75
+0.50
+0.25
+0.00
+GSM8K [Mistral-v0.3] MATH-500 [Mistral-v0.3]  GPQA [Mistral-v0.3]
+ReClor [Mistral-v0.3]
+LogiQA [Mistral-v0.3]  ARC-C [Mistral-v0.3]
+.00
+0.75
+0.25
+0.00
+12345678
+12345678
+12345678
+12345678
+12345678
+12345678
+#Step
+#Step
+tStep
+#Step
+#Step
+#Step
+Figure 5: Visualization of step-wise effects with alleviated overthinking. The first row displays the results for each
+ independent benchmark using the LLaMA backbone, whereas the second row refects the results with the Mistral
+backbone.
+with obvious advantages.
+model (Wang et al., 2024; Guan et al., 2025), and
+self-reflection strategies (Cheng et al., 2024; Xu
+ 4.4  Analysis on Step-wise Overthinking
+et al., 2024) usually involve extra training. Φ-
+Beyond simply reporting the FLOPS metric, a de-
+Decoding stands out as an optimal and efficient
+tailed analysis of the effects of pruning strategies is
+decoding choice without reliance on external auxil-
+presented in Figure 5. It is observed that early steps
+iary.
+are more critical, which involves relatively more
+Adaptive Inference-time Scaling.
+ Though scal-
+ computational costs. At these early steps, it mainly
+ing of inference-time computations has proved
+relies on breadth pruning strategy to avoid redun-
+to be effective (Snell et al., 2024), the issue of
+dant step exploration, reducing ~ 20% of the costs.
+With the steps growing, depth pruning takes over to
+over-thinking is widely observed and remains to
+ alleviate overthinking through early stopping. This
+be addressed (Chen et al., 2024). One line of
+works (Team et al., 2025; Han et al., 2024) stress 
+ finding inspires us to allocate more inference-time
+on the control of the generation length, while an-
+ computational resources to the early steps, which
+other line of methods (Manvi et al., 2024; Sun et al.,
+ are proved to be critical for the reasoning tasks.
+ 2024) leverage the idea of early-stopping. In con-
+5 Related Works
+ trast, the adaptive scaling technique presented in
+ our work is training-free and independent of exter-
+Inference-Time Optimization. To alleviate the
+ nal models. Based on the self-evaluation of step-
+post-training workload (Zelikman et al., 2024;
+wise value, Φ-Decoding introduces the comprehen-
+Liu et al., 2024; Team, 2024; Guo et al., 2025),
+ sive pruning strategy from the dimensions of width
+inference-time optimization methods arouse wide
+ and depth. It stands out as a light-weight solution
+concerns, showcasing a notable performance boost
+ to alleviate the inference-time over-thinking.
+ in reasoning scenarios (Snell et al., 2024; Sun et al.,
+ 2023; Zhao et al., 2024). Mainstream methods
+Conclusion
+can be categorized into searching-based ( Yao et al.,
+2024; Ha0 et al., 2023; Xie et al., 2024; Wu et al.,
+This work focuses on inference-time optimization
+2024) and sampling-based (Ma et al., 2024; Chen
+for LLMs, leveraging computational scaling to en-
+et al., 2023; Zhang et al., 2024). Although these
+hance performance. Building on stepwise reason-
+works achieve the globally-optimal inference, they
+ing and foresight sampling, we address two key
+either induce large computation costs or yield in-
+research questions: (1) How can we achieve su-
+ adequate step value estimation. Other classical
+ perior step value estimation? and (2) Is deliber-
+methods, such as Best-of-N, usually involve del-
+ative planning necessary for every step? We in-
+egating the step selection to the external reward
+troduce a novel decoding strategy, Φ-Decoding,
+
+that efficiently balances exploration and exploita-
+Peiyi Wang, Xiao Bi, et al. 2025. Deepseek-r1: In-
+tion during inference. Extensive evaluations across
+centivizing reasoning capability in llms via reinforce-
+ment learning. arXiv preprint arXiv:2501.12948.
+seven diverse LLM benchmarks demonstrate Φ-
+ Decoding’ state-of-the-art performance and effi-
+ Tingxu Han, Chunrong Fang, Shiyu Zhao, Shiqing
+ciency. Furthermore, its ability to generalize to a
+Ma,Z
+Zhenyu Chen, and Zhenting Wang. 2024.
+Token-budget-aware lm reasoning. arXiv preprint
+wide range of LLMs (3B, 7B, 8B, and 70B) and
+arXiv:2412.18547.
+scale across various computational budgets under-
+scores the superiority of Φ-Decoding in inference-
+ Shibo Hao, Yi Gu, Haodi Ma, Joshua Jiahua Hong,
+time optimization.
+Zhen Wang, Daisy Zhe Wang, and Zhiting Hu. 2023.
+Reasoning with language model is planning with
+world model. arXiv preprint arXiv:2305.14992.
+References
+Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul
+ Josh Achiam, Steven Adler, Sandhini Agarwal, Lama
+Arora, Steven Basart, Eric Tang, Dawn Song, and
+Jacob Steinhardt. 2021. Measuring mathematical
+Ahmad, Ilge Akkaya, Florencia Leoni Aleman,
+ problem solving with the math dataset. In Thirty-
+Diogo Almeida, Janko Altenschmidt, Sam Altman,
+fth Conference on Neural Information Processing
+Shyamal Anadkat, et al. 2023. Gpt-4 technical report.
+Systems Datasets and Benchmarks Track (Round 2).
+arXiv preprint arXiv:2303.08774.
+Max well Jia. 2024. Aime 2024.
+Xingyu Chen, Jiahao Xu, Tian Liang, Zhiwei He,
+ Jianhui Pang, Dian Yu, Linfeng Song, Qiuzhi Liu,
+Albert Q Jiang, Alexandre Sablayrolles, Arthur Men-
+Mengfei Zhou, Zhuosheng Zhang, et al. 2024. Do
+ sch, Chris Bamford, Devendra Singh Chaplot, Diego
+ not think that much for 2+ 3=? on the overthinking
+de las Casas, Florian Bressand, Gianna Lengyel, Guil-
+ of o1-like llms. arXiv preprint arXiv:2412.21187.
+laume Lample, Lucile Saulnier, et al. 2023. Mistral
+7b. arXiv preprint arXiv:2310.06825.
+ Xinyun Chen, Renat Aksitov, Uri Alon, Jie Ren, Kefan
+Xiao, Pengcheng Yin, Sushant Prakash, Charles Sut-
+Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B
+ton, Xuezhi Wang, and Denny Zhou. 2023. Universal
+Brown, Benjamin Chess, Rewon Child, Scott Gray.
+self-consistency for large language model generation.
+Alec Radford, Jeffrey Wu, and Dario Amodei. 2020.
+arXiv preprint arXiv:2311.17311.
+Scaling laws for neural language models. arXiv
+preprint arXiv:2001.08361.
+Kanzhi Cheng, Yantao Li, Fangzhi Xu, Jianbing Zhang,
+Hao Zhou, and Yang Liu. 2024. Vision-language
+Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying
+ models can self-improve reasoning via refection.
+ Sheng, Lianmin Zheng, Cody Hao Yu, Joseph E.
+arXiv preprint arXiv:2411.00855.
+Gonzalez, Hao Zhang, and Ion Stoica. 2023. Effi-
+cient memory management for large language model
+ Peter Clark, Isaac Cowhey, Oren Etzioni, Tushar Khot,
+serving with pagedattention. In Proceedings of the
+ Ashish Sabharwal, Carissa Schoenick, and Oyvind
+ACM SIGOPS 29th Symposium on Operating Systems
+Tafjord. 2018. Think you have solved question an-
+Principles.
+swering? try arc, the ai2 reasoning challenge. arXiv
+preprint arXiv:1803.05457.
+ Jian Liu, Leyang Cui, Hanmeng Liu, Dandan Huang.
+Yile Wang, and Yue Zhang. 2021.
+ Logiqa:
+a
+ Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian,
+ challenge dataset for machine reading comprehen-
+Mark Chen, Heewoo Jun, Lukasz Kaiser, Matthias
+sion with logical reasoning. In Proceedings of the
+Plappert, Jerry Tworek, Jacob Hilton, Reichiro
+Twenty-Ninth International Conference on Interna-
+Nakano, et al. 2021. Training verifiers to solve math
+tional Joint Conferences on Artificial Intelligence,
+word problems. arXiv preprint arXiv:2110.14168.
+pages 3622-3628.
+Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey,
+ Zihan Liu, Yang Chen, Mohammad Shoeybi, Bryan
+ Abhishek Kadian, Ahmad Al-Dahle, Aiesha Letman,
+Catanzaro, and Wei Ping. 2024. Acemath: Advanc-
+Akhil Mathur, Alan Schelten, Amy Yang, Angela
+ing frontier math reasoning with post-training and
+ Fan, et al. 2024. The llama 3 herd of models. arXiv
+reward modeling. arXiv preprint arXiv:2412.15084.
+preprint arXiv:2407.21783.
+Chang Ma, Haiteng Zhao, Junlei Zhang, Junxian He,
+ Xinyu Guan, Li Lyna Zhang, Yifei Liu, Ning Shang.
+and Lingpeng Kong. 2024. Non-myopic genera-
+Youran Sun, Yi Zhu, Fan Yang, and Mao Yang.
+tion of language models for reasoning and planning.
+ 2025. rstar-math: Small llms can master math reason-
+arXiv preprint arXiv:2410.17195.
+ ing with self-evolved deep thinking. arXiv preprint
+arXiv:2501.04519.
+ Rohin Manvi, Anikait Singh, and Stefano Ermon. 2024.
+Adaptive inference-time compute: Llms can predict
+Daya Guo, Dejian Yang, Haowei Zhang, Junxiao Song.
+if they can do better, even mid-generation. arXiv
+ Ruoyu Zhang, Runxin Xu, Qihao Zhu, Shirong Ma,
+preprint arXiv:2410.02725.
+
+Nils Reimers and Iryna Gurevych. 2019. Sentence-bert:
+Yangzhen Wu, Zhiqing Sun, Shanda Li, Sean Welleck,
+ Sentence embeddings using siamese bert-networks.
+and Yiming Yang. 2024. Inference scaling laws:
+In Proceedings of the 2019 Conference on Empirical
+An empirical analysis of compute-optimal inference
+Methods in Natural Language Processing. Associa-
+for problem-solving with language models. arXiv
+ tion for Computational Linguistics.
+preprint arXiv:2408.00724.
+David Rein, Betty Li Hou, Asa Cooper Stickland, Jack-
+Yuxi Xie, Kenji Kawaguchi, Yiran Zhao, James Xu
+son Petty, Richard Yuanzhe Pang, Julien Dirani, Ju-
+Zhao, Min-Yen Kan, Junxian He, and Michael Xie.
+ 2024. Self-evaluation guided beam search for rea-
+lian Michael, and Samuel R Bowman. 2023. Gpqa: A
+graduate-level google-proof q&a benchmark. arXiv
+soning. Advances in Neural Information Processing
+preprint arXiv:2311.12022.
+Systems, 36.
+ Fangzhi Xu, Qiushi Sun, Kanzhi Cheng, Jun Liu,
+Charlie Snell, Jaehoon Lee, Kelvin Xu, and Aviral Ku-
+Yu Qiao, and Zhiyong Wu. 2024.
+Interactive
+ mar. 2024. Scaling llm test-time compute optimally
+evolution: A neural-symbolic self-training frame-
+can be more effective than scaling model parameters.
+work for large language models. arXiv preprint
+arXiv preprint arXiv:2408.03314.
+arXiv:2406.11736.
+Hanshi Sun, Momin Haider, Ruiqi Zhang, Huitao
+An Yang, Baosong Yang, Beichen Zhang, Binyuan Hui,
+ Yang, Jiahao Qiu, Ming Yin, Mengdi Wang, Peter
+ Bo Zheng, Bowen Yu, Chengyuan Li, Dayiheng Liu,
+ Bartlett, and Andrea Zanette. 2024. Fast best-of-n
+Fei Huang, Haoran Wei, et al. 2024. Qwen2. 5 tech-
+decoding via speculative rejection. arXiv preprint
+nical report. arXiv preprint arXiv:2412.15115.
+arXiv:2410.20290.
+Shunyu Yao, Dian Yu, Jeffrey Zhao, Izhak Shafran,
+Qiushi Sun, Zhangyue Yin, Xiang Li, Zhiyong Wu,
+Tom Griffiths, Yuan Cao, and Karthik Narasimhan.
+Xipeng Qiu, and Lingpeng Kong. 2023.(
+Corex:
+ 2024. Tree of thoughts: Deliberate problem solving
+ Pushing the boundaries of complex reasoning
+with large language models. Advances in Neural
+through multi-model collaboration. arXiv preprint
+Information Processing Systems, 36.
+arXiv:2310.00280.
+Weihao Yu, Zihang Jiang, Yanfei Dong, and Jiashi Feng.
+ 2020. Reclor: A reading comprehension dataset re-
+Gemini Team, Rohan Anil, Sebastian Borgeaud, Jean-
+quiring logical reasoning. In International Confer-
+Baptiste Alayrac, Jiahui Yu, Radu Soricut, Johan
+Schalkwyk, Andrew M Dai, Anja Hauth, Katie
+ence on Learning Representations.
+Milican, et al. 2023.
+Gemini:
+a family of
+Eric Zelikman, Georges Harik, Yijia Shao, Varuna
+highly capable multimodal models. arXiv preprint
+Jayasiri, Nick Haber, and Noah D Goodman. 2024.
+arXiv:2312.11805.
+Quiet-star: Language models can teach them-
+selves to think before speaking.
+arXiv preprint
+ Kimi Team, Angang Du, Bofei Gao, Bowei Xing.
+arXiv:2403.09629.
+Changjiu Jiang, Cheng Chen, Cheng Li, Chenjun
+Xiao, Chenzhuang Du, Chonghua Liao, et al. 2025.
+ Xiaoying Zhang, Baolin Peng, Ye Tian, Jingyan Zhou,
+ Kimi k1. 5: Scaling reinforcement learning with lms.
+Lifeng Jin, Linfeng Song, Haitao Mi, and Helen
+arXiv preprint arXiv:2501.12599.
+Meng. 2024. Self-alignment for factuality: Mitigat-
+ing hallucinations in llms via self-evaluation. arXiv
+Qwen Team. 2024. Qwq: Reflect deeply on the bound-
+preprint arXiv:2402.09267.
+ aries of the unknown.
+Haiteng Zhao, Chang Ma, Guoyin Wang, Jing Su,
+Peiyi Wang, Lei Li, Zhihong Shao, Runxin Xu, Damai
+Lingpeng Kong, Jingjing Xu, Zhi-Hong Deng, and
+ Dai, Yifei Li, Deli Chen, Yu Wu, and Zhifang Sui.
+Hongxia Yang. 2024. Empowering large language
+ 2024. Math-shepherd: Verify and reinforce llms step-
+ model agents through action learning. arXiv preprint
+by-step without human annotations. In Proceedings
+arXiv:2402.15809.
+of the 62nd Annual Meeting of the Association for
+ComputatDo NOT Think That Much for 2+3=? On
+the Overthinking of ol-Like LLMsional Linguistics
+(Volume 1: Long Papers), pages 9426-9439.
+Xuezhi Wang and Denny Zhou. 2024.
+Chain-of-
+thought reasoning without prompting. arXiv preprint
+arXiv:2402.10200.
+Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten
+ Bosma, Fei Xia, Ed Chi, Quoc V Le, Denny Zhou,
+ et al. 2022. Chain-of-thought prompting elicits rea-
+ soning in large language models. Advances in neural
+information processing systems, 35:24824-24837.
+
+A Implementation Details
+B
+Algorithm of Φ-Decoding
+The pseudo code of Φ-Decoding is presented in
+A.1 Calculation of FLOPS
+Algorithm 1. To make a high-level overview of Φ-
+Following (Kaplan et al., 2020), we calculate the
+ Decoding, we also provide the pipeline in Figure 6.
+ inference-time FLOPS to measure the computa-
+tional efficiency.  The definition of the metric
+Question
+FLOPS is:
+FLOPS  6nP
+(12)
+Timestamp t
+Step
+where n represents the total number of the output
+Rollout
+tokens, and P is the number of parameters of the
+LLM. In the tables above, we report the average
+ results of FLOPS across the benchmarks.
+In-Width
+Pruning
+Next
+timestamp
+A.2  Inference Setup
+Step
+We provide the detailed implementation setup in
+Foresight
+Table 5. Considering the huge cost ahead, the hy-
+√
+ perparameters are merely searched within a very
+Calculate
+small range. We leave it for future works to derive
+ Step Value
+ the optimal experimental configuration.
+&
+Sample
+Task
+Hyper-Parameter Setup
+√
+LLaMA3.1-8B-Instruct
+In-Depth
+GSM8K
+M=4 
+N=4
+(Tmin,Tmax)=(4,8)
+K=3
+6=0.7
+Pruning
+MATH-500
+M=4
+N=4
+(Imin,Tmax)=(4,8)
+K=3
+6=0.7
+GPQA
+M=4
+N=4
+(Tmin,Tmax)=(1,8)
+K=3
+6=0.7
+ReClor
+M=4
+N=4
+(Tmin,Lmax)=(4,8)
+K=3
+6=0.7
+break
+LogiQA
+M=4
+N=4
+(Tmin,Tmax)=(4,8)
+K=3
+6=0.7
+ARC-C
+M=4
+N=4
+(Tmin,Tmax)=(4,8)
+K=3
+6=0.7
+AIME2024
+(Tmin,Tmax)=(32,64)
+Complete
+M=3
+N=2
+K=3
+6=0.7
+Mistralv0.3-7B-Instruct
+&
+N=4
+ Sample
+GSM8K
+M=4
+(Tmin,Tmax)=(2,8)
+K=3
+6=0.7
+MATH-500
+M=4 
+N=4
+(Imin,Tmax)=(1,8)
+K=3
+6=0.7
+GPQA
+M=4
+N=4
+(Tmin,Tmax)=(1,8)
+K=3
+6=0.7
+ReClor
+M=4
+N=4
+(Tmin,Tmax)=(2,8)
+K=3
+6=0.7
+N=4
+LogiQA
+M=4
+(Tmin,Tmax)=(2,8)
+K=3
+6=0.7
+N=4
+K=3
+Step Sequence
+ARC-C
+M=4
+(Tmin,Tmax)=(2,8)
+6=0.7
+Qwen2.5-3B-Instruct
+GSM8K
+M=4 
+N=4
+(Tmin,Tmax)=(4,8)
+K=3
+6=0.7
+Figure 6: Overall pipeline of Φ-Decoding.
+MATH-500
+M=4
+N=4
+(Tmin,Tmax)=(4,8)
+K=3
+6=0.7
+GPQA
+M=4
+N=4
+(Tmin,Tmax)=(3,8)
+K=3
+8=0.7
+ReClor
+M=4
+N=4
+(Imin,Emax)=(4,8)
+K=3
+6=0.7
+LogiQA
+M=4
+N=4
+(min,Lmax)=(4,8)
+K=3
+6=0.7
+N=4
+K=3
+C
+Generalization to Smaller LLMs
+ARC-C
+M=4 
+(Tmin,Tmax)=(4,8)
+6=0.7
+LLaMA3.1-70B-Instruct
+ Besides the generalization to 70B-sized backbone,
+GSM8K
+M=4 
+N=4
+(Imin,Tmax)=(7,8)
+K=3
+6=0.7
+MATH-500
+M=4
+N=4
+(Tmin,Tmax)=(3,8)
+K=3
+6=0.7
+we also supplement the evaluations on 3B-sized
+ReClor
+M=4
+N=4
+(Tmin,Tmax)=(2,8)
+K=3
+6=0.7
+model.
+ Table 8 presents the performances on
+LogiQA
+M=4
+N=4
+(Tmin,Tmax)=(6,8)
+K=3
+6=0.7
+Qwen2.5-3B-Instruct model.
+DeepSeek R1-Distill-LLaMA-8B
+AIME2024|M=4N=4
+(Tmin,Tmax)=(16,32)
+K=3
+6=0.7
+Compared with the auto-regressive chain-of-
+thought baseline, Φ-Decoding provides obvious
+Table 5: Experimental setup of Φ-Decoding. M denotes
+ performance gains across 6 reasoning benchmarks,
+the step beam size. N is the number of rollouts for
+improving the average performance by 3.80%.
+ each step beam. Tmin and Tmax represent the least and
+ the most foresight step number respectively. K is the
+D
+Accuracy of Step Value Estimation
+ number of clusters while & means the early-stopping
+threshold using clustering.
+ To measure whether the estimated step value aligns
+with the actual rewards, we conduct the analysis
+
+Algorithm 1 Φ-Decoding
+Input: Input query c, LLM πg, step beam size M, number of rollouts on each beam N, minimum and
+maximum number of step foresight Tmin and Tmin, number of clusters K, early-stopping threshold 0.
+Output: Step sequence.
+for t = 1, 2,. .. , Tmax do
+> Step Rollout (In Parallel)
+for m = 1, ..., M do
+for n = 1, 2,.., N do
+(m,n),s（mn)~po（l,a(m)
+Sample single step a
+end for
+end for
+> In-Width Pruning (filter erroneous candidates)
+Derive mean μt and variance o² from these step confidence St
+Prune steps and keep the remaining ones fo foresight: S ← [a(m,n),μt - Ot ≤ s(m,n)
+ Step Foresight (In Parallel)
+for each a(m,n) in J; do
+end for
+> Step Value Esitimation (In Parallel)
+for i = 1,2,... ,|| do
+m, n ← the superscript of ith candidate in 
+Derive Aligmment vi clusering: (m.n) Cluster(fa(m.m)1)
+Combine Advantage and Alignment: R(x, a*
+(mm),a(m)Norm(A(m,m)+ Norm(C(m.m)
+W← exp
+end for
+≥ Sample M Steps
+for m = 1, 2, .., M do
+Sample without replace: i ~ Categorical( 
+[9
+=1
+Sampled step: a(m)  []
+end for
+≥ In-Depth Pruning (early-stop)
+ break if t ≥ Tmin and EarlyStop(o) is True;
+end for
+ Complete all candidates at the last foresight step and sample only one based on the R function.
+ Return Step sequence.
+
+Cluster Methods
+GSM8K
+Math-500
+GPQA
+ReClor
+LogiQA
+ARC-c |  Avg.
+FLOPS
+Φ-Decoding (LLaMA3.1-8B-Instruct)
+TF-IDF
+86.58
+38.20
+34.60
+64.00
+48.39
+85.41
+59.53
+6.43 × 1017
+SBERT (109M)
+86.43
+39.20
+33.26
+63.20
+47.48
+85.41
+59.16
+6.52 x 1017
+SBERT (22.7M)
+86.05
+36.80
+33.26
+62.40
+45.47
+85.41
+58.23
+6.61 × 1017
+ Table 6: Variants of cluster strategies.
+K
+GSM8K
+Math-500
+GPQA
+ReClor
+LogiQA
+ARC-c 
+Avg.
+FLOPS
+p-Decoding (LLaMA3.1-8B-Instruct)
+3
+0.7
+86.58
+38.20
+34.60
+64.00
+48.39
+85.41
+59.53
+6.43 × 1017
+0.8
+85.52
+39.40
+33.04
+64.20
+46.85
+85.41
+59.07
+6.26 × 1017
+2
+4
+0.5
+83.93
+38.20
+32.37
+64.00
+43.78
+84.81
+57.85
+6.15 × 1017
+Table 7: Various setups of cluster.
+AR(CoT)
+Φ-Decoding
+△
+E]
+ In-depth Analysis of Cluster Strategies
+Tasks
+Qwen2.5-3B-Instruct
+E.1  Variants of Cluster
+GSM8K
+78.62
+85.60
++6.98
+ In the main experiments, we implement the cluster
+MATH-500
+41.00
+45.20
++4.20
+strategy with TF-IDF, which is from the syntax
+GPQA
+28.57
+28.79
++0.22
+53.60
+59.40
++5.80
+ perspective. It can also be replaced with sentence-
+ReClor
+LogiQA
+42.70
+46.08
+ BERT (SBERT) (Reimers and Gurevych, 2019) to
++3.38
+ARC-C
+77.47
+79.69
++2.22
+ obtain the sentence embedding for clustering.
+ Table 6 presents the comparisons between dif-
+Avg.
+53.66
+57.46
++3.80
+ferent cluster strategies.
+SBERT (109M) em-
+Table 8: Generalization to smaller backbone Qwen2.5-
+ ploys the pretrained sentence embedding model
+ 3B-Instruct.
+of multi-qa-mpnet-base-dot-v1, while SBERT
+(22.7M) utilizes the model of all-MiniLM-L6-v2.
+From the results, clustering with the external
+in Sec. 4.3. At each timestamp t, we can derive
+embedding model can also lead to similar competi-
+ the value estimation of the candidate steps via the
+tive performances, slightly lower than the TF-IDF
+decoding strategy. These step values can approxi-
+strategy. Also, it is observed that increasing the
+mate a distribution P. Meanwhile, we can derive
+size of the sentence embedding models can bring
+ the explicit outcome of each candidate step using
+ improvements in the average performances.
+the foresight paths. Comparing the outcome with
+ground-truth, the outcome accuracy for these can-
+E.21
+Hyperparameters of Cluster
+didate steps can also form a distribution P2, where
+Table 7 offers the analysis on different hyper-
+[P1| = |P2]. We derive the distribution matching
+parameters. We keep the other configuration fixed
+ as the accuracy of step value estimation:
+for fair comparison, where M=4 and N=4. Un-
+der this setting, the maximum number of foresight
+Accuracy = 1 
+(13)
+[P1
+paths for clustering is 16. Based on the results, the
+cluster size K=2 or 3 would be good choices. With
+where Pi(i) ∈ Pi, P2(i) E P2. In the imple-
+ K increasing, it may bring much uncertainty.
+ mentation of Pi, we use the model estimated step
+values for sampling-based methods (Φ-Decoding
+ and Predictive Decoding). For auto-regressive and
+ ToT methods, we allocate binary rewards for the
+selected steps (rewarded as 1) and other candidates
+(rewarded as O). The final accuracy score is calcu-
+lated by averaging the results on each timestamp.

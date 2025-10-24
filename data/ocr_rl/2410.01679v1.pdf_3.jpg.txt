@@ -1,0 +1,68 @@
+GSM8K
+MATH
+RhoMath 1.1B
+RhoMath 1.1B
+53.4
+23.0
+20
+19.2
+18.1
+17.3
+15.5
+↑
+oe
+nitial SF
+RestEM
+DPO
+PPO
+VinePPO
+nitial SFT
+RestEM
+DPO +
+PPO
+VinePPO
+DeepSeekMath 7B
+DeepSeekMath 7B
+nitial
+RestEM
+DPO
+PPC
+estEM
+DPO
+PPO
+/inePPC
+Figure 3: VinePPO outperforms standard PPO and other RL-free baselines on Pass @ 1 performance
+ on MATH and GSM8K datasets, while also exhibiting scalability across different model sizes.
+2024; Hao et al., 2023). While this is a promising direction, our method is not an MCTS approach;
+it uses MC samples solely for value estimation during PPO training to improve credit assignment.
+3
+BACKGROUND
+We focus on the RL tuning phase in the RLHF pipeline, following Ouyang et al. (2022); Shao et al.
+(2024). In this section, we provide an overview of actor-critic finetuning as implemented in PPO.
+RL Finetuning  In this setup, the policy To represents a language model that generates a response
+y = [yo., ..-, yT-1] autoregressively given an input α = [co,  .,  M-1]. The goal of RL finetuning
+is to maximize the expected undiscounted ( = 1) finite-horizon return, while incorporating a KL-
+divergence constraint to regularize the policy and prevent it from deviating too far from a reference
+ policy Tref (typically the initial supervised finetuned, SFT, model). The objective can be written as:
+J(0) =Ea~D,y~π(-α) [R(c;y)] -βKL[πelTref],
+(1)
+where D is the dataset of prompts, R(c; y) is the complete sequence-level reward function, and β
+ controls the strength of the KL penalty. Note that the policy Te is initialized from Tref.
+Language Environment as an MDP  Language generation is typically modeled as a token-level
+Markov Decision Process (MDP) in an actor-critic setting, where each response y is an episode.
+The state at time step t, st E S, is the concatenation of the input prompt and the tokens generated
+up to that point: St = c; y<t = [zo, .-. , M-1, yo, .-. , Ut-1]. At each time step, the action at cor-
+responds to generating the next token yt from fixed vocabulary. The process begins with the initial
+state so = c, and after each action, the environment transitions to the next state, St+1 = st; [at].
+by appending the action at to the current state st. In this case, since states are always constructed
+by concatenating tokens, the environment dynamics are known and the transition function is de-
+terministic, i.e., P(st+1|st, at) = 1. During the generation process, the reward rt is set to zero
+for all intermediate actions at's, with the sequence-level reward R(c; y) only applied at the final
+step when the model stops generating. A trajectory T 
+(so, @o, S1, @1, .. . ) is therefore a sequence
+of state-action pairs, starting from the input prompt until the terminal state. Finally, we define the
+ cumulative return of a trajectory T as R(t) = ≥T
+∑t=0 rt = rT-1 = R(c; y).
+Policy Gradient Given this MDP formulation, policy gradient methods like PPO maximize
+Equation 1 by repeatedly sampling trajectories and taking a step in the direction of the gradient
+4

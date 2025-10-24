@@ -1,0 +1,39 @@
+Preprint. Under review.
+B
+ Star graph
+B.1
+Results - Llama-3.2-1B
+ Star-Graph: Trelawney-Fixed 
+NTP-AR
+Trelawney-AR
+ Trelawney-Model-Generated-Goal
+Trelawney-Specified-Goal
+100 
+80
+% Ae3a 
+60
+40 
+G(2.5)
+G(5.5)
+G(10.5)
+G(20.5)
+G(2.10)
+(a) Accuracies TRELAWNEY-Fixed
+ Star-Graph: Trelawney-Random
+NTP-AR
+Trelawney-AR
+1 Trelawney-Model-Generated-Goal 
+1Trelawney-Specified-Goal
+100-
+80
+60
+40
+20
+G(2,5)
+G(5.5)
+G(10.5)
+G(20,5)
+G(2,10)
+(b) Accuracies TRELAWNEY-Random
+Figure 4: Results on Star Graph.
+14

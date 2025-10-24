@@ -1,0 +1,32 @@
+WILCOX, A., BALAKRISHNA, A., DEDIEU, J., BENSLIMANE, W., BROWN, D. and GOLDBERG, K.
+(2022). Monte carlo augmented actor-critic for sparse reward deep reinforcement learning from
+suboptimal demonstrations. Advances in neural information processing systems 35 2254-2267.
+WIRTH, C., AKROUR, R., NEUMANN, G., FURNKRANZ, J. ET AL. (2017). A survey of preference
+based reinforcement learning methods. Journal of Machine Learning Research 18 1-46.
+Wu, Y., SUN, Z., YUAN, H., J1, K., YANG, Y. and GU, Q. (2024). Self-play preference optimiza-
+tion for language model alignment. arXiv preprint arXiv:2405.00675 .
+XIE, Y., GOYAL, A., ZHENG, W., KAN, M.-Y., LILLICRAP, T. P., KAWAGUCHI, K. and SHIEH,
+M. (2024). Monte carlo tree search boosts reasoning via iterative preference learning. arXiv
+preprint arXiv:2405.00451 .
+XIONG, W., DONG, H., YE, C., WANG, Z., ZHONG, H., JI, H., JIANG, N. and ZHANG, T.
+(2024a). Iterative preference learning from human feedback: Bridging theory and practice for
+rlhf under kl-constraint. In Forty-first International Conference on Machine Learning.
+XIONG, W., SHI, C., SHEN, J., ROSENBERG, A., QIN, Z., CALANDRIELLO, D., KHALMAN, M.,
+JOsHI, R., P1OT, B., SALEH, M. ET AL. (2024b). Building math agents with multi-turn iterative
+preference learning. arXiv preprint arXiv:2409.02392 .
+YANG, A., YANG, B., HUI, B., ZHENG, B., YU, B., ZHOU, C., LI, C., LI, C., LIU, D., HUANG,
+F. ET AL. (2024a). Qwen2 technical report. arXiv preprint arXiu:2407.10671 .
+YANG, A., ZHANG, B., HUI, B., GAO, B., YU, B., LI, C., LIU, D., TU, J., ZHOU, J., LIN,
+J. ET AL. (2024b). Qwen2. 5-math technical report: Toward mathematical expert model via
+self-improvement. arXiv preprint arXiv:2409.12122 .
+YU, L., JIANG, W., SHI, H., JINCHENG, Y., LIU, Z., ZHANG, Y., KWOK, J., LI, Z., WELLER, A.
+and LIU, W. (2024). Metamath: Bootstrap your own mathematical questions for large language
+models. In The Twelfth International Conference on Learning Representations.
+ZHANG, D., ZHOUBIAN, S., YUE, Y., DONG, Y. and TANG, J. (2024a). Rest-mcts*: Llm self-
+training via process reward guided tree search. arXiv preprint arXiv:2406.03816 .
+ZHANG, Y., YU, D., PENG, B., SoNG, L., TIAN, Y., HUO, M., JIANG, N., MI, H. and YU, D
+(2024b). Iterative nash policy optimization: Aligning llms with general preferences via no-regret
+learning. arXiv preprint arXiu:2407.00617 .
+ZHAO, Y., JosHI, R., LIU, T., KHALMAN, M., SALEH, M. and LIU, P. J. (2023). Slic-hf: Sequence
+likelihood calibration with human feedback. arXiu preprint arXiv:2305.10425 .
+23

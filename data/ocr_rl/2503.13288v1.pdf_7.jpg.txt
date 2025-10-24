@@ -1,0 +1,98 @@
+Ours (Afler Pruning)
+1 Ours (Saved)
+MATII-500 [LLaMA3.1]
+GSM8K[LLaMA
+GPQA [LLaMA3.1]
+RcClor [LLaMA3.1]
+LogiQA [LLaMA3.1
+ARC-C[LLaMA3.1]
+1.00
+0.75
+0.50
+0.25
+0.00
+GSM8K [Mistral-v0.3] MATH-500 [Mistral-v0.3]  GPQA [Mistral-v0.3]
+ReClor [Mistral-v0.3]
+LogiQA [Mistral-v0.3]  ARC-C [Mistral-v0.3]
+.00
+0.75
+0.25
+0.00
+12345678
+12345678
+12345678
+12345678
+12345678
+12345678
+#Step
+#Step
+tStep
+#Step
+#Step
+#Step
+Figure 5: Visualization of step-wise effects with alleviated overthinking. The first row displays the results for each
+ independent benchmark using the LLaMA backbone, whereas the second row refects the results with the Mistral
+backbone.
+with obvious advantages.
+model (Wang et al., 2024; Guan et al., 2025), and
+self-reflection strategies (Cheng et al., 2024; Xu
+ 4.4  Analysis on Step-wise Overthinking
+et al., 2024) usually involve extra training. Φ-
+Beyond simply reporting the FLOPS metric, a de-
+Decoding stands out as an optimal and efficient
+tailed analysis of the effects of pruning strategies is
+decoding choice without reliance on external auxil-
+presented in Figure 5. It is observed that early steps
+iary.
+are more critical, which involves relatively more
+Adaptive Inference-time Scaling.
+ Though scal-
+ computational costs. At these early steps, it mainly
+ing of inference-time computations has proved
+relies on breadth pruning strategy to avoid redun-
+to be effective (Snell et al., 2024), the issue of
+dant step exploration, reducing ~ 20% of the costs.
+With the steps growing, depth pruning takes over to
+over-thinking is widely observed and remains to
+ alleviate overthinking through early stopping. This
+be addressed (Chen et al., 2024). One line of
+works (Team et al., 2025; Han et al., 2024) stress 
+ finding inspires us to allocate more inference-time
+on the control of the generation length, while an-
+ computational resources to the early steps, which
+other line of methods (Manvi et al., 2024; Sun et al.,
+ are proved to be critical for the reasoning tasks.
+ 2024) leverage the idea of early-stopping. In con-
+5 Related Works
+ trast, the adaptive scaling technique presented in
+ our work is training-free and independent of exter-
+Inference-Time Optimization. To alleviate the
+ nal models. Based on the self-evaluation of step-
+post-training workload (Zelikman et al., 2024;
+wise value, Φ-Decoding introduces the comprehen-
+Liu et al., 2024; Team, 2024; Guo et al., 2025),
+ sive pruning strategy from the dimensions of width
+inference-time optimization methods arouse wide
+ and depth. It stands out as a light-weight solution
+concerns, showcasing a notable performance boost
+ to alleviate the inference-time over-thinking.
+ in reasoning scenarios (Snell et al., 2024; Sun et al.,
+ 2023; Zhao et al., 2024). Mainstream methods
+Conclusion
+can be categorized into searching-based ( Yao et al.,
+2024; Ha0 et al., 2023; Xie et al., 2024; Wu et al.,
+This work focuses on inference-time optimization
+2024) and sampling-based (Ma et al., 2024; Chen
+for LLMs, leveraging computational scaling to en-
+et al., 2023; Zhang et al., 2024). Although these
+hance performance. Building on stepwise reason-
+works achieve the globally-optimal inference, they
+ing and foresight sampling, we address two key
+either induce large computation costs or yield in-
+research questions: (1) How can we achieve su-
+ adequate step value estimation. Other classical
+ perior step value estimation? and (2) Is deliber-
+methods, such as Best-of-N, usually involve del-
+ative planning necessary for every step? We in-
+egating the step selection to the external reward
+troduce a novel decoding strategy, Φ-Decoding,

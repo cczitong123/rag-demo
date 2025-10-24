@@ -1,0 +1,24 @@
+Table 26: Prompt details for Movie (Part 3/3).
+Name: get_movie_translation(movie_id)
+Description: Get the description translation for a movie by ID
+Parameters:
+- movie_id (Type: string): The ID of the movie.
+Returns:
+- translations : The description translation of the movie.
+- id : The ID of the movie.
+Name: check_valid_actionsO
+Description: Get supported actions for current tool.
+Returns:
+- actions (Type: array): Supported actions for current tool.
+Name: finish(answer)
+Description: Return an answer and finish the task
+Parameters:
+- answer (Type: ['string', ‘number', ^array']): The answer to be returned
+If you are finished, you will call "finish" action
+Please refer to the format of examples below to solve the requested goal. Your response must be
+in the format of "Action: [your action] with Action Input: [your action input]"
+Instruction:
+Now new trial starts. You should perform actions to accomplish the goal: Do the movies *"The
+Godfather” and “Pulp Fiction" share a common genre? Please answer me with Yes or No. Give
+ me one action.
+39

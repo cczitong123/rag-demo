@@ -1,0 +1,63 @@
+C.4EVALUATION
+We evaluate each method's performance on the test sets of each dataset. For example, when we
+report that PPO achieves 42.8% accuracy on the MATH dataset for the DeepSeekMath 7B model
+this means the PPO training was initialized with the SFT model specific to DeepSeekMath 7B on the
+ MATH dataset, and accuracy was measured on the MATH test set. Our primary evaluation metric is
+accuracy, specifically Pass@ 1, which reflects the percentage of correctly answered problems on the
+first attempt. This metric is crucial because it represents a realistic user interaction, where the model
+is expected to deliver a correct answer without the need for multiple tries. For each evaluation, we
+sample a response from the model for a given prompt, using a maximum token length of 1024 and
+a temperature of 0.35. A response is considered correct if its final answer matches the ground truth
+final answer, as detailed in Appendix C.1. Furthermore, each accuracy score is averaged over 16
+evaluation rounds, each conducted with different random seeds. This will ensure a robust and low
+variance assessment of model performance.
+C.5BASELINES
+DPO+ (DPO-Positive) (Pal et al., 2024) The original DPO method has a failure mode when the edit
+distance between positive (correct) and negative (incorrect) responses is small. In these cases, the
+probability of both responses tends to decrease. This issue is especially common in reasoning and
+mathematical tasks, where multiple solution paths may involve similar equations or steps. Although
+ DPO achieves its goal by reducing the probability of the incorrect response more than the correct
+one, it ultimately still lowers the likelihood of generating the correct response. This undermines
+model performance, making it a failure mode despite partially fulfiling the DPO objective. (Pal
+et al., 2024; Hwang et al., 2024). While previous methods mitigated this issue by maintaining a high
+edit distance between positive and negative response pairs, DPO-Positive (Pal et al., 2024) addresses
+it more effectively. It introduces an additional term to the DPO objective, penalizing any reduction in
+the probability of the correct response below its probability under the reference model. This ensures
+that the correct response is not overly suppressed, even when the edit distance is small. The final
+objective of DPO-Positive is::
+To(yw|2)
+To(y|c)
+CDPO-Positive(To; Tref)= -E
+E(x,yw,y)
+log
+log
+Tref(yw|c)
+Tref(y|c)
+DPO Original tenm
+Tref (yw |2)
+-入·max
+0,log
+(18)
+To(yw|c))
+DPO-Positive additional term
+where X is a hyperparameter controlling the weight of the additional term keeping the probabilities
+of correct responses high. We chose DPO-Positive as a baseline due to its strong performance in
+(Setlur et al., 2024).
+RestEM (Singh et al., 2024) RestEM is an iterative method where, in each iteration, the base model
+is trained on correct, self-generated responses from the chosen checkpoint of the previous iteration.
+ RestEM takes gradient steps to maximize this objective until the fine-tuned model's accuracy drops
+ on a validation split. The objective of the fine-tuning process is to maximize the log-likelihood of
+ correct responses. Training the model with a maximum likelihood objective on correct responses is
+mathematically equivalent to training the model with REINFORCE (Sutton et al., 1999), without a
+baseline, where the entire response is treated as a single action. The reward is 1 when the response
+is correct, and O otherwise. Specifically, we have:
+Ea~D,y~π(-|∞),R(a;y)=1 [Vg log Pe(y|α)] =
+Ea~D,y~π(-lα) [V log Pe(y|c)R(αc; y)]
+(19)
+max log-likelihood on correct responses
+REINFORCE
+ Therefore, maximizing log-likelihood training on correct responses is equivalent to train with policy
+ gradient without precise credit assignment, such as without advantages for specific actions. In our
+experiments, we observe the impact of this limitation in both Figure C.3 and Figure C.4 where
+RestEM overfits on the training data.
+20

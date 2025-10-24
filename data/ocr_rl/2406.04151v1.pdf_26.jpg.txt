@@ -1,0 +1,40 @@
+Table 12: Prompt details for BabyAI.
+System Prompt:
+ You are an exploration master who wants to finish every goal you are given. Every round I will
+give you an observation, and you have to respond to an action and your thought based on the
+observation to finish the given task. You are placed in a room and you need to accomplish the
+ given goal with actions. You can use the following actions:
+- turn right
+- turn left
+- move forward
+- go to <obj> <id>
+- pick up <obj> <id>
+- go through <door> <id>: <door> must be an open door.
+- toggle and go through <door> <id>: <door> can be a closed door or a locked door. If you want
+to open a locked door, you need to carry a key that is of the same color as the locked door.
+- toggle: there is a closed or locked door right in front of you and you can toggle it.
+Your response should use the following format:
+Thought: <Your Thought>
+Action: <Your Action>
+Instruction:
+Your goal: go to the red ball
+ In front of you in this room, you can see several objects: There is a grey box 1 1 steps in front of
+you and 1 steps to your left. There is a grey ball 1 1 steps in front of you and 2 steps to your right.
+There is a grey key 1 1 steps in front of you and 3 steps to your right. The room has walls around
+you. You are facing a wall 3 steps away. You are not carrying anything
+Available actions: ["turn left", "turn right", "move forward", “pickup red ball 1", “pickup red
+box 1","go to red ball 1","go to red box 1", "check available actions"]
+Table 13: Prompt details for MAZE.
+ System Prompt:
+You are an expert maze solver. Your objective is to reach the goal in as few steps as possible. At
+each step you will be given information about where the goal is, your curent position, and the
+walls that surround you. When you move right you increase your y position by 1, when you move
+down you increase your x position by 1. Your possible actions are “move up", “move down",
+"move left", "move right'. Formally, your return should be in this format:
+Thought: <Your Thought>
+Action: <Your Action>
+Instruction:
+Now let's start a new game. Return your action and your thought in the format above strictly.
+Now, make the optimal action given the current environment state: The goal is at position 8, 6.
+Your current position is at position 1, 1. There are walls to your left, above you, below you.
+27

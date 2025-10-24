@@ -1,0 +1,93 @@
+Language Models can Self-Improve at State-Value Estimation for Better Search
+digital agents at scale. arXiv preprint arXiv:2409.15637,
+Xie, Y., Kawaguchi, K., Zhao, Y., Zhao, J. X., Kan, M.-
+2024.
+Y., He, J., and Xie, M. Self-evaluation guided beam
+search for reasoning. Advances in Neural Information
+Patel, A., Hofmarcher, M., Leoveanu-Condrei, C., Dinu
+Processing Systems, 36, 2024.
+M.-C., Callison-Burch, C., and Hochreiter, S. Large
+language models can self-improve at web agent tasks.
+Yang, A., Yang, B., Zhang, B., Hui, B., Zheng, B., Yu,
+arXiv preprint arXiv:2405.20309, 2024.
+B., Li, C., Liu, D., Huang, F., Wei, H., et al. Qwen2. 5
+technical report. arXiv preprint arXiv:2412.15115, 2024.
+Putta, P., Mills, E., Garg, N., Motwani, S., Finn, C., Garg,
+D., and Rafailov, R. Agent q: Advanced reasoning
+Yao, S., Chen, H., Yang, J., and Narasimhan, K. Web-
+and learning for autonomous ai agents. arXiv preprint
+shop: Towards scalable real-world web interaction with
+arXiv:2408.07199, 2024.
+grounded language agents. Advances in Neural Informa-
+tion Processing Systems, 35:20744-20757, 2022a.
+Rafailov, R., Sharma, A., Mitchell, E., Manning, C. D., Er
+mon, S., and Finn, C. Direct preference optimization:
+Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan,
+Your language model is secretly a reward model. Ad-
+ K., and Cao, Y. React: Synergizing reasoning and acting
+vances in Neural Information Processing Systems, 36:
+in language models. arXiv preprint arXiv:2210.03629,
+53728-53741, 2023.
+2022b.
+Shinn, N., Cassano, F., Gopinath, A., Narasimhan, K., and
+Yao, S., Yu, D., Zhao, J., Shafran, I., Griffiths, T., Cao, Y.,
+Yao, S. Refexion: Language agents with verbal rein-
+and Narasimhan, K. Tree of thoughts: Deliberate problem
+forcement learning. Advances in Neural Information
+solving with large language models. Advances in Neural
+Processing Systems, 36, 2024.
+Information Processing Systems, 36, 2024.
+Silver, D., Hubert, T., Schrittwieser, J., Antonoglou, I., Lai,
+Yu, X., Peng, B., Vajipey, V., Cheng, H., Galley, M., Gao,
+M., Guez, A., Lanctot, M., Sifre, L., Kumaran, D., Grae-
+J., and Yu, Z. Exact: Teaching ai agents to explore with
+pel, T., et al. Mastering chess and shogi by self-play
+reflective-mcts and exploratory learning. arXiv preprint
+with a general reinforcement learning algorithm. arXiv
+arXiv:2410.02052, 2024.
+preprint arXiv: 1712.01815, 2017.
+Zelikman, E., Wu, Y., Mu, J., and Goodman, N. Star: Boot-
+Singh, A., Co-Reyes, J. D., Agarwal, R., Anand, A., Patil,
+strapping reasoning with reasoning. Advances in Neural
+P., Liu, P. J., Harrison, J., Lee, J., Xu, K., Parisi, A.,
+Information Processing Systems, 35:15476-15488, 2022.
+et al. Beyond human data: Scaling self-training for
+problem-solving with language models. arXiv preprint
+Zeng, A., Liu, M., Lu, R., Wang, B., Liu, X., Dong, Y.,
+arXiv:2312.06585, 2023.
+and Tang, J. Agenttuning: Enabling generalized agent
+abilities for llms. arXiv preprint arXiv:2310.12823, 2023.
+Su, H., Sun, R., Yoon, J., Yin, P., Yu, T., and Arik, S. O.
+Learn-by-interact: A data-centric framework for self-
+Zhang, D., Zhoubian, S., Yue, Y., Dong, Y., and Tang, J.
+adaptive agents in realistic environments. arXiv preprint
+Rest-mcts*: Llm self-training via process reward guided
+arXiv:2501.10893, 2025.
+tree search. arXiv preprint arXiv:2406.03816, 2024a.
+Wang, X., Wei, J., Schuurmans, D., Le, Q., Chi, E., Narang.
+Zhang, J., Lan, T., Murthy, R., Liu, Z., Yao, W., Tan, J.,
+S., Chowdhery, A., and Zhou, D. Self-consistency im-
+Hoang, T., Yang, L., Feng, Y., Liu, Z., et al. Agentohana:
+proves chain of thought reasoning in language models
+Design unified data and training pipeline for effective
+arXiv preprint arXiv:2203.11171, 2022.
+agent learning. arXiv preprint arXiv:2402.15506, 2024b.
+Wei, J., Wang, X., Schuurmans, D., Bosma, M., Xia, F., Chi,
+Zhang, J., Lan, T., Zhu, M., Liu, Z., Hoang, T., Kokane, S.,
+E., Le, Q. V., Zhou, D., et al. Chain-of-thought prompting
+Yao, W., Tan, J., Prabhakar, A., Chen, H., et al. xlam:
+elicits reasoning in large language models. Advances in
+A family of large action models to empower ai agent
+neural information processing systems, 35:24824 24837,
+systems. arXiv preprint arXiv:2409.03215, 2024c.
+2022.
+Zhou, A., Yan, K., Shlapentokh-Rothman, M., Wang, H.
+Weng, Y., Zhu, M., Xia, F., Li, B., He, S., Liu, S., Sun.
+and Wang, Y-X. Language agent tree search unifies
+B., Liu, K., and Zhao, J. Large language models are
+reasoning, acting, and planning in language models. In
+better reasoners with self-verification. arXiv preprint
+Proceedings of the 41st International Conference on Ma
+arXiv:2212.09561, 2022.
+chine Learning. PMLR, 2024.
+11

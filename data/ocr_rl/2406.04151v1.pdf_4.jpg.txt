@@ -1,0 +1,52 @@
+Trajectory collecting and filtering.  In AGENTGYM, the server provides instructions including task
+description, environment setup, and problem to the agent. Next, as described in Section 2, the agent
+interacts with the environment in ReAct-Style until the task is completed. We collect trajectories with
+SOTA models (e.g., GPT-4-Turbo) and crowdsourced annotations. Details are in Appendix C. We
+rigorously filter the trajectories to ensure data quality based on the reward or correctness, and get a
+set of 6130 trajectories. This set, named AGENTTRAJ, is used to train a base generally-capable agent
+ in Section 4.1. For a fair comparison, we perform annotation and filtering on all instructions using
+the same pipeline and get AGENTTRAJ-L to show the performance upper bound of BC.
+Detailed statistics of AGENTGYM framework are shown in Table 2.
+4AGENTEvOL for Evolution of Generally-capable LLM-based Agents
+ In this section, we first train a base generally-capable agent through behavioral cloning to equip
+it with basic interactive ability in agent tasks. Building on this agent, we take the initial steps to
+explore the comprehensive evolution of LLM-based agents across multiple environments and tasks
+We summarize the algorithm in Algorithm 1.
+4.1  Behavioral Cloning with Collected Trajectories
+Behavioral cloning fine-tunes LLM-based agents by having them mimic the collected expert trajecto-
+ries step-by-step. In practice, we expect the agent to accomplish the appropriate inner thought h and
+action α. We use AGENTTRAJ (denoted as Ds) to train a base generally-capable agent with basic
+instruction-following ability and prior knowledge. We maximize the following objective:
+JBC(0) = E(e,u,T)~D=
+log To (Tle, u)
+T
+(3)
+=E(eu,r)~D。[1og To(ale, u,Ct-1,ht) + log To(htle,u,Ct-1)] .
+t=1
+ Note that we include a general domain dataset Dgenerat as in Zeng et al. [38] to maintain the agent's
+ ability in language understanding and generation. And the resulting agent Toase serves as a starting
+ point for later evolution across diverse environments and tasks.
+4.2  Evolution through Exploration and Learning
+This work tries to explore the potential of self-evolution in generally-capable LLM-based agents
+across multiple environments and tasks. More importantly, the agents will face previously unseen
+tasks and instructions during evolution. Hence, agents are required to explore environments.
+receive feedback, and optimize themselves based on the feedback. To achieve our goal, reinforcement
+learning (RL) [39] is worth considering, and the corresponding objective is:
+JrL(0) = Eee&,u~Qe,T~Te(Tle,u) [r(e,u,T)].
+(4)
+However, in our setting, standard RL faces significant challenges due to large sampling space and long-
+term nature of agent tasks, leading to high computational complexity and training instability, which
+hampers scalability [40; 41; 42]. Hence, we draw inspiration from the well-established connection
+between RL and probabilistic inference [43; 44; 45; 46], and propose a method called AGENTEv0L
+for agent evolution, which involves agents alternating between exploration and learning.
+Learning from estimated optimal policy. In this work, we view RL as an inference problem
+within a specific probabilistic model [43; 46; 47]. Differing from traditional RL formulations that
+focus on identifying a trajectory that maximizes the expected reward, inference-based approaches
+start with an optimal distribution over trajectories. We initially define P(O = 1) to represent the
+event of "obtained optimal policy by maximum expected rewards" or "achieving success in the RL
+task", which can be calculated by integrating the optimal policy probability at each sampling point.
+Given the policy agent Te, the optimal policy can be obtained by maximizing:
+log Pπ (0 = 1) = log
+Te(T)p(O = 1|T)dT.
+(5)
+5

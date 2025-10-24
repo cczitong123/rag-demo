@@ -1,0 +1,31 @@
+RhoMa
+SM8K-BestEV
+mmm
+Global Step
+RhoMath 1.1B - MATH - RestEM
+air
+m
+Global Step
+DeepSeekMath 7B - GSM8K - RestEM
+Global Step
+DeepSeekMath 7B -MATH - RestEM
+.37
+Global Step
+Figure C.3: Performance comparisons across different models and datasets: (a) RhoMath 1.1B on
+GSM8K, (b) RhoMath 1.1B on MATH, (c) DeepSeekMath 7B on GSM8K, and (d) DeepSeekMath
+7B on MATH. The yellow points are chosen checkpoints based on the RestEM rule. Within each
+iteration, we train on the generated data of the chosen checkpoint for eight epochs and then we
+choose the first place where performance on a validation split drops following Singh et al. (2024)
+C.6 HYPERPARAMETERS
+ In this section, we present a comprehensive overview of the hyperparameters used in our experi-
+ments. It's important to note that the number of training samples was carefully selected to ensure
+that the amount of training data remained consistent across all methods.
+PPO Finetuning LLMs using PPO is known to be sensitive to hyperparameter selection, and find-
+ing the optimal settings is critical for achieving strong performance. To ensure the robustness of our
+study, we explored hyperparameter values reported in recent studies (Shao et al., 2024; Zheng et al.,
+2023; Ivison et al., 2024; Huang et al., 2024) and conducted various sweeps across a wide range of
+values to identify the best configuration for our tasks and models. The full set of hyperparameters,
+along with their respective search spaces, is detailed in Table 1.
+VinePPO  We utilized the same hyperparameter setup as in the PPO implementation (Table 1) for
+VinePPO. As outlined in Section 5, the number of MC samples, K, was set to 9 for all experiments.
+21

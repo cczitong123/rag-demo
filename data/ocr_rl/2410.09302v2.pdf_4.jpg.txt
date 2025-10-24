@@ -1,0 +1,46 @@
+(usually end-of-sentence token) is taken or reaches the maximum horizon length H. The reward
+function r(s,a) provides scalar feedback for the agent's performance after taking action a in state
+s. In RLHF, the reward function is usually learned from human feedback over preferences or given
+by a series of rules depending on the specific tasks. The initial state distribution do is a distribution
+Over prompts c, where an initial state so is comprised of the tokens from c.
+KL-Regularized Reinforcement Learning Objective We follow previous works (Rafailov
+et al., 2024; Richemond et al., 2024) and consider the KL-regularized RL problem, of which the
+objective function J(π) is defined as follows:
+(r（sh,an）βlogπ(as)
+π(ah|sh) ]
+J(π) = Eπ,do
+(3.1)
+where H is the total number of decision steps, so is a prompt sampled from the dataset, r(sh, an)
+ is the token-level reward from the reward function, β is the coeffcient controlling the magnitude
+of KL-regularization and Tref is the initialisation policy. Our goal is to approximate the optimal
+KL-regularized policy π* given by:
+π* = argmax J(π).
+ In classic RLHF and most LLM-related tasks, the reward is sparse and is only applied at the
+terminal action w, i.e. the end-of-sentence token <eos>. However, our structure is fexible enough
+to incorporate both dense and sparse rewards from ruled-based reward models, turn-level reward
+models, process-supervised reward models (PRM), or just outcome-supervised reward models.
+We consider rewriting our objective function (3.1) under the framework of max-entropy rein-
+forcement learning. Specifically, we decompose the KL-regularization term KL(π(|sh)ITref(|sh))
+into cross-entropy and entropy, leading to the following max-entropy-RL objective:
+J(π) =Eπ,so~do
+∑ (F(Sh,ah) + βH(π(1sh)))
+where H(π(-|sh)) = -Ea~π log π(a|sh) denotes the entropy of the policy at state sh and the KL-
+regularized reward r is defined as r(s,α) = βlog Tref(a|s) + r(s, a). Such max-entropy RL problem
+enjoys a well-known closed-form solution (Haarnoja et al., 2018) as follows:
+(Q*(s,a) -V*(s)
+π*(a|s) = exp
+Or, Q*(s,a) = βlog π*(a|s) + V*(s),
+(3.2)
+B
+where Q* and V* are shorthands for the soft Q-function Q"* and soft V-function Vπ* induced by
+optimal policy π*. Here, the soft V-function of a policy π is defined as
+H
+(F(st，at)+BH(π(-1St)
+V"(sh) = Eπ
+Lt=h
+and the soft Q-function of a policy π is defined as
+Q"(sh,a) = r(sh,a) + Esh+1 [VT(sh+1)] 
+Equation (3.2) reveals that the optimal policy π*, soft Q-function Q*, and soft V-function V*
+are interdependent, which means that knowing any two of them allows us to compute the third
+one.
+5

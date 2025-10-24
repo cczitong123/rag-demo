@@ -1,0 +1,7 @@
+ReasoningProgress
+Figure D.18: Visualizing the Mean Absolute Error (MAE) of the value predictions in different point
+ of reasoning chain, plotted for RhoMath 1.1B on MATH dataset.
+ReasoningProgress
+Figure D.19: Visualizing the Mean Absolute Error (MAE) of the value predictions in different point
+of reasoning chain, plotted for RhoMath 1.1B on GSM8K dataset.
+30

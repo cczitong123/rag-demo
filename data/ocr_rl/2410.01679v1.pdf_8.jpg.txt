@@ -1,0 +1,54 @@
+TrainingStep:60
+Step:540
+ning Step: 960
+MAE:0.2
+MAE: 0.16
+MAE: 0.09
+1.00
+0.75
+0.50
+pa
+0.75
+0.50
+0.25
+0.00
+.000.250.500
+0.75 1.00
+0.000.250.500.751.00
+0.000.25 0.50 0.751.00
+0.000.250.500.751.00
+GroundTruth Value
+Figure 9: Distribution of predicted values for each state vs. ground truth (computed using 256 MC
+samples) during training for DeepSeekMath 7B on MATH dataset, highlighting the nature of errors.
+VinePPO achieves much lower Mean Absolute Error (MAE).
+6.4COMPUTATIONAL EFFICIENCY
+VinePPO and PPO require different resources: PPO uses a separate value network, requiring two
+times more GPU memory (up to 112GB for a 7B LLM, considering both model and its optimizer);
+VinePPO, conversely, relies on MC samples. This skips value network's memory requirements, but
+shifts the computational burden to increased LLM inferences, making VinePPO generally slower
+per iteration (up to 5x for RhoMath 1.1B and 2x for DeepSeekMath 7B). However, the effect
+of VinePPO's accurate credit assignment is substantial. Although slower per iteration, VinePPO
+achieves PPO's peak accuracy in fewer gradient steps and less wall-clock time. Figure 7 shows
+ RhoMath 1.1B and DeepSeekMath 7B require about 3.0x and 1.51x less time and 9x and 2.8x fewer
+steps. This improvement occurs despite all hyperparameters being tuned for PPO. Therefore, switch-
+ ing to VinePPO offers a way to enhance performance within the same compute budget and serves as
+ the only option when memory is constrained.
+7
+VALUE PREDICTION ANALYSIS
+In this section, we explore the underlying reasons for the performance gap between PPO and
+VinePPO by closely analyzing the value prediction of both methods. First, we establish a “ground
+truth" value at each reasoning step within trajectories by running many MC samples (256 in our
+case) and averaging the returns. This provides a low-variance reference value. We then compare the
+value predictions in both methods against this ground truth. We present the results for DeepSeek-
+Math 7B on the MATH dataset (full analysis with other models and datasets in Appendix D.2).
+Accuracy Figure 9 presents the distribution of value predictions at each reasoning step. The er-
+rors produced by VinePPO and PPO differ significantly. VinePPO's estimates are unbiased, with
+variance peaking at 0.5 and dropping to zero at 0 and 1. PPO's value network shows high bias, often
+misclassifying bad states (ground truth near O) as good and vice versa. To further visualize accuracy,
+we classify a value prediction as “"correct" if it falls within 0.05 of the ground truth. The accuracy of
+this formulation is shown in Figure 11.a. PPO's value network starts with low accuracy, gradually
+improving to 65%. VinePPO, however, consistently achieves 70-90% accuracy throughout training.
+Top Action Identification  In value-based RL, ranking actions correctly is more crucial than ab-
+ solute value accuracy. While PPO, as a policy gradient method, requires accurate value estimates
+to compute meaningful advantages, it is still a compelling question whether PPO's value network,
+despite its bias, can maintain correct action ranking. To investigate, we sample five new next steps

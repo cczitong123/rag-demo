@@ -1,0 +1,74 @@
+Preprint. Under review.
+ Start
+Next Token Prediction
+O Path
+Adj(G)11,5 = 1, 2, 3, 4, 5 
+Adj(G) / 1,13 = 1, 10, 11, 12, 13 
+O
+Goal
+Adj(G)11,9 = 1, 6, 7, 8, 9 
+Trelawney - Fixed
+Ad(G)|1,5 = 1, <T>
+3. 4, </T>
+2，
+Adj(G)| 1,13 = 1, <T>
+/T>
+1
+Adj(G)|1,9 = 1, <T>
+（10)
+(#
+Trelawney - Random
+3
+Adj(G)11, 5 = 1, <T> 3, 4,
+2, 3. 4. 5
+④
+(12)
+Adj(G)| 1,13 = 1,
+<T>
+11,</T> 10, 11, 12, 13
+(13
+Adj(G)| 1, 9 
+=1，
+<T> 8,
+</T>
+6.7.8.9
+5）
+Star graph
+Figure 2: In the star graph, there are key "hard nodes" that indicate the moment of branching
+after which the path and goal become clear. Above is a visualization of the construction of
+ D' for the star graph with corresponding linearizations.
+We begin with two synthetic benchmarks: the star graph (S 4.1), a didactic example used
+to highlight limitations of next-token prediction even in simple tasks, and an algorithmic
+reasoning benchmark (S 4.2), which allow us to test whether explicitly adding future goals
+or anchor points improves performance in simple reasoning tasks. Finally, we extend our
+ analysis to story generation (S 4.3) to assess controllable generation and planning.
+Our experiments are designed to answer the following questions:
+· Does TRELAWNEY enable the generation of long-term goals?
+· Does TRELAWNEY training improve planning when using autoregressive inference?
+· Do the goals generated explicitly by the model improve planning?
+· Does explicitly providing goal sequences z's improve controllability?
+4.1 Star Graph
+The star graph is a simple path-finding problem introduced by Bachmann & Nagarajan
+(2024), where, given a directed graph G(d,n) with degree d and path length n, the objective
+is to find a path from the start node to the goal node (Figure 2). Despite its simplicity,
+traditional next-token prediction (NTP) struggles on this task. A key challenge is that the
+ critical decision point occurs at v1, the first node after vstart. This node is hard to predict
+because Ustart has many outgoing edges. As discussed in Section 2.1, teacher forcing can
+lead to undesirable behavior on this simple dataset.
+Dataset and Augmentation Schema. To mitigate these issues, we introduce a future
+subgoal z, as any contiguous subsection of the path in [2, Ugoal). This modification compels
+the model to generate a meaningful intermediate plan rather than simply copying the full
+ ground truth prefix. As a result, the model receives a stronger learning signal for critical early
+decision-making. Each example y = (p, c) in the dataset is a prefix and completion pair. The
+prefix p is given by the adjacency list of G followed by the Ustart, Ugoal =. The completion c is
+the path Ustart, ?1, ?,.."goal, i.e., p = Adj(G) I Ustart, U goal = and c = Ustart, U1, U2....,U goal.
+Our augmentation schema y => ycopy for this task is as follows:
+y = Adj(G) | Ustart, Ugoal = Ustart, 71, U2,...,goal
+ycopy = Adj(G) | Ustart, Ugoal = Ustart, <T>z,</T> 1,..,Ugoal
+Choice of z. We vary z (a contiguous subsequence of future tokens) across experiments
+and ablations (see Figure 2). Its role is to guide planning by indicating a subgoal on the path
+from Ustart to Ugoal. We exclude v1 to avoid the Clever Hans cheat discussed above. We also
+exclude Ugoal so that the model learns the long-term dependency between start and goal
+without having direct access to the goal token. An ablation study confirms that including
+Ugoal does not yield further improvements.
+5

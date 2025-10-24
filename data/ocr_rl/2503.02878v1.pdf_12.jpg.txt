@@ -1,0 +1,45 @@
+Language Models can Self-Improve at State-Value Estimation for Better Search
+Algorithm 1 Self-Taught Lookahead
+Require: Set of tasks Drollout , Base LLM M , num iterations n, num tasks per iteration m
+Tg ← initialize-policy-model(M)
+Vpo ← initialize_value model(M)
+Drraino ←{}
+for k ← 1 to n do
+Drollout, ← Drollout [m (k - 1) : m · k] {Select tasks for iteration k}
+for c E Drollout, do
+T ← rollout -t ree(πo, Vp-1, α) {Generate rollout search tree for task c}
+y← calculate-lookahead.values(T)
+0 ← calculate-action-outcomes-rationales(T)
+yfiltered, Ofiltered ← task-specific-filter(y, o) {If applicable, apply task-specific fltering}
+Drrain: ← add_new_data(Drrainz,(Ufiltered, Ofiltered))
+end for
+Vpk ← fine-tune(Vo , Drrainz) {Finetune from base model}
+end for
+A. Self-Taught Lookahead Algorithm
+The STL algorithm is presented in full in Algorithm 1. For information about the task-specific-filter, see
+Appendix B.3 and Appendix C.3
+B. Self-Taught Lookahead on Webshop
+In this section, we outline information about WebShop (Yao et al., 2022a) and the implementation details of running STL
+on the benchmark.
+B.1. Webshop Task
+There are two main types of actions in the WebShop task:
+· search[query]:
+ Search actions allow the user to search for a particular item with a natural language query e.g. search [ easy to
+use medium color face kit less than 40 dollars]. This action can only be taken on the search
+page which is also the initial / home page of the WebShop interface.
+· cl i ck [but t on ]: Click actions are discrete actions but can take many forms which we enumerate below:
+- click [product ]: to select a relevant product from the search results e.g. click [B09B6SH764] where
+B09B6SH764 is a product code.
+- click [att ribute ]: to toggle on an attribute or option on the product page of an item e.g. click [ sma ll]
+- cli ck [ Buy Now ] : to buy the selected item - this is a terminal action that yields the ground truth reward. This
+action is not allowed to be taken in STL search but is allowed in other search, RL, and prompting methods (Yao
+et al., 2022a; Shinn et al., 2024; Zhou et al., 2024).
+- Other navigation buttons: other navigation buttons include click [Back to Search], click [<Prev］,
+click [Next>], click [Description], click [Features]. To simplify trajectories, we generally
+restrict the ability for models to take these actions in all settings following (Yao et al., 2022a)
+Web Shop provides a textual representation of webpages in simple mode. An example of this representation for search
+results are shown in Figure 6.
+B.2. Prompts
+The prompt used to generate actions in Web Shop is presented in Figure 7. Notice that we do not use thi nk actions part of
+the classical ReACT framework (Yao et al., 2022b) like Yao et al. (2022a) or Zhou et al. (2024) because evaluating the value
+13

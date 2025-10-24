@@ -1,0 +1,48 @@
+Preprint. Under review.
+ Story generation
+D
+D.1
+Examples
+Once upon a time, there was a little girl
+Once upon a time, there was a little girl
+Once upon a time, there was a little girl 
+named Lily. Lily loved to play in the rain.
+named Lily. Lily loved to play in the rain.
+named Lily. Lily loved to play in the rain.
+<T>
+I think [3] sentences away should 
+<T>| think [3] sentences away should
+She would jump in all the puddles and 
+be:"Hello little frog! </T> [1] She would 
+be:"Hello little frog! </T> She would
+get very wet. One day, Lily saw a cute
+jump in all the puddles and get very wet.
+jump in all the puddles and get very wet.
+Iitlefrog hopping around in the rain.
+[2] One day, Lily saw a cute litle frog
+One day, Lily saw a cute little frog
+"Hello little frog! What are you doing in
+hopping around in the rain. [3] "Hello
+hopping around in the rain. "Hello little
+the rain?" asked Lily. "l like the rain 
+little frog! [4] What are you doing in the
+frog! What are you doing in the rain?
+because it helps create more puddles 
+rain?" asked Lily. [5] "l like the rain 
+asked Lily. “l like the rain because it 
+for me to swim in," replied the frog. Lily
+because it helps create more puddles
+helps create more puddles for me to
+smiled and said,That's so cool!Ilove
+for me to swim in, [6] replied the frog.
+swim in, replied the frog Lily smiled
+playing in the rain too." ...
+[7] Lily smiled and said, [8] "That's so 
+and said, "That's so cool I love playing
+[cool! [9] I love playing in the rain too."..
+in the rain too." ...
+Baseline
+Trelawney - Explicit Position
+Trelawney - Implicit Position
+ Figure 7: Construction of D'
+17

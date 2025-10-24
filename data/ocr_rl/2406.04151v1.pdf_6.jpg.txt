@@ -1,0 +1,49 @@
+r(e,u,T), we can get P(O|e, u, T) α r(e,u, T) [47]. Consequently, qm+l(T|e,u) α r(e,u, T)
+Tom (7|e, u). Thus, the policy update in the learning is:
+gm+1 :=arg min -(r(e u, T) To(T|e, u)log To(Tle,ul)
+一
+(8)
+=arg max Eee&,u~Qe,T~Tem (Tle,u)[r(e, u, T) log Te(Tle, u)].
+This can be viewed as a supervised learning objective weighted by the reward. This approach uses the
+fixed policy agent from the previous iteration to sample data, thereby separating data collection and
+policy optimization. In contrast, standard RL performs on-policy data sampling and optimization.
+Now we describe the two steps of evolution part in AGENTEvOL in practice:
+Exploration Step. In the m-th exploring iteration, for each environment e, we have an instruction
+set Qe which is larger than that used in the BC phase, allowing us to investigate agents
+evolving to unseen tasks and instructions. The current policy agent interacts with this
+environment, generating a collction of interaction trajectories Dm. = {(e, u, ) |u ~
+二m。
+ment, we calculate the reward r(e, u, 7) for each trajectory. The generated dataset from each
+ environment is then merged, resulting in Dm = Ueee Dm . Note that we also include the
+ original trajectory set in Section 4.1 for the learning step, i.e., Dm = Dm U Ds.
+Learning Step.  In the m-th learning iteration, we utilize the dataset Dm obtained
+from the exploration step to fine-tune the agent with the objective JEvot(0)
+E(e,u,r)~Dm [r(e,u, T) log Te(Tle, u)] to get Tgm+1. We also include the general domain
+dataset as in the BC phase. We optimize the initial agent Te at each iteration, aiming to
+minimize overfiting and prevent drift from the base agent. In this learning step, the agent is
+improved, similar to previous work done on LLM reasoning [49; 47; 20].
+By alternating between the two steps, empirical results show that our method facilitates the evolution
+ of an LLM-based agent across both seen and unseen tasks and instructions.
+ 5  Experiments and Discussion
+5.1Experimental Setup
+Environments and Tasks. We explore the self-evolution of generally-capable LLM-based agents
+with the AGENTGYM framework. Main experiments cover 11 environments: WebShop [25], ALF-
+World [29], SciWorld [26], BabyAI [27], TextCraft [30], BIRD [32], MAZE, Wordle [28], Tool-
+TODOList, Tool-Weather, and Tool-Movie [31]. Note that instructions used in BC are fewer than
+those in evolution, to study the agent's ability to generalize when performing exploration.
+Baselines.  We include closed-source models like GPT-3.5-Turbo [50], GPT-4-Turbo [12], Claude
+3 [13], and DeepSeek-Chat [51]. We also include open-source models like Llama-2-Chat [52], and
+agents trained on expert trajectories, i.e., AgentLM [38]. For a fair comparison, we include a baseline
+ that performs BC on AGENTTRAJ-L, serving as the maximum performance achievable through BC.
+Implementation Details. All experiments are conducted with eight A100-80GB GPUs. Our main
+backbone model is Llama-2-Chat-7B. Different environments services are deployed on different ports
+of the same server. We set the iteration number M to 4. To conserve computational resources, each
+instruction is sampled once during the evolution process. Note that some environments provide dense
+rewards r E [O, 1], while others give only binary feedback r E {0, 1}. For simplicity and consistency.
+we follow previous work [47] and use binary rewards. We set r = 0 for trajectories where r < 1,
+while for those with r = 1, we keep it unchanged. See Appendix E for more details.
+5.2 Main Results
+Experiment results in Table 3 demonstrate that: (1) While closed-source models perform well, even
+SOTA closed-source models like GPT-4-Turbo fail to achieve satisfactory performance on all tasks,
+highlighting the need for developing more capable agents. (2) Open-source models, represented by
+7

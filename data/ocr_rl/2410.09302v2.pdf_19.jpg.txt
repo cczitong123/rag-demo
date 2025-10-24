@@ -1,0 +1,47 @@
+Table 11: Another prompt-response pair from the GSM8K training set. The response gives the
+correct answer in this case and the predicted V-values gradually increase, which reflect the correct-
+ness of the reasoning.
+Text
+ Process Value| Correctness
+Prompt
+Tim gets 6 hours of sleep 2 days in a row. To make up for it he sleeps
+10 hours the next 2 days. How much sleep did he get?
+Please reason step by step, and produce a final answer following 4 '#',
+like*####O".
+**Step 1:
+Calculate the sleep Tim got in the first 2
+days.**
+Response
+0.5859
+6 hours/day * 2 days = 12 hours
+0.8672
+**Step 2: Calculate the sleep Tim got in the next 2
+days.**
+0.6797
+10 hours/day * 2 days = 20 hours
+0.8008
+**Step 3: Add the sleep from both sets of days.**
+0.7695
+12 hours + 20 hours = 32 hours
+1.0625
+####32
+DONG, H., XIONG, W., GOYAL, D., ZHANG, Y., CHOW, W., PAN, R., DIAO, S., ZHANG, J.,
+SHUM, K. and ZHANG, T. (2023). Raft: Reward ranked finetuning for generative foundation
+model alignment. arXiv preprint arXiv:2304.06767 .
+ETHAYARAJH, K., XU, W., MUENNIGHOFF, N., JURAFSKY, D. and KIELA, D. (2024). Kto:
+Model alignment as prospect theoretic optimization. arXiv preprint arXiv:2402.01306
+HAARNOJA, T., ZHOU, A., ABBEEL, P. and LEVINE, S. (2018). Soft actor-critic: Off-policy max-
+imum entropy deep reinforcement learning with a stochastic actor. In International conference
+on machine learning. PMLR.
+HAN, J.-E.， KoH, J.-S., SEO, H.-T., CHANG, D.-S. and SoHN, K.-A.(2024).I
+Psydial:
+ Personality-based synthetic dialogue generation using large language models. arXiv preprint
+arXiv:2404.00930.
+HENDRYCKS, D., BURNS, C., KADAVATH, S., ARORA, A., BASART, S., TANG, E., SONG, D.and
+STEINHARDT, J. (2021). Measuring mathematical problem solving with the math dataset. In
+Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks,
+vol. 1.
+JIMENEZ, C. E., YANG, J., WETTIG, A., YAO, S., PEI, K., PRESS, O. and NARASIMHAN, K
+(2023). Swe-bench: Can language models resolve real-world github issues?  arXiu preprint
+arXiv:2310.06770
+20

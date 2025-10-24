@@ -1,0 +1,51 @@
+Preprint. Under review.
+conflict. Similarly, the copied text z can be a copy of a sequence from the future, ya:d+k, but
+ does not need to be identical, so long as it contains relevant information (e.g. paraphrase).
+We express 7 in natural language because this allows the model to integrate 7 with its
+pretraining knowledge and also lets the user specify different goals. Alternatively, this can
+also be done with special tokens. It is also possible to introduce various agentic behaviors
+via 7, though we only conduct a preliminary investigation in this direction.
+3.2  Dataset Construction and Training Objective
+Dataset construction. Our goal is to introduce additional capabilities via the augmentation
+schema shown above. However, it is desirable to do so without hurting the traditional
+language modeling ability of the model. To accomplish this, we train on both regular text
+and augmented text simultaneously Specifically given an original dataset D = y(
+and an augmentation schema aug. We can construct a distribution for the original dataset,
+and a distribution for the augmented dataset:
+1V
+For a probability p that controls how much of the training distribution comprises the original
+data, the training distribution is the following mixture: D'(s) = p D(s) + (1 - p) Daug(s).
+Training and loss function. During training, the model parameters are optimized using a
+standard cross-entropy loss with teacher forcing on D'. This allows us to take advantage of
+all existing engineering optimizations for training language models. One caveat for training
+with the new dataset D' is that choosing the decision point and future tokens arbitrarily will
+result in a large portion of sequences with the next token being </T> at arbitrary locations.
+This would distract from the learning process and does not help learning the underlying
+distribution, since the special tokens are synthetically introduced. Instead, we modify the
+regular cross-entropy loss by masking the special start token, <T>:
+1
+C(D') = -IEy~D
+∑I{yj ≠<T>} log P(yj | y<j)
+y1
+Here, I{y; ≠ <T>} ensures no loss is computed for the prediction of the special token <T>.
+Note that we do not exclude the loss on </T> because there is a utility to predicting the
+closing of the future tokens, which we will elaborate on below.
+3.3Inference
+Standard autoregressive generation. The model generates sequences autoregressively
+without any intervention, following any standard decoding algorithm.
+<T>-generation. We aim to enable the model to explicitly consider future context at appro-
+ priate decision points, to improve its ability to plan ahead. At each decision point ya in
+sequence generation, we explicitly insert the special token <T>. Subsequently, (a) either
+the model generates the sequence z autonomously, enabling it to create plausible future
+plans, or (b) incorporates a user-specified sequence z, enhancing controllability. Recall that
+during the training process, we compute the loss on the </T> token, this allows the model
+to generate future goals, which can then be used for conditional generation. In contrast to
+existing methods such as Hu et al. (2025) that require specific decoding mechanisms, our
+ approach can use any off-the-shelf decoding algorithm.
+4Experiments
+We hypothesize that prioritizing predictions of challenging tokens or strategic goals can
+improve generation quality. To test this, we conduct experiments across three synthetic and
+natural language tasks. Synthetic tasks serve as a controlled environment where specific
+token-level or semantic unit challenges — otherwise difficult to disentangle in natural
+ language —- can be precisely studied.
+4

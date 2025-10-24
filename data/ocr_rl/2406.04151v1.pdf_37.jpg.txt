@@ -1,0 +1,51 @@
+Table 25: Prompt details for Movie (Part 2/3).
+Name: get_movie_keywords(movie_id)
+ Description: Get the keywords associated with a movie by ID
+Parameters:
+- movie_id (Type: string): The ID of the movie.
+Returns:
+- keywords : The keywords associated with the movie.
+Name: get_search_person(person_name)
+Description: Search for a person by name.
+Parameters:
+- person_name (Type: string): The name of the person to search for.
+Returns:
+- id : The ID of the found person.
+- name : The name of the person.
+Name: get_person_details(person_id)
+ Description: Get detailed information about a person by ID
+Parameters:
+- person_id (Type: string): The ID of the person.
+Returns:
+- biography : The biography of the person.
+- birthday : The birthday of the person.
+- place_of_birth : The place of birth of the person.
+Name: get_person_cast(person_id)
+ Description: Retrieve the top 10 movie cast roles of a person by their ID
+Parameters:
+- person_id (Type: string): The ID of the person.
+Returns:
+- cast : A list of movies where the person has acted, limited to top 10
+ Name: get_person_crew(person_id)
+Description: Retrieve the top 10 movie crew roles of a person by their ID
+Parameters:
+- person_id (Type: string): The ID of the person.
+Returns:
+- crew : A list of movies where the person has participated as crew, limited to top 10
+Name: get_person_external_ids(person_id)
+Description: Get the external ids for a person by ID
+Parameters:
+- person_id (Type: string): The ID of the person.
+Returns:
+- imdb_id : The IMDB id of the person.
+- facebook_id : The Facebook id of the person.
+ - instagram_id : The Instagram id of the person.
+- twitter_id : The Twitter id of the person.
+Name: get_movie_alternative_titles(movie_id)
+Description: Get the alternative titles for a movie by ID
+Parameters:
+- movie_id (Type: string): The ID of the movie.
+Returns:
+- titles : The alternative titles of the movie.
+- id : The ID of the movie.
+38

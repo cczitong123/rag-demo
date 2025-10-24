@@ -1,0 +1,68 @@
+Table 3: Summary of DPO-Positive hyperparameters used in the experiments.
+ Parameter
+Value
+TRAINING
+Optimizer
+AdamW
+Adam Parameters (β1, β2)
+(0.9, 0.999)
+Learning rate
+1 x 10-6
+Weight Decay
+0.0
+Max Global Gradient Norm for Clipping
+1.0
+Learning Rate Scheduler
+ Polynomial
+Warm Up
+ 3% of training steps
+DPO-POSITIVE
+# DPO-β
+0.1 for MATH, 0.3 for GSM8K
+# DPO-Positive-入
+50.
+# Epochs
+3
+Search Space: {3,8}
+# Sampled Responses per Prompt
+64
+Search Space: {8, 64}
+# Pairs per prompt
+64
+Search Space: {8, 64}
+Sampling Temperature
+0.6
+Ivison et al., 2024; Zheng et al., 2023). Below, we outline the key implementation details that were
+most effective in our experiments:
+· Advantage Normalization: After calculating the advantages, we normalize them to have
+ zero mean and unit variance, not only across the batch but also across data parallel ranks.
+This normalization step is applied consistently in both our PPO and VinePPO implementa-
+tions.
+· Reward Normalization: We follow Ivison et al. (2024) and do not normalize the rewards,
+as the reward structure in our task is already well-defined within the range of [0, 1]. Specif-
+ically, correct responses are assigned a reward of 1, while incorrect responses receive 0.
+· End-of-Sequence (EOS) Trick: As detailed in Appendix A, rewards are only applied at
+the final token of a response, which corresponds to the EOS token when the response is
+complete. For responses that exceed the maximum length, we truncate the response to the
+maximum length and apply the reward to the last token of the truncated sequence. We also
+experimented with penalizing truncated responses by assigning a negative reward (-1), but
+this did not lead to performance improvements.
+· Dropout Disabling: During the RL tuning phase, we disable dropout across all models.
+This ensures that the log probabilities remain consistent between different forward passes,
+thereby avoiding stochastic effects that could hurt training stability.
+· Fixed KL Coefficient We use a constant coefficient for the KL penalty. Although the
+original PPO implementation for finetining language models (Ziegler et al., 2019) utilized
+an adaptive KL controller, more recent implementations typically do not use this approach
+(Ouyang et al., 2022; Touvron et al., 2023; Xu et al., 2024).
+C.3 SFT MoDELS
+To ensure a systematic and reproducible evaluation, we create our SFT models Tref by finetuning the
+base pretrained LLMs (as opposed to their “Instruct'’ version) on the training splits of the respective
+datasets. Specifically, we produce four distinct SFT models: two base LLM (DeepSeekMath 7B and
+RhoMath 1.1B ) across two datasets (MATH and GSM8K). The base models are finetuned using
+the Adam optimizer without weight decay. We employ a learning rate warm-up over 6% of the total
+training steps. Each model is trained for three epochs with a batch size of 64, and the best checkpoint
+is selected based on validation accuracy. For each SFT model, we conduct a hyperparameter sweep
+over learning rates in the range {1 × 10-7,3 × 10-7, 1 × 10-6, 3 × 10-6, 1 × 10-5,3 × 10-5,8 ×
+10-5, 1 × 10-4} to ensure optimal performance. We then use these SFT models as the initial
+checkpoint for training the methods mentioned in our paper.
+19

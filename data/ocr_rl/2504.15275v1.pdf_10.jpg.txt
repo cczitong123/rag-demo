@@ -1,0 +1,48 @@
+by evaluating each step of the reasoning process, allowing LLMs to learn more effectively from
+mistakes made during reasoning (Lightman et al., 2023; Yuan et al., 2024; Cui et al., 2025). Studies
+have shown that PRMs outperform majority voting and ORMs in test-time scaling (Lightman et al.,
+2023; Wang et al., 2023; Xiong et al., 2024). Nevertheless, the application of PRMs during the
+training phase remains largely unexplored, which is the central topic of PURE
+7Conclusion and Future Work
+ In this paper, we present PURE: Process sUpervised Reinforcement IEarning, a framework leverages
+process rewards to improve the reasoning abilities of LLMs. Extensive experiments demonstrate that
+PURE effectively alleviates reward hacking induced by PRM, attributed to the proposed min-form
+credit assignment. This method allows PRM-based RFT to achieve performance similar to verifiable
+rewards-based approaches within 30% steps, and further outperform them with the assistance of a
+few ground-truth signals. Additionally, we summarize the observed reward hacking cases during
+training, and find that pseudo-positive samples collapse training. We hope these insights will guide
+future work.
+There are several promising directions for further improving PRM-based RFT. First, developing
+generative PRMs is both urgent and crucial. As discussed in § 5, current PRMs are unable to address
+the third type of reward hacking mentioned in & 5.1, and also cannot evaluate the quality of patterns
+like endless repetition. Generative PRMs, however, could potentially resolve these issues by making
+better use of the strong language capabilities of LLMs. Second, iterative training between PRM and
+LLM is essential to ensure that the PRM continuously adapts to the output distribution of LLMs. We
+believe these areas offer valuable opportunities for future exploration.
+References
+Arash Ahmadian, Chris Cremer, Matthias Gallé, Marzieh Fadaee, Julia Kreutzer, Olivier Pietquin,
+Ahmet Ustin, and Sara Hooker. Back to basics: Revisiting reinforce style optimization for learning
+from human feedback in 1lms. arXiv preprint arXiv:2402.14740, 2024.
+Marcin Andrychowicz, Filip Wolski, Alex Ray, Jonas Schneider, Rachel Fong, Peter Welinder, Bob
+McGrew, Josh Tobin, OpenAI Pieter Abbeel, and Wojciech Zaremba. Hindsight experience replay.
+Advances in neural information processing systems, 30, 2017.
+Jinze Bai, Shuai Bai, Yunfei Chu, Zeyu Cui, Kai Dang, Xiaodong Deng, Yang Fan, Wenbin Ge,
+Yu Han, Fei Huang, et al. Qwen technical report. arXiv preprint arXiv:2309.16609, 2023.
+Jie Cheng, Ruixi Qiao, Yingwei Ma, Binhua Li, Gang Xiong, Qinghai Miao, Yongbin Li, and Yisheng
+ Lv. Scaling offline model-based rl via jointly-optimized world-action model pretraining. arXiv
+preprint arXiv:2410.00564, 2024a.
+Jie Cheng, Gang Xiong, Xingyuan Dai, Qinghai Miao, Yisheng Lv, and Fei-Yue Wang. RIME:
+Robust preference-based reinforcement learning with noisy preferences. In Proceedings of the 41st
+International Conference on Machine Learning, volume 235, pp. 8229-8247. PMLR, 2024b.
+Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser,
+Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano, et al. Training verifiers to solve
+math word problems. arXiv preprint arXiv:2110.14168, 2021.
+Ganqu Cui, Lifan Yuan, Zefan Wang, Hanbin Wang, Wendi Li, Bingxiang He, Yuchen Fan, Tianyu
+Yu, Qixin Xu, Weize Chen, et al. Process reinforcement through implicit rewards. arXiv preprint
+arXiv:2502.01456,2025.
+DeepSeek-AI. Deepseek llm: Scaling open-source language models with longtermism. arXiv preprint
+arXiv:2401.02954, 2024. URL https: / /github.com/deepseek-ai/DeepSeek-LLM.
+ Kanishk Gandhi, Ayush Chakravarthy, Anikait Singh, Nathan Lile, and Noah D Goodman. Cognitive
+behaviors that enable self-improving reasoners, or, four habits of highly effective stars. arXiv
+preprint arXiv:2503.01307, 2025.
+11

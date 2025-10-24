@@ -1,0 +1,1175 @@
+Enhancing Multi-Stcp Rcasoning
+Abilitics of Languagc
+Models through Direct Q-Function Optimization
+Kaixuan Ji*
+Guanlin Liu*
+Ning Dai
+University of California, Los Angeles
+ByteDance
+Oregon State University
+kaixuanji@cs.ucla.edu
+guanlin.liu@bytedance.com
+dain@oregonstate.edu
+5
+2
+20
+Qingping Yang
+ Renjie Zheng
+ Zheng Wu
+ByteDance
+ ByteDance
+ByteDance
+qingping95@gmail.com
+renjie.zheng@bytedance.com
+zheng.wu1@bytedance.com
+二
+Chen Dun
+Quanquan Gu
+Lin Yan
+ByteDance
+University of California, Los Angeles
+ByteDance
+chen.dun@bytedance.com
+qgu@cs.ucla.edu
+neil@bytedance.com
+2
+Abstract
+V
+Reinforcement Learning (RL) plays a crucial role in aligning large language models (LLMs)
+with human preferences and improving their ability to perform complex tasks. However, current
+3
+approaches either require significant computational resources due to the use of multiple models
+and extensive online sampling for training (e.g., PPO) or are framed as bandit problems (e.g.,
+DPO, DRO), which often struggle with multi-step reasoning tasks, such as math problem solving
+0
+and complex reasoning that involve long chains of thought. To overcome these limitations, we
+introduce Direct Q-function Optimization (DQO), which formulates the response generation
+ process as a Markov Decision Process (MDP) and utilizes the soft actor-critic (SAC) framework
+2.
+V
+to optimize a Q-function directly parameterized by the language model. The MDP formulation
+of DQO offers structural advantages over bandit-based methods, enabling more effective process
+supervision. Experimental results on two math problem-solving datasets, GSM8K and MATH,
+demonstrate that DQO outperforms previous methods, establishing it as a promising offline
+reinforcement learning approach for aligning language models.
+Introduction
+1
+ Large language models (LLMs) have shown remarkable performances and potentials of a wide range
+of tasks including dialog generation (Han et al., 2024), general question answering (Alawwad et al.,
+2024), code generation (Jimenez et al., 2023; Chen et al., 2024b), agents (Wang et al., 2024b) and
+math problem solving (Yu et al., 2024; Shao et al., 2024). To ensure good performance, one of the
+*Equal Contribution
+
+key procedures is to align language models with human preferences or task-specific requirements
+by reinforcement learning (RL) (Bai et al., 2022; Touvron et al., 2023). Canonically, the alignment
+training pipeline consists of two stages (Ouyang et al., 2022). In the first stage, a reward model
+under the Bradley-Terry model (Bradley and Terry, 1952) is trained on human or environment-
+labeled preference data. Then the language model is trained by online RL algorithms like Proximal
+Policy Optimization (PPO) (Schulman et al., 2017) with the reward signals provided by the reward
+ model trained in the first stage.
+ Despite the good performance achieved, online RL methods usually involve sampling during
+training, which is both costly and unstable compared to offline methods (Choshen et al., 2020).
+These issues are overcome by ofline preference learning methods, of which the representative is
+Direct Preference Optimization (DPO) (Rafailov et al., 2024). DPO and its follow-ups (e.g., Zha0
+et al. (2023); Azar et al. (2024)) treat the language model as the policy model and reward model
+simultaneously and train the model on ofline pairwise preference data directly, therefore eliminating
+the need for a separate reward model. Although simple, direct preference learning has been shown
+to be effective and efficient in LLM alignment (Tunstall et al., 2023).
+However, in practice, sometimes it is hard to acquire pairwise data required by the above
+methods. This issue becomes particularly severe in the context of math problem solving or code
+ generation when generating high-quality data requires domain-specific expertise (Saunders et al.,
+2022; Bowman et al., 2022). This drawback of DPO is circumvented by the recently proposed
+ Direct Reward Optimization (DRO) (Richemond et al., 2024). DRO formulates the LLM generation
+task as a bandit and adopts the soft actor-critic (SAC) framework (Haarnoja et al., 2018), where
+the advantage is directly parameterized by the language model. Consequently, DRO inherits the
+advantage of offline policy gradient and gets rid of the dependency on pairwise data.
+Table 1: A comparison between DQO, ofline learning algorithms, including supervised fine-tuning
+(SFT), reject sampling (RS) (Dong et al., 2023), DPO (Rafailov et al., 2024), KTO (Ethayarajh
+et al., 2024), DRO (Richemond et al., 2024) and online algorithm PPO (Schulman et al., 2017).
+DQO enjoys all the benefits listed in the left-most column.
+SFT|RS|DPO|KTODRO|PPODQO
+ Free from online sampling during training
+Learn from negative samples
+X
+Learn from unbalanced samples
+X
+ Ability to use process supervision
+ Nevertheless, DRO treats the process as a bandit problem, which neglects the intrinsic long-
+horizon nature of a wide spectrum of tasks that require complex multi-step reasoning like math
+problem solving and code generation (Kang et al., 2024; Miao et al., 2024), where an erroneous
+reasoning is almost fatal. Previous RL research found that if rewards are only provided at the
+end of the episode, discovering this sparse reward signal is a hard exploration problem and sparse
+reward functions may not be able to meaningfully distinguish between a wide range of different
+policies, which makes the training ineffcient (Riedmiller et al., 2018; Wilcox et al., 2022). In the
+meanwhile, recent studies show that signals from process reward models (PRMs) can further boost
+the performance of language model (Zhang et al., 2024a; Lightman et al., 2023). The positional
+information of PRM scores usually implies the critical mistakes in the reasoning and therefore
+provides stronger supervision signals. However, if the whole generation process is simplified as a
+2
+
+single action, the process rewards will be aggregated and the positional information will be lost,
+implying that DRO cannot effciently utilize process supervision.
+ In order to overcome the aforementioned issues, in this paper, we propose Direct Q-function
+optimization (DQO), an ofline RL algorithm for LLMs. In DQO, the responding procedure is
+formulated as a Markov Decision Process (MDP) and our goal is to learn an optimal policy under
+KL-regularization. Our algorithm adopts the framework of soft Q-learning, where the Q-function
+is directly parameterized by the language model. Then both the Q-function network and the
+value network are updated to fit the offine data according to Soft Bellman Equation. The MDP
+formulation makes DQO a multi-step learning algorithm, and can therefore exploit process reward
+signals. A holistic comparison of our method and other alignment methods is shown in Table 1.
+Specifically, our contributions are summarized as follows
+· We propose Direct Q-function optimization, or DQO, an offline RL algorithm for LLMs. DQO
+formulates the LLM reasoning process as an MDP and adopt soft-actor-critic framework to fit
+the Q-value and V-value, where the Q-function is directly parameterized by the policy network.
+Compared to previous methods, DQO learns from offline and negative or unbalanced samples.
+Moreover, the MDP formulation, compare to bandit, is more favorable for long-horizon tasks and
+able to exploit process rewards.
+· We introduce a practical instantiation of DQO, which equips DQO with X-return and importance
+sampling. These techniques stabilize the training process and ensure a good performance.
+· We empirically compare DQO with a wide range of widely used alignment algorithms on math
+problem-solving tasks. Experiment results show that DQO outperforms these baselines on both
+several math-problem-solving datasets. Moreover, as shown by our experiment, when process
+rewards are available, the performance of DQO can be further boosted, indicating that DQO can
+benefit from process rewards.
+2Related Work
+Reinforcement Learning for Language Model Alignment Aligning language models with
+human preferences, or reinforcement learning with human feedback (RLHF), dates back to the work
+of Wirth et al. (2017) and Christiano et al. (2017). It has been widely applied to a bunch of recent
+models including GPT-4 (Achiam et al., 2023), Gemini (Team et al., 2023), and Llama (Touvron
+et al., 2023), leading to the surprising performance of these models. The alignment procedure usu-
+ally takes place after supervised finetuning (SFT). In the canonical approaches of RLHF (Ouyang
+et al., 2022; Bai et al., 2022; Munos et al., 2024), a reward model is first trained with preference data
+and then the model is updated with Proximal Policy Optimization (PPO). Another line of works,
+initiating from Direct Preference Optimization (DPO) (Rafailov et al., 2024), include SLiC (Zha0
+et al., 2023), IPO (Azar et al., 2024), KTO (Ethayarajh et al., 2024) and so on. These approaches
+are featured by directly parameterizing the reward models with the language model and then train-
+ing on offine preference data. Following DPO, one branch of works, including GSHF (Xiong et al.,
+2024a), SPPO (Wu et al., 2024) and INPO (Zhang et al., 2024b), adapts DPO or its variant to
+online samples and iterative training and resulted to state-of-the-art models. On the other hand,
+Richemond et al. (2024) adapted ofine reinforcement learning algorithm to direct preference learn-
+ing and proposed Direct Reward Optimization (DRO), which combined ofline policy learning with
+3
+
+a value function learning and updated policy network and value network iteratively. Our work has
+a similar structure to DRO, but models the language generation as an MDP rather than a bandit,
+which can take advantage of process supervision during training.
+Multi-step and Long Horizon RL for LLM Alignment Many tasks for LLMs require LLMs
+to reason step by step or interact with the environment turn by turn. However, the rewards are
+usually sparse since they are only provided at the end of a long horizon of reasoning or interac-
+tions. In traditional RL literature, one approach towards breaking the curse of lone horizon and
+sparse reward is to train or estimate an intermediate value function or process reward (Park et al.,
+2024) and use the process reward to guided searching (Torne et al., 2023; Zhang et al., 2024a)
+and RL training. The utilization of process values has also led to better performance for LLM
+reasoning (Zhang et al., 2024a; Lightman et al., 2023). Most straightforwardly, Snell et al. (2023)
+proposed ILQL, which employed implicit Q-learning to train a Q-function network and V-function
+network. Then, during inference, ILQL uses learned value functions to perturb the log probabilities
+ of the initial policy towards utility-maximizing behavior. The success of direct preference learning
+also stimulates a line of works learning multi-step or multi-turn tasks with direct preference learn-
+ing. To estimate and utilize process values, Chen et al. (2024a); Lai et al. (2024); Xie et al. (2024)
+leveraged process reward signals or AI feedback to construct preference pairs for intermediate steps
+and then updated the model with original DPO. On the other hand, Xiong et al. (2024b); Shani
+et al. (2024) extended the vanilla DPO to accommodate the multi-turn structure. However, these
+approaches require pairwise data, which might not be available or easy to obtain on some specific
+ Occasions. Our work, while following the approach of direct preference learning, eliminates the need
+for pairwise data and can be boosted by process supervisions. After our work, Wang et al. (2024a),
+Liu et al. (2024) also released manualscripts introducing similar algorithms featured with step-wise
+ actor-critic framework and direct preference learning.
+3Preliminaries
+In this section, we introduce the foundational concepts and notations that underpin our proposed
+algorithm. We first review the basic framework of modeling language generation as a reinforcement
+learning task, followed by a KL-regularized reinforcement learning objective.
+Modeling Language Generation as Token-Level MDP  Reinforcement Learning (RL) is
+concerned with learning a policy that maximizes the cumulative reward for an agent interacting with
+an environment. In this work, we formalize language generation tasks as a Markov decision process
+(MDP). We denote prompt as c and a response to the prompt as y, which can each individually be
+broken down into a sequence of tokens, for example, c = (co,..- , &m), from a fixed discrete vocabu-
+lary A. We define the token-level MDP as a tuple M = (S, A, P, H,r, do,w). In the defined MDP, S
+is the space of the state consisting of all tokens generated so far, i.e., St = (co,.. ,m, V1, .- , Ut-1).
+The action space A is the fixed discrete vocabulary. The dynamics P are the deterministic tran-
+sition model between tokens, i.e., P(st+1lst,a) = 1 for St = (zo,...,Cm, y1,..., Ut-1), a = Ut and
+St+1 = (zo., .., &m, yo,..- , yt)1. The generation process will terminate once the terminal action w
+1For notational simplicity, we ignore the case that LLM can call an external tool. If the tool does not introduce
+randomness, the state transitions are also deterministic. Even if the state transitions are random, we can use samples
+to approximate the state transition probabilities.
+
+(usually end-of-sentence token) is taken or reaches the maximum horizon length H. The reward
+function r(s,a) provides scalar feedback for the agent's performance after taking action a in state
+s. In RLHF, the reward function is usually learned from human feedback over preferences or given
+by a series of rules depending on the specific tasks. The initial state distribution do is a distribution
+Over prompts c, where an initial state so is comprised of the tokens from c.
+KL-Regularized Reinforcement Learning Objective We follow previous works (Rafailov
+et al., 2024; Richemond et al., 2024) and consider the KL-regularized RL problem, of which the
+objective function J(π) is defined as follows:
+(r（sh,an）βlogπ(as)
+π(ah|sh) ]
+J(π) = Eπ,do
+(3.1)
+where H is the total number of decision steps, so is a prompt sampled from the dataset, r(sh, an)
+ is the token-level reward from the reward function, β is the coeffcient controlling the magnitude
+of KL-regularization and Tref is the initialisation policy. Our goal is to approximate the optimal
+KL-regularized policy π* given by:
+π* = argmax J(π).
+ In classic RLHF and most LLM-related tasks, the reward is sparse and is only applied at the
+terminal action w, i.e. the end-of-sentence token <eos>. However, our structure is fexible enough
+to incorporate both dense and sparse rewards from ruled-based reward models, turn-level reward
+models, process-supervised reward models (PRM), or just outcome-supervised reward models.
+We consider rewriting our objective function (3.1) under the framework of max-entropy rein-
+forcement learning. Specifically, we decompose the KL-regularization term KL(π(|sh)ITref(|sh))
+into cross-entropy and entropy, leading to the following max-entropy-RL objective:
+J(π) =Eπ,so~do
+∑ (F(Sh,ah) + βH(π(1sh)))
+where H(π(-|sh)) = -Ea~π log π(a|sh) denotes the entropy of the policy at state sh and the KL-
+regularized reward r is defined as r(s,α) = βlog Tref(a|s) + r(s, a). Such max-entropy RL problem
+enjoys a well-known closed-form solution (Haarnoja et al., 2018) as follows:
+(Q*(s,a) -V*(s)
+π*(a|s) = exp
+Or, Q*(s,a) = βlog π*(a|s) + V*(s),
+(3.2)
+B
+where Q* and V* are shorthands for the soft Q-function Q"* and soft V-function Vπ* induced by
+optimal policy π*. Here, the soft V-function of a policy π is defined as
+H
+(F(st，at)+BH(π(-1St)
+V"(sh) = Eπ
+Lt=h
+and the soft Q-function of a policy π is defined as
+Q"(sh,a) = r(sh,a) + Esh+1 [VT(sh+1)] 
+Equation (3.2) reveals that the optimal policy π*, soft Q-function Q*, and soft V-function V*
+are interdependent, which means that knowing any two of them allows us to compute the third
+one.
+5
+
+4Direct Q-function Optimization (DQO)
+4.1  The DQO objective
+We adopt the Soft Actor-Critic (SAC) learning framework to learn the state value function V and
+state-action value function Q. In SAC, the Q-function and V-function, which are parameterized
+by 0 and Φ respectively, are updated by minimizing the following squared Bellman residuals:
+Lv(Φ) = E(sn,anh,sh+1)~D[(V(sh) - Qe(Sh,ah) + βlog Te(an]sh)],
+(4.1)
+LQ(0) = E(sh,an,sh+1)~D[(Qe(Sh,ah) - F(Sh,ah) - V(sh+1)],
+(4.2)
+where D is the distribution of previously sampled states and actions and 0 is the parameter of
+Q-function (which is essentially the policy, or the LLM, in DQO). For simplicity of notations, we
+always set V&(sH+1) = 0 for all Φ and sH+1. Learning the parameters by optimizing over (4.1)
+and (4.2) requires three sets of parameters, the parameters for Q-function, V-function and the
+policy. Inspired by recent advancement in direct preference learning, we eliminate the requirement
+of Q-function parameter as follows. First, to eliminate the Qe(sh, ah) in (4.1), we consider the soft
+Bellman equation:
+Q"(sh,ah) = Th(sh,ah) + Vπ(sh+1),
+where under deterministic transition sh+1 = concat(sh, an). Consequently, we can rewrite (4.1) and
+obtain the loss for the value function V& in the following form without Qe:
+Lv(Φ)=E(sn,an,gh+1)~D[(V(sh)-F(sh,ah)- V(sh+1)+ βlogTe(an1sn)],(4.3)
+Now we come to the loss for Q-function (4.2). As shown in (3.2), the optimal policy m*, optimal
+Q-function Q*, and optimal value function V* are connected. Inspired by this, we parameterize
+the Q-value-network with the policy as follows
+Qe(sh,ah) = βlogTe(ah|sh) + V(sh),
+(4.4)
+where Te(·l) is the policy network, or the language model in the context of LLM reasoning. By
+plugging equation (4.4) into equation (4.2), we can rewrite the Q-function target as
+Lπ(0) =BE(snah,sn+1)~D[(V(sh)+ β1og πe(an|sh)-T(Sh,ah)- V(sSh+1)²],
+(4.5)
+Compared to the original objective (4.1) and (4.2), which use an independent model to pa-
+rameterize Q-value and learn the policy from the optimal Q-function Q*, with our objective (4.3)
+and (4.5), we directly infer the policy from the Q-function by parameterizing it with π. Therefore,
+we dub our algorithm as Direct Q-function optimization (DQO)
+Remark 4.1. The loss function (4.1) is minimized when V(sh) = E(sh,gh,sh+1)~D[Qe(sh,an) -
+βlog πe(an|sh)], which agrees with the definition V(sh) = Ea~π[Qe(sh,ah) - βlog πe(an|sh)] only
+when D is generated from the current policy 7. However, this does not hold when D is composed
+of pre-generated ofline data. Therefore, importance sampling is required to properly re-weight the
+offine data to mitigate this misalignment. We defer the detailed discussion to Section 4.3
+Remark 4.2. In our formulation of DQO, we consider generating a single token as an action. If
+we consider generating the whole utterance as a single action and setting the horizon length H = 1,
+then equation (4.3) and (4.5) degenerate to the loss used by DRO (Richemond et al., 2024). This
+means that DRO can be viewed as a special case of the learning framework of DQO.
+6
+
+4.2 Mitigating Bias with X-Return
+One-step temporal difference (TD) errors have high bias and perform poorly when the value func-
+tion is not well-initialized, resulting in inefficient learning. To address this, we incorporate X-
+return (Schulman et al., 2015) to improve the updates for Q-function and V-function. By definition,
+we know that V"(sh) is the sum of reward gained by next n actions and V"(sh+n), or formally,
+V"(sh) =ET~π [Vπ(Sh+n) +△,n(T)],
+where 7 is a trajectory and
+π(ah+|Sh+t)
+△h,n(T)=
+[r(sh+l,ah+t) -βlog 
+Tref(ah+lSh+t))
+=0
+Given a trajectory T = [so, ao,"": , SH,@aH, we use the empirical samples to estimate the n-step
+ return and define the empirical n-step return as:
+G(sh)= Va(sh+n)+ △An(T).
+It is worth noticing that G3(sh) is exactly the target in (4.3). Now we are able to define A-return,
+which is the weighted average of all n-step returns:
+(sh)， if入<1
+G,(Sh) =
+if入=1
+We replace the target for value updates in (4.3) from one-step return G
+where Φ and 0 is the copy of Φ and 0 but are not counted into the back-propagation gradients. Now
+we have the loss function for the value network as follows:
+Lv(b) =EsneD [(G6(8h)- V(sh)]
+(4.6)
+loss for Q-function (which is parameterized by Te) with X-return is:
+Lπ(0) = E(sn,an,sh+1)~D[(Vs(sh) + βlog πθ(ahn|sh) - T(sh,ah) - (
+G,可(Sh+1)²
+(Vb(sh)+βl0og mre(ahsh)
+πθ(an18h)
+=E(sh,@h,Sh+1)~D
+—r(Sh,ah)—G6(sh+1)
+(4.7)
+4.3  Reweighting Offine Data with Importance Sampling
+As we have mentioned in Remark 4.1, the optimization objective (4.1) and (4.2) agree with Bellman
+equation only when the dataset is online sampled from Tg. However, in the offline setting, the data
+is pre-collected from Tref, causing a distributional shift between the behavior policy Tref which
+generated the data, and the target policy To. In order to mitigate this mismatch, we employ
+importance sampling to reweight the offline data to match the distribution of trajectories generated
+by the current policy. It enables us to leverage ofline datasets in an online RL framework.
+7
+
+Let μ represent the behavior policy under which the ofline data D was generated and  be the
+current online policy. For any function of trajectory f, we have
+π(T|s1)
+E~π[f()] =E~D
+f{7]
+[μ(T|s1)
+where the probability of a trajectory T under μ and  are computed as follows:
+H
+H
+μ(T|s1) =
+μ(ah|Sh),
+π(7|S1)
+π(an|sh),
+h=1
+h=1
+when the transition P is deterministic. We truncate the importance sampling rate to avoid gradient
+explosion caused by extreme values and obtain the final ratio w(7) = min{π(7|s1) /μ(7|s1),e}. Now
+by setting μ = Tref and π = Te, and applying the importance ratio w() to the loss functions (4.6)
+ and (4.7), we obtain our final loss functions for ofline learning.
+Lv(Φ) =ED
+U(T)·(G
+(sh)—V(sh))²
+To(ah|Sh)
+Lπ(0) = E
+r(sh,ah)-G(sh+
+3log
+Tref(an|Sh)
+When computing the gradient of the loss, the importance sampling weight w(r) is not involved
+in the gradient computation.
+5
+Experiments
+In this section, we conduct extensive experiments to demonstrate the effectiveness of our proposed
+method. Moreover, we show that our method can be further augmented by utilizing process rewards.
+Table 2: Experiment results on Qwen2.5-QwQ model. We use bold for the best and underline for
+the second best. DQO significantly improves the base model's performance and the improvement
+surpass all the baselines.
+Dataset
+GSM8K
+MATH
+AIME24
+ Decoding
+Greedy
+ Sample
+Greedy|
+ Sample
+Qwen2.5-QwQ
+14.33
+76.57
+69.32±0.51
+58.56
+48.84±0.41
+Qwen2.5-QwQ+RS
+23.11
+82.03
+81.09±0.51
+66.07 ±0.56
+71.40
+Qwen2.5-QwQ+DPO
+17.44
+82.03
+71.95±0.15
+68.16
+53.12±0.37
+15.55
+78.62
+69.49±0.11
+Qwen2.5-QwQ+ KTO
+61.26
+49.68±0.68
+Qwen2.5-QwQ+DRO
+17.00
+79.91
+72.58±0.88
+66.92
+55.42±0.71
+Qwen2.5-QwQ + DQO
+25.33
+83.01
+81.95±0.66
+74.22
+67.34±0.25
+X
+
+Table 3: Experiment results for gemma-1.1-it-7B model. We use bold for the best performance
+and underline for the second best performance. DQO significantly improves the base model's
+performance. On GSM8K, DQO surpasses all other baselines by a significant margin. On MATH
+dataset, DQO achieves a comparable performance with DRO when doing greedy decoding and
+outperforms all the baseline when doing sampling at inference.
+ Dataset
+GSM8K
+MATH
+ Decoding
+Greedy|
+ Sample
+Greedy
+ Sample
+gemma-1.1-it-7B
+39.65
+37.89±1.02
+17.04
+16.14 ±0.21
+gemma-1.1-it-7B + SFT
+53.45
+46.14±1.07
+21.64
+18.84±0.47
+53.60
+53.17±0.94
+gemma-1.1-it-7B + RS
+21.74
+20.77 ±0.26
+gemma-1.1-it-7B + DPO
+63.46
+62.76±0.48
+23.18
+23.44±0.30
+gemma-1.1-it-7B + KTO
+50.49
+49.29±0.74
+18.56
+18.58±0.17
+ gemma-1.1-it-7B + DRO
+62.92
+63.00±0.92
+24.56
+24.10±0.37
+ gemma-1.1-it-7B + DQO
+64.51
+64.00±0.37
+24.90
+24.84±0.29
+Models and Dataset Constructions
+5.1
+We select Qwen2.5-Math-7B2 (Yang et al., 2024b) and gemma-1.1-it-7B3 (Gemma) (Team et al.,
+2024) as our base model.  To enhance the long chain-of-thought ability, we further fine-tune
+Qwen2.5-Math-7B with 4096 randomly sampled trajectories from a public SFT dataset QwQ-
+LongCoT-Verified-130K4, in which the responses were generated using QwQ-32B-Preview. Then
+we obtain the fine-tuned model denoted as Qwen2.5-QwQ. Leveraging Qwen2.5-QwQ's higher pro-
+ficiency, we train it on more challenging Olympiad-level problems from NuminaMATH (LI et al.
+2024) (Numnina), while Gemma is trained on GSM8K (Cobbe et al., 2021) and MATH (Hendrycks
+et al., 2021) to better align with its skill level and scope. For each base model and problem set, we
+rollout the base model and sample 20 responses for each problem in the training set and then label
+all these responses as positive and negative responses. These labeled responses are then utilized to
+construct our training set for each baselines and we refer the readers to Appendix A.1 for detailed
+procedure of the construction.
+5.2 Baselines and Evaluation
+We select SFT, reject sampling (RS), DPO, KTO and DRO as our baselines and implement our
+ method based on HybridFlow (Sheng et al., 2024). Please refer to Appendix A.2 for th training
+details of the baselines and our method.
+We employ three widely used dataset to evaluate the models, namely GSM8K (Cobbe et al.
+2021), MATH (Hendrycks et al., 2021) and AIME245, where AIME24 refers to American Invita-
+tional Mathematics Examination 2024. Since problems from AIME24 is much harder than those
+from GSM8K and MATH, we only applt AIME24 to Qwen2.5-QwQ-based models. We consider
+2https:/huggingface.co/Qwen/Qwen2.5-Math-7B
+3https://huggingface.co/google/gemma-1.1-7b-it 
+4 https:/huggingface.co/datasets/qingy2024/QwQ-LongCoT-Verified-130K
+5 https:/ /huggingface.co/datasets/di-zhang-fdu/AIME_1983_2024
+9
+
+two different decoding strategies for GSM8K and MATH, greedy decoding and sampling. We set
+the sampling parameters to the same as when we generated the training corpus. For each prompt
+in the dataset, we sample with 5 different seeds and report the mean and standard deviation of
+the performance. For AIME24, we follow the convention and sample 30 responses for each problem
+and report the average passing rate.
+5.3 Empirical Results and Case Studies
+Our main results are shown in Table 2 and Table 3 respectively for Qwen2.5-QwQ and Gemma.
+From Table 2, we see that all the methods improve the performance of the base models by a
+significant margin. Particularly, on GSM8K, DQO improves the performance from 76.57% to
+83.01% for greedy decoding and 69.32% to 81.95% for sampling. This improvement surpasses
+RS and other baselines by a margin of at least 0.98% for greedy decoding and 0.88% for greedy
+generation. On MATH and AIME24, we observe a much more significant performance improvement
+over the baselines. On MATH dataset, as for greedy decoding, DQO improves the performance
+from 58.56% to 74.22% and such improvement surpasses all other baselines by a margin of more
+than 2.82%. As for sampling, DQO also surpasses all other baselines by a margin of more than
+1.27% on MATH and 2.22% on AIME24. These results indicate the superior performance of DQO
+over all other baselines on Qwen2.5-QwQ model
+ In terms of Gemma results, we see that DQO also enjoys considerable advantages. As demon-
+strated in Table 3, we see that all considered methods result in significant improvement. Specifically,
+on GSM8K, DQO improves the base model's performance by a margin of 24.86% for greedy decod-
+ing and 26.11% for sampling. These results surpass the improvement obtained by DPO by margins
+of 1.05% as for greedy decoding and is comparable to the performance of DRO when sampling.
+The advantage is even more compared to other baseline methods. On the MATH dataset, we see
+that DQO also improves the model's performance by a prominent margin of 7.86% and 8.70%
+for greedy generation and sampling, respectively. This improvement slightly surpasses DRO and
+surpasses other baseline methods by a margin of at least 2.28% for greedy decoding and 2.56% for
+sampling. In summary, DQO results in promising improvement over the base models under all the
+scenarios and outperforms all our baseline methods.
+Case Study  In DQO, we formulate the LLM reasoning process as a Markov Decision Process
+rather than bandit and incorporate a trainable value function for each state to provide progress
+supervision. Here we provide a prompt-response pair from Gemma-generated GSM8K training
+set to demonstrate how learned V-value provide progress supervision. We extract the V-function
+value at each double-break-line and manually check the correctness of each line of the response.
+The results are presented in Table 4. The response makes a mistake at the beginning of the fifth
+segment (where $$x=y$$ is erroneous). Correspondingly, the trained value model predicts high V-
+values from the first segment to the fourth segment. After that, the predictions drop significantly,
+which indicates that the value model introduced in DQO can serve as an informative process
+supervision. We refer the readers to Appendix B.2 for additional cases.
+10
+
+Table 4: A case study of learned V-function. We select a prompt-response pair from the GSM8K
+training set and split the response into nine segments by double line breaks. We extract the V-
+function value at each line break. The model makes a mistake at the beginning of the fifth segment
+(where $$x=y$$ is erroneous). The model predicts high V-values from the first segment to the
+fourth segment. After that, the predictions drop significantly. The value trends preciously reflect
+the correctness of the reasoning and thus can serve as an informative process supervision.
+Text
+Process Value| Correctness
+Prompt
+ Jorge has an equal number of baseball cards as Matias, who has 6 fewer
+cards than Carlos. If Carlos has 20 baseball cards, what is the total
+number of baseball cards the three have?
+Please reason step by step, and produce a final answer following 4'#',
+like'#### O'.
+**Step 1:
+Identify the information provided**
+ Response
+0.6016
+ Jorge has an equal number of  baseball cards as
+Matias.
+- Matias has 6 fewer cards than Carlos.
+Carlos has 20 baseball cards.
+0.6719
+**Step 2: Translate the information into equations**
+0.7969
+Let x be the number of baseball cards Jorge and Matias
+each have.
+Let y be the number of baseball cards Carlos has.
+0.6680
+$$x = y$$ $$y = x + 6$$ $$y = 20$$
+0.1016
+X
+**Step 3: Substitute the equations to find x**
+0.0013
+X
+$$x = x + 6$$ $$0 = 6$$ This is a contradiction, so the
+given information is not consistent.
+0.4688
+X
+**Therefore, there is no solution to the problem as the
+given constraints are contradictory.**
+0.1768
+####O
+ 5.4 Ablation Studies
+In this section, we perform ablation studies to illustrate the role of two key aspects, X-return and
+importance sampling.
+入-return
+In order to demonstrate the impact of X-return, we vary the value of X and evaluate
+the training results on Gemma. Empirically, we find that the best performance is obtained at X = 1
+and quickly degenerates when decreasing 入. Therefore we pick X = 0.95 to make the comparison.
+The results are shown in Table 5. When switching X to 0.95, we observe that the performance
+on GSM8K decreases by a margin of more than 4.31% for greedy generation and almost 5% for
+sampling. The results on MATH demonstrate a similar pattern and the performances of X = 0.95
+dropped by a margin of 2.30% on both inference strategies. The results indicate that 入-return plays
+11
+
+Table 5: The impact of X-return on Gemma. When decreasing 入 from 1.0 to 0.95, we observe a
+significant performance dropping more than 4.31% on GSM8K and 2.30% on MATH.
+Dataset
+GSM8K
+MATH
+ Decoding
+Greedy
+Sample
+Greedy
+Sample
+入= 0.95
+60.20
+59.21
+22.60
+22.26
+入=1.0
+64.51
+64.00
+24.90
+24.84
+a crucial role in stabilizing the training process.
+Table 6: The impact of importance sampling on both Q-function loss and V-function loss, where
+we use Qw/ Is as shorthand for Q-function loss with importance sampling, Qw/o Is for Q-function
+loss without importance sampling and similarly for V-function loss. When training without an
+importance sampling ratio on Q-function loss, the performances degenerate significantly. When
+keeping the importance ratio only on Q-function loss, there is also a moderate performance loss on
+MATH.
+Dataset
+GSM8K
+MATH
+ Decoding
+Greedy|Sample
+Greedy|
+ Sample
+Vw/o IS
+58.68
+60.20
+21.96
+22.68
+Qw/o IS
+Vw/ IS
+56.03
+56.48
+20.82
+20.94
+Vw/o ISs
+63.53
+64.06
+22.28
+23.18
+Qw/ IS
+Vw/ IS
+64.51
+64.00
+24.90
+24.84
+Importance Sampling  To demonstrate the impact of the importance sampling ratio in DQO,
+we train DQO on Gemma without the importance sampling ratio for Q-function loss, V-function
+loss, or both. We present the results in Table 6. The results show that, without adding importance
+sampling, the performance will be significantly deteriorated. Specifically, on the GSM8K dataset,
+when importance sampling is not introduced to Q-function loss, the performance degenerates by a
+margin over 3.80%. Similarly, on the MATH dataset, we see that when we exclude the importance
+sampling ratio from Q-function loss, the performance decreases by a margin over 2.16%. When we
+keep the importance sampling ratio only on Q-function loss, the performance on GSM8K almost
+maintains, but we still see a moderate performance loss on MATH. These results show that the
+importance sampling ratio, on both Q-function and V-function loss, plays an important role in
+DQO training.
+5.5
+DQO with Process Score
+In this section, we show that when process scores are available, the performance of DQO can be
+further improved. We synthesize a process score for each response in the training set. For each
+response, we split it to segments and obtain a bunch of prefixes. We then generate 20 completions
+12
+
+for each prefix and examine the completion. We give a positive score to a prefix if there is at least
+one correct completion. Please refer to Appendix A.1 for more details.
+Table 7: Experiment results for DQO augemented by process scores. With process rewards, when
+using greedy decoding, the performance of DQO is further enhanced by 0.53% on GSM8K and
+0.32% on MATH. The performance when doing sampling also increase on GSM8K and maintains
+almost the same on MATH.
+Dataset
+GSM8K
+MATH
+ Decoding
+ Greedy | Sample Greedy |
+ Sample
+ Gemma
+39.65
+37.89±1.02
+17.04
+16.14±0.21
+DQO
+64.51
+64.00±0.3724.90
+24.84±0.29
+DQOw/ PS|
+65.04
+64.55±0.6625.22
+24.70±0.38
+We conduct the experiments on Gemma, and the results are summarized in Table 7. Equipped
+with our estimated process scores, we see a further improvement. Specifically, on GSM8K, using
+our process scores further increases the performance by 0.53% for greedy decoding and 0.55% for
+sampling. On MATH, process scores also boost the model's performance by a further 0.32% when
+doing greedy decoding and maintains almost the same to DQO without process reward for sampling.
+The results imply that DQO can be further enhanced by utilizing process scores.
+6Conclusion
+In this work, we propose DQO, an offline reinforcement learning algorithm for enhancing the lan-
+guage model's ability in multi-step reasoning. Compared to previous online methods like PPO,
+the offine nature of DQO bypasses the requirement of an extra reward model and online sampling
+during training. Previous ofline methods usually formulate the LLMs’ responding process as a
+bandit problem, which usually fails to capture the implicit long-horizon and multi-step nature of
+those tasks requiring a long chain of thought. In contrast, DQO frames the tasks as a Markov
+decision process and further employs a soft actor-critic framework to learn the V-function and the
+Q-function, which is directly parameterized by the language model. To verify the effectiveness of
+DQO, we conduct extensive experiments on math-problem-solving datasets, and empirical results
+show that DQO outperforms all our baselines
+AAdditional Experiment Details
+A.1 Dataset Construction and Evaluation
+Dataset Construction  In this section, we provide details about our training set construction.
+For each dataset, we sample 20 responses for every problem in it. For generation, we employ
+format guide on MATH and GSM8K to make the language models? generation follow some specific
+format and directly feed the problems in Numina and AIME24 to LLM. Please refer to Figure 1
+for the prompt templates we used. We then wrap the prompts with the default chat template
+13
+
+of the tokenizers. We set the sampling parameters to top-p=0.9, top-k=16, threshold=0.01
+and temerature=0.9. We then follow the evaluation process and score each generated response.
+The distribution of then amount of positive and negative responses of each problem are shown in
+Figure 2. We also count the length distribution of all responses and all correct responses, which
+are shown in Figure 3. We then construct our trainset with these annotated responses. For reject
+sampling, we collect all correct responses as the training target. For DPO, we first pair up all
+positive and negative responses and then randomly sample all possible pairs to make the size of the
+DPO training dataset approximately half of DQO, which means that the dataset contains a similar
+number of trajectories. The size of training datasets are summarized in Table 8.
+User: Natalia sold clips to 48 of her friends in April, and then she sold half as many clips in May. How many clips did Natalia sell
+altogether in April and May?
+Please reason step by step, and produce a final answer following 4 #, like #### 0.
+Assistant: Natalia sold 48/2 = <<48/2=24>>24 clips in May. Natalia sold 48+24 = <<48+24=72>>72 clips altogether in April and
+May.##72
+User: If $f(x) = \frac(3x-2) [x-2}$, what is the value of $f(-2) +f(-1)+f(0)$? Express your answer as a common fraction.
+Please reason step by step, and put your final answer within \boxed[}
+Assistant: $f(-2)+f(-1)+f(0)=\frac{3(-2)-2}{-2-2}+\frac{3(-1)-2}{-1-2}+\frac{3(0)-2}{0-2}=\frac[-8}{-4}+\frac{-5}{-3}+
+\frac{-2}{-2}=2+\frac[5}{3}+1=\boxed{\frac{14}{3}1$
+User: Let $x$ , $y$ and $z$ all exceed $1$ and let $w$ be a positive number such that $\log_xw=24$ , $\log-y w = 40$ and $
+\1og_ {xyz}w=12$ . Find $\log_zw$
+Assistant: To solve the problem, we need to find \(\log_z w\) given the following conditions .. The value of \(\log_z w\) is \
+(boxed160}1)
+Figure 1: Examples of prompting LLMs with math problems from different dataset. The problems,
+wrapping in the employed prompt template, from top to bottom, are from GSM8K, MATH and
+Numina respectively. Here texts in black is the prompt we feed to LLM and texts in light blue are
+sample answers.
+Process Score Construction  We consider using an empirical passing rate to estimate the
+quality of a given response prefix. Specifically, given a prompt string x, for each failed response y,
+we first split the response into several segments y[O : n], where n is the number of segments and we
+use y[O : i] to denote the concatenation of first i segments. Beginning from i = n - 1, we randomly
+sample 20 trajectories given prefix contat(c, y[0 : i]). If there is at least one correct completion, we
+assume that the reasoning process in y[O : i] is correct and all the process rewards for the previous
+step will be set to 1/n. We combine these process reward scores with the original rewards. We also
+refer the readers to Figure 4 for a visual illustration.
+14
+
+Ratio of Positive Respons
+(a) Gemma-MATH
+(b) Gemma-GSM8k
+(c) Qwen2.5-QwQ-Numina
+Figure 2: The distribution of positive and negative prompts in each training set. The x-axis is
+the proposition of positive responses over all responses given a specific problem and y-axis is the
+count of prompts. It can be seen that the generations of most prompts are highly unbalanced
+especially for Gemma-MATH and Qwen2.5-QwQ-Numina (negative responses dominates most of
+the problems). While hard to utilized by reject sampling and DPO, DQO can still make use of
+these responses.
+1400
+1000
+AResgonse engti
+800
+AResonse Length
+(a) Gemma-MATH
+(b) Gemma-GSM8k
+(c) Qwen2.5-QwQ-Numina
+Figure 3: The length distribution of all generated responses and positive responses. The x-axis is
+the length of responses (number of tokens) and y-axis is the number of responses. For Qwen2.5-
+QwQ, we only count all responses that have not been trimmed to the maximum sequence length
+of 4096 tokens. We observe that the responses generated by Qwen2.5-QwQ is significantly longer
+than those generated by Gemma.
+Evaluation
+For each problem in test set, we employ the same formatting instructions as con-
+structing the training set. We considered two decoding strategy, greedy decoding and sampling.
+When sampling, we set the sampling parameters to top-p=0.9, top-k=16, threshold=0.01 and
+temerature=0.7, and sample for 5 times to settle the randomness. We adopt the implementation of
+Qwen2.5-Math6 to score the responses. Specifically, in GSM8K dataset, we use regular expression
+to extract the prediction (which should appear after the pattern " ####") from the generated
+response. For MATH and AIME dataset, we first find the formatting "\boxed’ and then parse the
+IATEX expression after the formatting to obtain the prediction. We follow a similar procedure to
+obtain the ground-truth answers from the reference solutions. A prediction is considered correct
+only when the prediction and ground-truth answer are mathematically equivalent.
+ https:/ /github.com /QwenLM/Qwen2.5-Math/tree/main/evaluation
+15
+
+Table 8: The size of datasets for all of our baselines and DQO. We ensure that the size of DPO
+training set is at least half of the training set of the training set for DQO. This guarantees that the
+number of trajectories in DPO dataset is no less than the number of trajectories in the dataset of
+DQO for a fair comparison.
+Model
+Dataset
+Size of Trainset
+| SFT
+RS
+DPO
+KTO/DRO/DQO
+MATH
+7500
+7500
+94117
+96598
+150000
+Qwen2
+GSM8K
+7473
+7473
+94889
+87996
+149460
+MATH
+7500
+7500
+28295
+93314
+150000
+Gemma
+GSM8K
+7473
+7473
+46062
+79523
+149460
+Qwen2.5
+Numina
+8919
+44506
+121332
+178380
+Calculate
+First, ..
+Second, .
+Third, .
+Finally..
+Compute
+Step I,
+Step 2.
+Finally..
+Step 3,
++
+Step 2
+Finally
+×
+Figure 4: A visual demonstration of our process reward construction. We split all the responses
+to segments. For correct responses we assign all process reward to one. For negative responses, we
+start from each prefix and generate 20 samples. We then find the longest prefix where the best of
+20 samples is correct and assign all the process rewards before to 1.
+A.21
+Additional Training Details
+We conducted all our experiments on 8x NVIDIA A100 GPUs with approximately 80G memories.
+For Qwen2 and Gemma, on both MATH dataset and GSM8K dataset, it take approximately 1 hour
+for training with reject sampling, 4 hours for training with DPO and KTO, 6 hours for training
+with DRO and 8 hours for training with DQO. For Qwen2.5-QwQ, it takes approximately 1 hour
+for training with reject sampling, 8 hours for training with DPO and KTO, 10 hours for training
+with DRO and 12 hours for training with DQO.
+SFT and Reject Sampling
+ For SFT and reject sampling, we select the best learning rate from
+{2e-5, 1e-5, 5e-6, le-6} and the best epoch from {1,2,3}. For SFT, the final learning rate is set to
+2e-5 for Qwen and 5e-6 for Gemma. For reject sampling, the final learning rate is set to 2e-5 for
+Qwen2, 1e-6 for Gemma and 2e-5 for Qwen2.5-QwQ. We set global batch size of 8 and therefore
+global batch size to 64. We trained the model for 3 epoches for both SFT and reject sampling.
+16
+
+DPO and KTO  For DPO, we tried β from {0.1, 0.01} and learning rate from {5e-7, 1e-7,
+5e-8} and select the hyperparameter set that yields the best performance. Specifically, for Qwen2,
+Qwen2.5 and Gemma we set β to 0.1. The learning rate is set to 5e-8 on Gemma and le-7 on both
+Qwen2 and Qwen2.5-QwQ. We set the local batch size to 8 and therefore global batch size to 64.
+We train the model for 1 epoch. As recommended by the original paper of KTO, We adopt the
+same set of hyperparameters of DPO to train KTO.
+DRO and DQO  For both DRO and DQO, we try the KL regularization parameter β from
+{0.01, 0.03, 0.1, 0.3, 1}, learning rate for policy updating from [5e-7, 1e-7, 5e-8} and value updating
+from {5e-6, le-6}. We then select the set of parameters that yields the best results. The final
+parameter for both DRO and DQO is β = 0.03 and we set learning rate to 5e-7 for Qwen2,
+Qwen2.5-QwQ and 1e-7 for Gemma. We set the local batch size to 32 and therefore the global
+batch size to 256. We train the model for a maximum of 5 epoches and select the best checkpoints
+on the training curve for evaluation. The final DRO checkpoints is the checkpoint after the first
+training epoch. For Qwen2 and Gemma, we pick the checkpoint at the end of second epoch as the
+final checkpoint and pick the checkpoint after the first epoch for Qwen2.5-QwQ.
+B Additional Experiment Results
+B.1 Results on Qwen2-7B-Instruct
+We also conduct experiments on Qwen2-7B-Instruct? (Yang et al., 2024a) (Qwen2) and summarize
+our results in Table 9. The results show that all methods improve the performance of the base mod-
+els by a significant margin. Particularly, on GSM8K, DQO improves the performance from 72.77%
+to 87.95% for greedy generation and 60.77% to 85.13% for sampling. This improvement is compa-
+rable with DPO and surpasses DRO and other baselines by a margin of 0.70% for sampling and
+1.22% for greedy generation. On MATH, we also see a significant performance improvement from
+DQO. As for greedy decoding, the performance of DQO, while comparable with DPO and DRO,
+surpasses all other baselines by a margin of 1.64%. As for sampling, DQO reaches a performance of
+49.36%, which surpasses the performance of the best baseline method DPO by a margin of 1.12%.
+Moreover, DQO also improve the performance 0n AIME24 from 8.55% to 10.56% and surpasses
+all the baselines by a margin of more than 0.59%. These results indicate that DQO achieves a
+comparable performance of DPO and surpasses other baselines by a considerable margin. These
+results are consistent with the results from Qwen2.5-QwQ and Gemma, demonstrating a superior
+performance of DQO over other baselines.
+B.2Additional Case Studies
+In this section, we select some additional cases to provide a more comprehensive implication of how
+the value model introduced in DQO provides process supervisions. Due to space limit, we select
+prompts from GSM8K and MATH datasets, which include relatively simple examples, and all the
+responses are generated by Gemma base model. Please refer to Table 10 and Table 11 for details.
+We see that in both cases, the learned V-values reflect the correctness of each reasoning step in the
+17
+
+Table 9: Experiment results for Qwen2-7B-Instruct model. We use bold for the best and underline
+for the second best. DQO significantly improves the base model's performance. This improvement
+surpass all the baselines when doing greedy decoding. As for sampling, DQO is comparable to
+DPO and surpass all other baselines.
+Dataset
+GSM8K
+MATH
+AIME24
+ Decoding
+Greedy
+ Sample
+Greedy
+ Sample
+Qwen2-7B-Instruct
+76.19
+60.77±1.62
+53.74
+50.27±0.45
+8.55
+Qwen2-7B-Instruct + SFT
+85.06
+84.06±0.66
+54.98
+54.52±0.44
+9.66
++ RS
+84.15
+84.43±0.59
+57.50
+54.76±0.49
+Qwen2-7B-Instruct
+8.11
+Qwen2-7B-Instruct
++ DPO
+85.35
+85.67±1.01
+58.68
+54.98±0.41
+9.97
+86.35
+83.52±0.64
+Qwen2-7B-Instruct
++ KTO
+58.84
+55.05 ±0.19
+9.22
+86.73
+82.56±0.48
+58.50
+54.08±0.25
+Qwen2-7B-Instruct
++ DRO
+8.44
+Qwen2-7B-Instruct + DQO
+87.95
+85.13±0.47
+59.14
+56.23±0.32
+10.56
+response.
+References
+ACHIAM, J., ADLER, S., AGARWAL, S., AHMAD, L., AKKAYA, I., ALEMAN, F. L., ALMEIDA, D.
+ALTENsCHMIDT, J., ALTMAN, S., ANADKAT, S. ET AL. (2023). Gpt-4 technical report. arXiu
+preprint arXiv:2303.08774 .
+ALAWWAD, H. A.,ALHOTHALI, A.,NASEEM, U., ALKHATHLAN, A. and JAMAL, A.(2024).
+Enhancing textbook question answering task with large language models and retrieval augmented
+generation. arXiv preprint arXiv:2402.05128 .
+AZAR, M. G., GUO, Z. D., PIOT, B., MuNOs, R., RoWLAND, M., VALKO, M. and CALAN-
+DRIELLO, D. (2024). A general theoretical paradigm to understand learning from human prefer-
+ences. In International Conference on Artificial Intelligence and Statistics. PMLR.
+BAI, Y., JoNES, A., NDoUSSE, K., AsKELL, A., CHEN, A., DAsSARMA, N., DRAIN, D., FoRT,
+S., GANGULI, D., HENIGHAN, T. ET AL. (2022). Training a helpful and harmless assistant with
+reinforcement learning from human feedback. arXiv preprint arXiv:2204.05862
+BOWMAN, S. R.,HYUN, J., PEREZ, E., CHEN, E.,PETTIT, C.,HEINER, S., LUKOSIUTE, K.,
+AsKELL, A., JoNEs, A., CHEN, A. ET AL. (2022). Measuring progress on scalable oversight for
+large language models. arXiu preprint arXiu:2211.03540 .
+BRADLEY, R. A. and TERRY, M. E. (1952). Rank analysis of incomplete block designs: I. the
+method of paired comparisons. Biometrika 39 324-345.
+7https://huggingface.co/Qwen/Qwen2-7B-Instruct
+18
+
+Table 10: Another prompt-response pair from the MATH training set. The response makes a
+mistake at its third statement. Correspondingly the predicted value dropped to significantly after
+the mistake.
+Text
+Process Value|Correctness
+Prompt
+Find the minimum value of \frac{x^2 + 7}{\sqrt{x^2 + 3}} over all
+real numbers $x$ .
+Please reason step by step, and put your final answer within \boxed[.
+(2c2
++7
+√x2+3
+Response
+0.2474
+Let y= √x² + 3, so that x² +3 = y2
+0.1593
+2c2 + 7 y2 - 3+ 7
+0.0101
+Apply AM-GM inequality for y +
+11
+-0.0094
+2V7
+0.0689
+So the minimum value is 2v7.
+0.0981
+Minimum value = 2√7
+CHEN, G., LIAO, M., L1, C. and FAN, K. (2024a). Step-level value preference optimization for
+mathematical reasoning. arXiv preprint arXiv:2406.10858
+CHEN, X., LIN, M., SCHARLI, N. and ZHOU, D. (2024b). Teaching large language models to
+self-debug. In The Tuelfth International Conference on Learning Representations.
+CHOSHEN, L., FOX, L., A1ZENBUD, Z. and ABEND, O. (2020). On the weaknesses of reinforcement
+learning for neural machine translation. In International Conference on Learning Representations.
+CHRISTIANO, P. F., LEIKE, J., BROWN, T., MARTIC, M.,LEGG, S. and AMODEI, D. (2017).
+ Deep reinforcement learning from human preferences. Advances in neural information processing
+systems30.
+COBBE, K., KOSARAJU, V., BAVARIAN, M., CHEN, M., JUN, H., KAISER, L., PLAPPERT, M.,
+TwOREK, J., HILTON, J., NAKANO, R., HEssE, C. and SCHULMAN, J. (2021). Training verifiers
+to solve math word problems. arXiv preprint arXiu:2110.14168 .
+19
+
+Table 11: Another prompt-response pair from the GSM8K training set. The response gives the
+correct answer in this case and the predicted V-values gradually increase, which reflect the correct-
+ness of the reasoning.
+Text
+ Process Value| Correctness
+Prompt
+Tim gets 6 hours of sleep 2 days in a row. To make up for it he sleeps
+10 hours the next 2 days. How much sleep did he get?
+Please reason step by step, and produce a final answer following 4 '#',
+like*####O".
+**Step 1:
+Calculate the sleep Tim got in the first 2
+days.**
+Response
+0.5859
+6 hours/day * 2 days = 12 hours
+0.8672
+**Step 2: Calculate the sleep Tim got in the next 2
+days.**
+0.6797
+10 hours/day * 2 days = 20 hours
+0.8008
+**Step 3: Add the sleep from both sets of days.**
+0.7695
+12 hours + 20 hours = 32 hours
+1.0625
+####32
+DONG, H., XIONG, W., GOYAL, D., ZHANG, Y., CHOW, W., PAN, R., DIAO, S., ZHANG, J.,
+SHUM, K. and ZHANG, T. (2023). Raft: Reward ranked finetuning for generative foundation
+model alignment. arXiv preprint arXiv:2304.06767 .
+ETHAYARAJH, K., XU, W., MUENNIGHOFF, N., JURAFSKY, D. and KIELA, D. (2024). Kto:
+Model alignment as prospect theoretic optimization. arXiv preprint arXiv:2402.01306
+HAARNOJA, T., ZHOU, A., ABBEEL, P. and LEVINE, S. (2018). Soft actor-critic: Off-policy max-
+imum entropy deep reinforcement learning with a stochastic actor. In International conference
+on machine learning. PMLR.
+HAN, J.-E.， KoH, J.-S., SEO, H.-T., CHANG, D.-S. and SoHN, K.-A.(2024).I
+Psydial:
+ Personality-based synthetic dialogue generation using large language models. arXiv preprint
+arXiv:2404.00930.
+HENDRYCKS, D., BURNS, C., KADAVATH, S., ARORA, A., BASART, S., TANG, E., SONG, D.and
+STEINHARDT, J. (2021). Measuring mathematical problem solving with the math dataset. In
+Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks,
+vol. 1.
+JIMENEZ, C. E., YANG, J., WETTIG, A., YAO, S., PEI, K., PRESS, O. and NARASIMHAN, K
+(2023). Swe-bench: Can language models resolve real-world github issues?  arXiu preprint
+arXiv:2310.06770
+20
+
+KANG, J., L1, X. Z., CHEN, X., KAZEMI, A. and CHEN, B. (2024). Mindstar: Enhancing math
+reasoning in pre-trained 1lms at inference time. arXiv preprint arXiv:2405.16265 :
+LAI, X., TIAN, Z., CHEN, Y., YANG, S., PENG, X. and JIA, J. (2024). Step-dpo: Step-wise
+preference optimization for long-chain reasoning of llms. arXiv preprint arXiv:2406.18629 .
+LI, J., BEECHING, E., TUNSTALL, L., LIPKIN, B., SOLETSKYI, R., HUANG, S. C., RASUL, K.,
+YU, L., JIANG, A., SHEN, Z., QIN, Z., DONG, B., ZHOU, L., FLEUREAU, Y., LAMPLE, G. and
+PoLU, S. (2024). Numinamath. [https://huggingface.co/AI-M0/NuminaMath-CoT] (https:
+//github.com/project-numina/aimo-progress-prize/blob/main/report/numina_
+dataset.pdf).
+LIGHTMAN, H., KOSARAJU, V., BURDA, Y., EDWARDS, H., BAKER, B., LEE, T., LEIKE, J.,
+SCHULMAN, J., SUTSKEVER, I. and CoBBE, K. (2023). Let's verify step by step. arXiv preprint
+arXiv:2305.20050.
+LIU, J., WANG, C., LIU, C. Y., ZENG, L., YAN, R., SuN, Y., LIU, Y. and ZHOU, Y. (2024)
+Improving multi-step reasoning abilities of large language models with direct advantage policy
+optimization. arXiv preprint arXiv:2412.18279 .
+MIAO, N., TEH, Y. W. and RAINFORTH, T. (2024). Selfcheck: Using llms to zero-shot check their
+own step-by-step reasoning. In The Twelfth International Conference on Learning Representa-
+tions.
+MUNOS, R., VALKO, M., CALANDRIELLO, D., AZAR, M. G., ROWLAND, M., GUO, Z. D., TANG.
+Y., GEIST, M., MEsNARD, T., FIEGEL, C. ET AL. (2024). Nash learning from human feedback.
+In Forty-first International Conference on Machine Learning.
+OUYANG, L., WU, J., JIANG, X., ALMEIDA, D., WAINWRIGHT, C., MISHKIN, P., ZHANG, C.,
+AGARWAL, S., SLAMA, K., RAY, A. ET AL. (2022). Training language models to follow instruc-
+tions with human feedback. Advances in neural information processing systems 35 27730-27744.
+PARK, S., GHOSH, D., EYsENBACH, B. and LEVINE, S. (2024). Hiql: Ofline goal-conditioned rl
+with latent states as actions. Advances in Neural Information Processing Systems 36.
+RAFAILOV, R., SHARMA, A., MITCHELL, E., MANNING, C. D., ERMON, S. and FINN, C. (2024).
+Direct preference optimization: Your language model is secretly a reward model. Aduances in
+Neural Information Processing Systems 36.
+RICHEMOND, P. H., TANG, Y., GUO, D., CALANDRIELLO, D., AZAR, M. G., RAFAILOV,
+R., PIRES, B. A., TARASSOV, E., SPANGHER, L.， ELLSWORTH, W.ET AL.(2024)． Of-
+fine regularised reinforcement learning for large language models alignment. arXiv preprint
+arXiu:2405.19107 .
+RIEDMILLER, M., HAFNER, R., LAMPE, T., NEUNERT, M., DEGRAVE, J., VAN DE WIELE, T.,
+MNIH, V., HEEss, N. and SPRINGENBERG, J. T. (2018). Learning by playing solving sparse
+reward tasks from scratch. In Proceedings of the 35th International Conference on Machine
+Learning, vol. 80.
+21
+
+SAUNDERS, W., YEH, C., WU, J., BILLS, S., OUYANG, L., WARD, J. and LEIKE, J. (2022)
+Self-critiquing models for assisting human evaluators. CoRR .
+SCHULMAN, J., MoRITz, P., LEVINE, S., JoRDAN, M. and ABBEEL, P. (2015). High-dimensional
+continuous control using generalized advantage estimation. arXiv preprint arXiv:1506.02438 .
+SCHULMAN, J., WoLSKI, F., DHARIWAL, P., RADFORD, A. and KLIMOV, O. (2017). Proximal
+policy optimization algorithms. arXiv preprint arXiu:1707.06347 .
+SHANI, L., ROSENBERG, A., CASSEL, A., LANG, O., CALANDRIELLO, D., ZIPORI, A., NOGA, H.,
+KELLER, O., PIOT, B., SzPEKTOR, I. ET AL. (2024). Multi-turn reinforcement learning from
+preference human feedback. arXiv preprint arXiv:2405.14655 .
+SHAO, Z., WANG, P., ZHU, Q., Xu, R., SoNG, J., ZHANG, M., LI, Y., Wu, Y. and GuO, D.
+(2024). Deepseekmath: Pushing the limits of mathematical reasoning in open language models.
+arXiv preprint arXiv:2402.03300 .
+SHENG, G., ZHANG, C., YE, Z., Wu, X., ZHANG, W., ZHANG, R., PENG, Y., LIN, H. and WU,
+C. (2024). Hybridflow: A fexible and effcient rlhf framework. arXiv preprint arXiv:2409.19256
+SNELL, C. V., KosTRIKOV, I., Su, Y., YANG, S. and LEVINE, S. (2023). Offine rl for natural
+language generation with implicit language q learning. In The Eleventh International Conference
+on Learning Representations.
+TEAM, G., ANIL, R., BORGEAUD, S., Wu, Y., ALAYRAC, J.-B., Yu, J., SORICUT, R., SCHALK-
+WYK, J., DA1, A. M., HAUTH, A. ET AL. (2023). Gemini: a family of highly capable multimodal
+models. arXiv preprint arXiv:2312.11805 .
+TEAM, G., MESNARD, T., HARDIN, C., DADASHI, R., BHUPATIRAJU, S., PATHAK, S., SIFRE, L.,
+RIVIERE, M., KALE, M. S., LoVE, J. ET AL. (2024). Gemma: Open models based on gemini
+research and technology. arXiv preprint arXiv:2403.08295 .
+TORNE, M., BALSELLS, M., WANG, Z., DESAI, S., CHEN, T., AGRAWAL, P. and GUPTA, A.
+(2023). Breadcrumbs to the goal: goal-conditioned exploration from human-in-the-loop feedback.
+In Proceedings of the 37th International Conference on Neural Information Processing Systems.
+TOUVRON, H., MARTIN, L., STONE, K., ALBERT, P., ALMAHAIRI, A., BABAEI, Y., BASHLYKOV,
+N., BATRA, S., BHARGAVA, P., BHOSALE, S. ET AL. (2023). Llama 2: Open foundation and
+fine-tuned chat models. arXiv preprint arXiv:2307.09288 .
+TUNSTALL, L., BEECHING, E., LAMBERT, N., RAJANI, N., RASUL, K., BELKADA, Y., HUANG,
+S., VON WERRA, L., FoURRIER, C., HABIB, N. ET AL. (2023). Zephyr: Direct distillation of
+lm alignment. arXiv preprint arXiv:2310.16944 .
+WANG, H., HAO, S., DoNG, H., ZHANG, S., BAO, Y., YANG, Z. and WU, Y. (2024a). Offine
+reinforcement learning for 1lm multi-step reasoning. arXiv preprint arXiv:2412.16145 .
+WANG, X., LI, B., SONG, Y., XU, F. F., TANG, X., ZHUGE, M., PAN, J., SONG, Y., LI, B.,
+SINGH, J. ET AL. (2024b). Opendevin: An open platforrm for ai software developers as generalist
+agents. arXiv preprint arXiv:2407.16741 .
+22
+
+WILCOX, A., BALAKRISHNA, A., DEDIEU, J., BENSLIMANE, W., BROWN, D. and GOLDBERG, K.
+(2022). Monte carlo augmented actor-critic for sparse reward deep reinforcement learning from
+suboptimal demonstrations. Advances in neural information processing systems 35 2254-2267.
+WIRTH, C., AKROUR, R., NEUMANN, G., FURNKRANZ, J. ET AL. (2017). A survey of preference
+based reinforcement learning methods. Journal of Machine Learning Research 18 1-46.
+Wu, Y., SUN, Z., YUAN, H., J1, K., YANG, Y. and GU, Q. (2024). Self-play preference optimiza-
+tion for language model alignment. arXiv preprint arXiv:2405.00675 .
+XIE, Y., GOYAL, A., ZHENG, W., KAN, M.-Y., LILLICRAP, T. P., KAWAGUCHI, K. and SHIEH,
+M. (2024). Monte carlo tree search boosts reasoning via iterative preference learning. arXiv
+preprint arXiv:2405.00451 .
+XIONG, W., DONG, H., YE, C., WANG, Z., ZHONG, H., JI, H., JIANG, N. and ZHANG, T.
+(2024a). Iterative preference learning from human feedback: Bridging theory and practice for
+rlhf under kl-constraint. In Forty-first International Conference on Machine Learning.
+XIONG, W., SHI, C., SHEN, J., ROSENBERG, A., QIN, Z., CALANDRIELLO, D., KHALMAN, M.,
+JOsHI, R., P1OT, B., SALEH, M. ET AL. (2024b). Building math agents with multi-turn iterative
+preference learning. arXiv preprint arXiv:2409.02392 .
+YANG, A., YANG, B., HUI, B., ZHENG, B., YU, B., ZHOU, C., LI, C., LI, C., LIU, D., HUANG,
+F. ET AL. (2024a). Qwen2 technical report. arXiv preprint arXiu:2407.10671 .
+YANG, A., ZHANG, B., HUI, B., GAO, B., YU, B., LI, C., LIU, D., TU, J., ZHOU, J., LIN,
+J. ET AL. (2024b). Qwen2. 5-math technical report: Toward mathematical expert model via
+self-improvement. arXiv preprint arXiv:2409.12122 .
+YU, L., JIANG, W., SHI, H., JINCHENG, Y., LIU, Z., ZHANG, Y., KWOK, J., LI, Z., WELLER, A.
+and LIU, W. (2024). Metamath: Bootstrap your own mathematical questions for large language
+models. In The Twelfth International Conference on Learning Representations.
+ZHANG, D., ZHOUBIAN, S., YUE, Y., DONG, Y. and TANG, J. (2024a). Rest-mcts*: Llm self-
+training via process reward guided tree search. arXiv preprint arXiv:2406.03816 .
+ZHANG, Y., YU, D., PENG, B., SoNG, L., TIAN, Y., HUO, M., JIANG, N., MI, H. and YU, D
+(2024b). Iterative nash policy optimization: Aligning llms with general preferences via no-regret
+learning. arXiv preprint arXiu:2407.00617 .
+ZHAO, Y., JosHI, R., LIU, T., KHALMAN, M., SALEH, M. and LIU, P. J. (2023). Slic-hf: Sequence
+likelihood calibration with human feedback. arXiu preprint arXiv:2305.10425 .
+23

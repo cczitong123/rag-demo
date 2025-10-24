@@ -1,0 +1,52 @@
+Table 31: Prompt details for Sheet (Part 3/4).
+ Name: update_note(position, content)
+ Description: Update a note in a certain cell
+Parameters:
+- position (Type: string): cell position in A1 annotation.
+- content (Type: string): The text note to insert.
+Returns:
+- result (Type: string): The updated note or an error message.
+Name: get_all_values()
+ Description: Display all cell values in current sheet
+Returns:
+- result (Type: array[array[Any]l]): Return all cell values or an error message.
+ Name: get_range_values(start _position, end_position)
+ Description: Returns a list of cell data from a specified range.
+Parameters:
+- start _position (Type: string): Starting cell position in A1 annotation.
+- end_position (Type: string): Ending cell position in A1 annotation.
+Returns:
+- result (Type: array [array[Anyl]): List of cell data from the specified range or an error message.
+Name: get_cell_ value(position)
+Description: Get the value of a specific cell
+Parameters:
+- position (Type: string): Cell position in A1 annotation.
+Returns:
+- result : Cell value or an error message.
+Name: get_value_by_formula(start_position, end_position, position_list, operator)
+Description: Calculate a value applying formulas on specified cells. Note: Either specify
+ position_list or start_position and end_position.
+Parameters:
+- start_position (Type: string): The starting position of the range. Default: *B1'.
+- end_position (Type: string): The ending position of the range. Default: *D2'.
+- position_list (Type: array[string]): A list of cell positions in A1 notation.
+- operator (Type: string): The operator to be applied on selected cells. Choose one from ['SUM',
+'AVERAGE', '‘COUNT', 'MAX', ‘MIN', “MINUS', ‘PRODUCT'].
+Returns:
+- result (Type: string): Calculated result or an error message.
+Name: filter_cells(query, in_row, in_column)
+Description: Find all cells matching the query, return all cells′ position.
+Parameters:
+- query (Type: ['string', 're.RegexObject']): A string to match or compiled regular expression.
+- in_row (Type: ['integer', *None']): Row number to scope the search. Default is all rows
+- in_column (Type: ['integer', “None'J): Column number to scope the search. Default is all
+columns
+Returns:
+- result (Type: array[string]): List of cell addresses that match the query or an error message.
+Name: get_note(position)
+Description: Get the note at the certain cell, or return empty string if the cell does not have a note.
+Parameters:
+- position (Type: string): Cell position in A1 annotation.
+Returns:
+- result (Type: string): Note content or an error message.
+44

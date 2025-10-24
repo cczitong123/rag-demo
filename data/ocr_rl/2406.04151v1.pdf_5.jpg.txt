@@ -1,0 +1,60 @@
+Algorithm 1: AGENTEvOL
+Input: Initialized policy LLM-based agent Te, environment set &, trajectory subset Dg, full
+instruction set Q, reward function r.
+Procedure Behavioral cloning:
+Maximize objective JBc(0) = E(e,u,T)
+g Te(T|e, u)to get Tobase ;
+Procedure Evolution :
+Tg1 ← Tθbase*
+for iteration m = 1 to M do
+// Perform Exploration Step
+Dm =Uee Dm, where Dm = {(e, u,Ti) |ui ~ Qe,Ti ~ Tom (Tle,ui)} ;
+Compute reward for Dm with r;
+Dm ← Dm UDs;
+I/ Perform Learning Step
+Maximize objective JEvot(0) = E(e,u,T)~Dm [r(e, u, T) log Te(T|e, u)] to get Tom+1;
+end
+However, the above optimization process is difficult to proceed directly due to the fact that LLM-
+based agents require token-wise feedback to perform gradient updates. In this paper, we alternatively
+construct the variational lower bound of Eq.5 by introducing an estimation function q on the optimal
+ policy. With Jensen's inequality, we soon have:
+πe(T)p(O = 1|T)dT = log Ea(T)[
+To(T)
+To(T)
+p(O = 1|π)] ≥ Eq[log -
+p(O = 1|)]
+og
+q(T)
+q(T)
+(6)
+= Eq[log p(O = 1|π)] - KL[q(T)llπe(T)] = J(q, πo),
+where Tg is the trajectory distribution induced by the agent, and q(7) is a variational distribution
+Due to the monotonicity of the logarithmic function, by maximizing the lower bound J(g, Te), we
+can obtain a policy with an expected return higher than before. Generally, our framework can be
+divided into two steps of loop iteration. The former step of J(q, Te) can be explained as estimating
+the optimal policy distribution on the sampled trajectories by maximizing the expected reward over
+the state space. The later step relates to updating the current agent's parameters 0 towards the optimal
+policy q, thus completing the optimization of one single iteration. In analogy to SGD [48], the
+estimation process introduces noise to the policy optimization due to the presence of unseen decision
+ trajectories. This error gradually decreases as the algorithm proceeds and converges to zero when the
+current agent becomes optimal [43].
+In the AGENTEvOL algorithm, we refer to the two steps as Exploration step and Learning step.
+Specifically, with current agent parameters or and the variational distribution qm [47], at explo-
+ ration step, the estimation of optimal policy q is updated by maximizing the expected reward:
+qm+1 = arg maxg J(q, Tom ). As maxg J(q, Tom) = ming[KL(q(T)llp(O = 1/T)πgm (T))], we
+have gm+1 α p(O = 1|)Tgm(T). This step is equivalent to evaluating the likelihood that the
+samples generated from the current agent's policy achieve best rewards, and observe the returns of
+q by empirically estimating on a pre-constructed training set. And at learning step, we optimizes
+J(qm+1 , πe) by updating 0. This process is similar to learning a new distribution sampled from the
+optimal policy on the original training data. Since the first term of J(qm +1 , Te) relates only to q as
+well as 7, the training objective is equivalent to measuring the KL divergence between the estimated
+ policy qm+1() and the current policy Te( ) over all training samples. We finally derive:
+gm+1 := arg min KL[gm+1(T)l/πa(T)] 
+= arg min ∑ -qm+1(T) log Te(T).
+(7)
+This involves optimizing a weighted negative log-likelihood function based on qm+1, which adjusts 
+the agent policy to increase the likelihood of generating higher-reward trajectories, thereby improving
+the agent's performance.
+ Practical evolution for LLM-based agent. In our LLM-based agent scenario, the trajectory is
+conditioned on the environment e and instruction u. Considering our non-negative reward function
+6

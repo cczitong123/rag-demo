@@ -1,0 +1,59 @@
+ Table 4: Average time spent per each training step for different methods and models measured for
+MATH dataset
+Method
+Model
+Hardware
+Average Training Step Time (s)
+PPO
+RhoMath 1.1B
+4 x Nvidia A100 80GB
+80
+VinePPO
+RhoMath 1.1B
+4 x Nvidia A100 80GB
+380
+PPO
+DeepSeekMath 7B
+8 x Nvidia H100 80GB
+312
+VinePPO
+DeepSeekMath 7B
+8 × Nvidia H100 80GB
+583
+C.8 COMPUTE
+ All experiments were conducted using multi-GPU training to efficiently handle the computational
+demands of large-scale models. For the RhoMath 1.1B model, we utilized a node with 4 x Nvidia
+A100 80GB GPUs to train both PPO and VinePPO. For the larger DeepSeekMath 7B model, we
+employed a more powerful setup, using a node with 8 × Nvidia H100 80GB GPUs. Addition-
+ally, for training DeepSeekMath 7B models with the RestEM approach, we used a node with 4 X
+Nvidia A100 80GB GPUs. The average training step time for each method on the MATH dataset is
+presented in Table 4.
+C.9S0FTWARE STACK
+ Both PPO and VinePPO require a robust and effcient implementation. For model implementation,
+we utilize the Huggingface library. Training is carried out using the DeepSpeed distributed training
+library, which offers efficient multi-GPU support. Specifically, we employ DeepSpeed ZeRO stage 0
+(vanilla data parallelism) for RhoMath 1.1B and ZeRO stage 2 (shared optimizer states and gradients
+across GPUs) for DeepSeekMath 7B . For trajectory sampling during RL training, we rely on the
+vLLM library (Kwon et al., 2023), which provides optimized inference for LLMs. Additionally,
+VinePPO leverages vLLM to generate Monte Carlo samples for value estimation. This software
+stack ensures that our experiments are both efficient and reproducible. For instance, during VinePPO
+training, we achieve an inference speed of up to 30K tokens per second using 8 × Nvidia H100 GPUs
+with the DeepSeekMath 7B model.
+C.10REPRODUCIBILITY
+ In this study, all experiments were conducted using open-source libraries, publicly available datasets,
+and open-weight LLMs. To ensure full reproducibility, we will release both Singularity and Docker
+containers, equipped with all dependencies and libraries, enabling our experiments to be run on
+any machine equipped with NVIDIA GPUs, now or in the future. Additionally, we will make our
+codebase publicly available on GitHub at https : / /github . Com/McGill-NLP /VinePPO.
+DFULL RESULTS
+D.1TRAINING PLOTS
+In this section, we present additional training plots for both PPO and VinePPO on the GSM8K
+ dataset, as shown in Figure D.5. Figure D.6 further illustrates the trade-off between accuracy and
+KL divergence, while Figure D.7 highlights the computational efficiency of the models*.
+We observe consistent patterns with the results reported in Section 6. Although the performance
+gap for the DeepSeekMath 7B model is narrower on GSM8K, VinePPO still higher accuracy with
+significantly lower KL divergence and faster per-iteration time (this happens because responses to
+GSM8K problems are typically shorter, making MC estimation quite fast).
+*For GSM8K runs of RhoMath 1.1B , different hardware was used, making direct comparison of wall-clock
+time not feasible.
+23

@@ -1,0 +1,110 @@
+Φ-Decoding: Adaptive Foresight Sampling for Balanced Inference-Time
+Exploration and Exploitation
+Fangzhi Xu²,1*I
+Hang Yan2*
+Chang Ma3
+Haiteng Zhao4
+Jun Liu²
+Qika Lin5t
+Zhiyong Wult
+'Shanghai AI Lab
+2Xi'an Jiaotong University
+ 3The University of Hong Kong
+4Peking University
+ 5National University of Singapore
+{fangzhixu98,whucs2013wzy}@gmail.com hangyan666@outlook. com
+cma@cs.hku.hk
+zhaohaiteng@pku.edu.cn
+liukeen@xjtu.edu.cn 
+ linqika@nus.edu.sg
+Abstract
+(a) Auto-Regressive
+5
+ Efficiency
+2
+ Inference-time optimization scales computa-
+0
+tion to derive deliberate reasoning steps for
+ Performance
+2
+effective performance. While previous search-
+Preceding Steps
+ Global Optima
+based strategies address the short-sightedness
+of auto-regressive generation, the vast search
+(b) Search-Based
+space leads to excessive exploration and in-
+× Efficiency
+7
+sufficient exploitation. To strike an efficient
+balance to derive the optimal step, we frame
+Performance
+the decoding strategy as foresight sampling,
+ Global Optima
+leveraging simulated future steps to obtain glob-
+ally optimal step estimation. Built on it, we
+ propose a novel decoding strategy, named Φ-
+(c) Foresight Sampling
+Decoding. To provide a precise and expressive
+√Efficiency
+ estimation of step value, p-Decoding approxi-
+√Performance
+mates two distributions via foresight and clus-
+ Global Optima
+tering. Sampling from the joint distribution,
+ Simulated Steps
+V
+the optimal steps can be selected for exploita-
+8
+8
+tion. To support adaptive computation alloca-
+Figure 1: Comparisons of different decoding paradigms.
+2
+tion, we propose in-width and in-depth prun-
+(a) is auto-regressive decoding, which has high effi-
+3
+ing strategies, featuring a light-weight solution
+ciency but lacks global awareness. (b) represents search-
+to achieve inference efficiency. Extensive ex-
+based methods, which requires huge search space with
+3
+periments across seven benchmarks show Φ
+extensive time cost. (c) is the foresight sampling strat-
+0
+Decoding outperforms strong baselines in both
+egy. It leverages the simulated future steps to estimate
+5
+performance and efficiency. Additional analy-
+the step value, which can strike a balanced inference-
+2
+ sis demonstrates its generalization across vari-
+time exploration and exploitation.
+ous LLMs and scalability across a wide range
+!XI!
+of computing budgets.
+large-scale post-training on well-curated datasets.
+1Introduction
+ Nevertheless, the cost associated with the post-
+Large language models (LLMs) (Achiam et al.,
+training procedure hinders its reproducibility. This
+ 2023; Team et al., 2023) present remarkable per-
+naturally motivates us to explore the inference-time
+formances in solving reasoning-intensive tasks
+strategy for optimizing the LLM reasoning chains.
+through step-by-step thoughts (Wei et al., 2022).
+ Inference-time optimization involves employing
+Recent advancements (Team, 2024; Guo et al.,
+ more reasoning tokens that encode thinking steps
+ 2025) have significantly boosted LLM reasoning by
+to perform effective reasoning. However, the natu-
+*means equal contribution. Work done during Fangzhi's
+ral shortsightedness of auto-regressive generation,
+internship at Shanghai AI Lab.
+which predicts the next step only with preceding
+Idenotes corresponding author.
+steps, makes most inference algorithms unable to
+The code will be released at https://github.com/
+achieve global optima (Ma et al., 2024) (Fig. 1(a)).
+ xufangzhi/phi-Decoding, and the open-source PyPI pack-
+age is coming soon.
+Most previous work solves this by deliberately opti-

@@ -1,0 +1,143 @@
+Language Models can Self-Improve at State-Value Estimation for Better Search
+2022a) which consists of interactive web tasks involving
+Table I. Comparison of methods for the Web Shop task. For each
+searching for and purchasing an item that matches a short
+method, the models and inference configuration are listed along
+natural language specification. This benchmark is an ideal
+with the usage of human demonstrations, ground truth rewards,
+test bed to demonstrate the ability of our approach as, unlike
+environmental observations, and fine-tuning marked with / (used)
+other benchmarks (Zhou et al., 2023; Koh et al., 2024a),
+ and x (unused). In the Reward and Demo Free setting, only
+environment observations are accessible.
+ground truth reward is provided for all tasks allowing a
+direct comparison between existing search and RL-based
+Inference
+Human
+GT
+Env.
+methods that use these rewards and self-taught lookahead
+Method
+Config
+Demo.
+ Reward Obs.
+FT
+which does not. Furthermore, Web Shop also has a separate
+Reflexion (Shinn et al., 2024)|
+training set enabling the demonstration of self-improvement
+×
+√
+√
+LATS (Zhou et al., 2024)
+MCTS
+√
+1
+ generalization and provides a textual representation of web-
++
+IL (Yao et al., 2022a)
+pass@3
+√
+X
+ pages that we leverage (see Appendix B.1 for an example).
+IL+RL (Yao et al., 2022a)
+pass @3
+√
+√
+√
+MCTS + DPO
+MCTS
+×
+√
+1
+(Putta et al., 2024)
+Self-taught lookahead for web tasks. Following the em-
+Greedy Baseline
+Greedy (pass@3)
+×
+X
+pirical advantages on agent tasks identified by Yu et al.
+MCTS Baseline
+MCTS (pass@3)
+X
+X
+V
+X
+(2024), we generate training data with MCTS by perform-
+STL (Ours)
+Greedy (pass @3)
++
+X
+ing a step of lookahead at each step during rollout. Note
+Expert ( Yao et al., 2022a)
+√
+×
+√
+that we use the LLM value model value outputs as a
+ proxy reward to guide UCT (Upper Confidence bounds
+applied to Trees) (Kocsis & Szepesvari, 2006) selection
+ standard supervised fine-tuning negative log-likelihood loss
+like Yu et al. (2024), instead of ground truth reward (Zhou
+for the generation of both the action-outcome rationale and
+et al., 2024). We perform self-taught lookahead with a
+the lookahead value (oslys) of the state. We train the value
+gpt-3 . 5-turbo (Brown et al., 2020) policy to be con-
+model to generate the rationale before estimating the value.
+sistent with previous work (Zhou et al., 2024; Shinn et al.
+Automatically constructed text or formatting as seen in Fig-
+ 2024) as well as a gpt -4o (OpenAI, 2024) policy and fine-
+ ure 1 are applied for easier learning.
+tune a 1lama-3 . 1-8b-instruct (Dubey et al., 2024)
+value function. STL is performed by rolling out 50 tasks
+3.3. Search after Self-Taught Lookahead
+from the WebShop training set resulting in close to 1500
+A value model resulting from iteration k of self-taught
+ training examples, which we find is sufficient for significant
+lookahead (VΦ+1) can directly replace a value model in
+performance improvement. Additionally, while we perform
+any search algorithm: 84.2 and $4.1 demonstrates usage in
+data generation during self-taught lookahead with MCTS,
+BFS and Greedy search, respectively. As shown in Figure 1
+we evaluate the agent using the trained value models with
+(bottom), VΦr+1 simulates a step of lookahead for the state
+ greedy search, where the next action is greedily chosen
+Sn i.e. for (rsnlz, Usnlα) ~ Vpk+1 (x, So,*..
+,8n),
+based on the value of the policy's proposed actions i.e. at
+each state s, we pick action @:
+Tsnlx= an+1l/8n+1l/ sn+1l2
+(6)
+where an+1lln+1 is a simulated step of lookahead and
+a←1
+max
+Val( V(x, s0, '
+(7)
+，8
+T'sn+1lx is the value rationale of the simulated successor.
+As we will show in §5, greedy search enables a significant
+4. Experiments
+improvement in efficiency compared to prior methods.
+We benchmark the self-taught lookahead self-improvement
+Finally, we find that a single iteration of self-taught looka-
+ approach on applied web agent tasks and traditional math
+head is sufficient to see significant improvement over using
+reasoning tasks2.
+a base LLM-initialized value model and that multiple iter-
+ ations do not yield additional performance improvements
+4.1. Web Tasks
+due to difficulties in simulating more than one step ahead
+given the complexity of the environment (in §4.2 we show
+As mentioned in §1, it is particularly challenging and expen-
+that this multi-step simulation is possible for simpler tasks).
+ sive to gather ground truth web task completion data (Zhang
+See Appendix B for further details about data generation,
+et al., 2024a) motivating self-improvement techniques like
+ training, and further discussion about multiple iterations.
+ self-taught lookahead. To benchmark our self-taught looka-
+head method on web tasks, we utilize WebShop (Yao et al.,.
+Baselines.
+ Table 1 presents a comparison of the set-
+2Our code is available at https://github.com/ethanm88/self-
+tings of the evaluated methods. We include baselines
+taught-lookahead.
+that use ground truth reward and a combination of
+4

@@ -1,0 +1,59 @@
+Preprint. Under review.
+Goal conditioned win-rate
+Unconditional win-rate
+diN
+dIN
+L
+20
+40
+60
+80
+100
+0
+20
+40
+60
+80
+100
+ Figure 3: Our evaluation of story generation demonstrates greatly improved performance
+when goal-conditioned, without hurting the performance of unconditional generation.
+emerging at inference, where errors compound (the so-called snowballing failure). Much of
+the prior work (Arora et al., 2022; Ross et al., 2011) has focused primarily on the inference-
+time errors. In contrast, during training, the maximum likelihood estimation (MLE) objective
+treats all tokens equally. However, Bigelow et al. (2024) provides empirical evidence that
+tokens contribute unequally to the overall performance, suggesting that some tokens are
+ inherently more critical than others. Relatediy, Lin et al. (2024) propose leveraging a stronger 
+ model to identify and prioritize these important tokens for more efficient pretraining.
+Architectural changes. Du et al. (2023) proposes architectural modifications to improve
+planning. Qi et al. (2020) predict multiple n-grams rather than a single token at a time.
+Similarly, Gloeckle et al. (2024); Deepseek et al. (2024) incorporate these insights and have
+empirically validated the approach at scale. Hu et al. (2025) introduce an additional encoder
+ that learns representations for both the next and previous states simultaneously.
+Controllable generation. Our work is also related to the literature of controllable generation,
+where the models are conditioned to follow high-level goals or guidelines provided through
+explicit instructions or auxiliary inputs. Prominent methods include Keskar et al. (2019);
+Dathathri et al. (2019); Krause et al. (2020). More recent models can be controlled via
+ prompting (Brown et al, 2020; Wei et al.,2022). In comparison, TRELAWNEY does not require
+a curated dataset or additional classifiers and achieves fine-grained temporal control.
+Non-causal sequence modeling. offers an alternative to the traditional autoregressive, left-
+to-right generation constraint by allowing the model to use both past and future context (Gu
+et al., 2017; Gong et al., 2022; Nolte et al., 2024). Bavarian et al. (2022) propose a "fill in the
+middle" strategy which changes the data ordering, while T5 (Raffel et al., 2020) incorporates
+span corruption, 0-GPT (Pannatier et al., 2024) uses on-the-fly order modulation, MLM-U
+(Kitouni et al., 2024) uses uniform masking similar to the diffusion objective and XLNet
+(Yang et al., 2019) leverages permutation-based training. Inference-time strategies, such as
+tree generation (Welleck et al., 2019), have also been explored. Beyond language modeling,
+video prediction (Han et al., 2019; Vondrick et al., 2016) similarly relies on non-causal
+prediction of future frames or states. In control tasks and world modeling (LeCun, 2022;
+Hafner et al., 2023; Lin et al.), non-causal approaches provide a more comprehensive
+ representation of environmental dynamics, thereby enhancing long-term planning.
+6
+Discussion
+We introduce a method to improve controllable generation. Our small-scale finetuning
+experiments are effective but limited to synthetic or constrained scenarios. Our preliminary
+results suggest that the approach holds promise for adaptation to more general settings. We
+leave extending to more generalizable settings such as pretraining to future work. Beyond
+simple copying behaviors, our method opens the door to using reinforcement learning to
+control generation based on the information enclosed by the special tokens. One remaining
+challenge is determining when the model should leverage these capabilities; uncertainty
+metrics may offer a promising solution.

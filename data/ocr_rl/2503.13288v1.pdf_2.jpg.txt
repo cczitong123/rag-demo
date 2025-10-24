@@ -1,0 +1,81 @@
+Step Rollout
+Foresight
+Adva
+4F of
+djacen
+A,
+P
+T+ ,F+
+>
+Question
+Alignr
+Clustering
+In-Depth Pruning
+Figure 2: The overall framework of Φ-Decoding. We visualize the decoding process at the timestamp t. For
+simplicity, we set step beam size M as 2, the number of rollouts N as 3, and the number of clusters K as 2.
+ration, foresight sampling conditions the genera-
+Dynamic Advantage Estimation.
+We follow the
+tion process not only on the preceding steps a<t
+beam search strategy. At the timestamp t, we roll-
+but also on an estimation of future outcomes a>t:
+ out N candidate steps from each beam. Based on
+We use the Boltzmann distribution to model the
+the idea of foresight sampling, the probability Ft
+probabilities of different outcomes during the de-
+of the foresight path can be derived:
+coding process, incorporating both the influence of
+Ft = pe(a>t|c,at,a<t),
+preceding steps and an estimation of future states,
+(4)
+such as:
+where the index of the candidate step is omitted for
+simplicity.
+at ~pe(at|c,a<t)Ea>tpe(a>t|α,at,a<t)
+(2)
+To measure the advantage brought by the candi-
+ date step at, we define the calculation of Advantage
+It is non-trivial to have a precise calculation of
+At as:
+Ea>tpe(a>tc, at, a<t). Therefore, we try to de-
+rive an estimation of this future simulation quality.
+At=pe(a>t|c,at,a<t)
+- po(a>t-1|c,at-1,a<t-1)
+=Ft
+Ft-1
+at ~ pe(at|x,a<t)exp [R(c,a<t,a>t)/]
+(3)
+(5)
+ It is represented as the △ of the foresight prob-
+where R denotes the optimized function for step
+ability F between the adjacent steps. Notably, we
+value estimation based on the foresight steps. T
+ implement the calculation of pe with the averaged
+represents the temperature hyper-parameter, which
+log probability of the sequence, which alleviates
+ controls the diversity of generation.
+ the influence from the foresight length.
+Therefore, the ultimate objective of Φ-Decoding
+ Since the calculation of Advantage for each can-
+is to design the step value estimation function
+didate step is independent, it estimates the absolute
+R(c, a<t, a>t). We include the key techniques of
+value of the step. For better illustration, we define
+Φ-Decoding in Fig. 2, which depicts the decoding
+R(c,a<t,a>t) =
+= exp(At /T1).
+process at the timestamp t. The complete algo-
+Alignment Assessment by Clustering. One po-
+rithm as well as the overall decoding pipeline are
+tential risk of the uncertainty-based estimation is
+ presented in Appendix B.
+the issue of local optima. That is, LLMs may be
+ trapped in the incorrect step with exceptionally
+2.2  Step Value Estimation
+high confidence.
+To thoroughly optimize the formulation, we pro-
+To address this limitation, we introduce the def-
+pose to evaluate the foresight paths from advantage
+inition of alignment to provide the relative prefer-
+(absolute value) and alignment (relative value)
+ence among the foresight paths. This is achieved by

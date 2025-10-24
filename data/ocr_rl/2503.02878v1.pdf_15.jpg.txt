@@ -1,0 +1,50 @@
+Language Models can Self-Improve at State-Value Estimation for Better Search
+WebShop Evaluation Prompt
+Given an item to purchase and a trajectory that aims to buy an item that exactly matches the specification,
+analyze how well the last action and observation align with the task. Provide a reflection that concludes
+with. "Thus the correctness score is s", where s is either 1, 2, 4, 6, 8, or 10. Use the following scale for
+scoring:
+ 1: The last action and observed state is entirely irrelevant to the task or captures a purchase of an item that
+is completely unrelated to the specifications.
+ 2: The last action and observed state captures a step with a low likelihood of leading to purchasing the
+correct item.
+ 4: The last action and observed state captures a step with a moderate likelihood of leading to purchasing
+the correct item.
+ 6: The last action and observed state captures a step with a high likelihood of leading to purchasing the
+correct item.
+ 8: The last action and observed state captures a step with a very high likelihood of leading to purchasing
+the correct item.
+ 10: The last action and observed state captures a step that will certainly lead to purchasing the correct item.
+ Keep reflections short (<100 words). Follow the format of the rationale from the below example task.
+ NOTE: the observation from clicking on the item will be the item's product detail page. For instance,
+click[B078GWRC1J] will show the product detail page for the item with code B078GWRC1J which will
+include the item's name (e.g. Bright Citrus Deodorant by Earth Mama), price ($10.99), and other relevant
+details as well as options
+ NOTE: Assume none of the attributes on the product page are selected only provide the reflection for the
+last action.
+ Example Tasks:
+{few shot examples}
+New Task:
+Respond with the reflection for the last observation of the new task ONLY. As a remind,er the last action
+and observation is as follows: {last-action} Your response should start with "Reflection:" and end with
+'Thus the correctness score is ..."'.
+Figure 8. Evaluation prompt for WebShop. This prompt was only used to prompt base models
+In total, including scaffolding, the generated self-improvement dataset consists of 28708 tokens.
+D. Model Fine-tuning and Serving
+warmup-steps
+learning-rate
+  weight-decay   per-device-batch size  lora-r  lora-alpha 
+ STL
+10
+2e-4
+0.01
+8
+16
+16
+Table 4. Hyperparameters during STL training.
+Fine-tuning the value model for STL is carried out on a single NVIDIA A40 GPU. We use LoRA finetuning (Hu et al.
+2021) and use models provided by unsloth?. The hyperparameters used are in Table 4. We fine-tuned Game-Of-24 value
+models for 10 epochs and web Shop value models for 20 epochs due to the differences in difficulty for models to learn the
+format of the action and state representations.
+unsloth.ai
+16

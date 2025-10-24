@@ -1,0 +1,25 @@
+Table 28: Prompt details for Academia (Part 2/2).
+Name: paperEdgeCheck(node1, node2)
+ Description: Return detailed attribute information of the edge between two specified nodes in a
+PaperNet.
+Parameters:
+- node1 (Type: string): The first node of the edge
+- node2 (Type: string): The second node of the edge
+Returns:
+None
+Name: check_valid_actions()
+ Description: Get supported actions for current tool.
+Returns:
+- actions (Type: array): Supported actions for current tool.
+Name: finish(answer)
+Description: Return an ans wer and finish the task
+Parameters:
+- answer (Type: ['string', 'number', ^array']): The answer to be returned
+If you are finished, you will call “finish' action
+Please refer to the format of examples below to solve the requested goal. Your response must be
+ in the format of "Action: [your action] with Action Input: [your action input]
+Instruction:
+Now new trial starts. You should perform actions to accomplish the goal: How many mutual
+collaborators do Florian Kirchbuchner and Fadi Boutros share? Please give me a numerical value
+ as an ans wer. Give me one action.
+41

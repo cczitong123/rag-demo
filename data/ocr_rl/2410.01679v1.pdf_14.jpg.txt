@@ -1,0 +1,72 @@
+A]
+REVIEWING PPO
+PPO, as used in RL tuning of LLMs, formulates language generation as token-level MDP (Sec-
+tion 3), where each response y is an episode. The state at time step t, st E S, is the concatenation
+of the prompt and the tokens generated so far: St = c; y<t = [co,.- , 2M-1, yo,-.- , Ut-1]. The
+action at corresponds to generating the next token yt from the model's vocabulary. Given a prompt
+ C, an episode of this MDP starts from the initial state so = c, and with each action taken, the
+environment moves to a subsequent state, St+1 = st; [at], by adding the action at to the existing
+state st. In the language environment, because states are always formed by concatenating tokens,
+the environment dynamics are fully known, and the transition function is deterministic, meaning
+ P(st+1 |St, at) = 1. Throughout the generation process, the reward rt is set to zero for all inter-
+ mediate actions @t, with the sequence-level reward R(c; y) applied only at the final step when the
+ model stops the generation. That is:
+{R(c; y) ift = T - 1, where St+1 = y is terminal,
+rt=r（st,at)
+(7)
+10
+otherwise.
+ A trajectory T = (so, @o, 81, @1 , .. . ) thus represents a sequence of state-action pairs that begins at
+the input prompt and continues until reaching the terminal state. Finally, the cumulative return of a
+The goal of RL tuning is to maximize the expected return of the model's responses to prompts in
+ the dataset, as defined by the reward function R (Equation 1). PPO, similar to other policy gradi-
+ent methods, achieves this goal by repeatedly sampling trajectories for a batch of prompt sampled
+from D and taking multiple optimization steps in the direction of the gradient gppo to update the
+ parameters. PPO gradient 9ppo is defined as the gradient of the following loss:
+T-1
+Cppo(0) =ET~
+πo(at| st)
+"min
+,clip(θ)A)
+3KLTA
+(8)
+(πok(atSt)
+t=0
+where Te, is the policy at the previous iteration, e is the clipping parameter, β is the KL penalty
+coefficient, A = A(st, at) is the advantage estimate for policy To, and the clip(0) function is:
+(πo(at|St)
+clip(0) = clip (
+，1+
+(9)
+πo(atSt)
+Note that the KL penalty could be also added to the reward function R. We follow the more recent
+implementations (Shao et al., 2024; Qwen, 2024), where it is added to the loss function. The KL
+term can be computed using the following unbiased estimator (Schulman, 2020):
+KL(0) = 
+Tref(at| St)
+log
+Tref(at| St)
+1
+(10)
+Tθ(atSt)
+Tθ(atSt)
+where Tref denotes the reference model (initial SFT).
+A.1VALUE NETWORK
+ In addition to the policy To, PPO also trains a separate value network V to obtain an estimate the
+true values V(st) of states st. Parameterized by Φ, the value network is trained alongside the policy
+network Te using the following loss:
+CvalNet(Φ) =
+ET~Tθ
+V(st)-Gt
+[clip(Φ) -
+(11)
+t=0
+where Vs is the value network at the previous iteration, Gt =T t -trt is the empirical returm
+from state st, e' is a value clipping parameter, and the clip(0) is defined as:
+clip(Φ) = clip (V(st), Vo(st) - e’, Vb(st) +e)
+(12)
+ In RL-tuning of LLMs, the value network is typically initialized from the initial policy 7ref (or the
+reward model, if available), replacing the language modeling head with a scalar output head to pre-
+dict values (Zheng et al., 2023) This approach takes advantage of the base model's prior knowledge
+for value estimation.
+15

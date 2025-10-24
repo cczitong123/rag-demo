@@ -1,0 +1,73 @@
+Table 5: The impact of X-return on Gemma. When decreasing 入 from 1.0 to 0.95, we observe a
+significant performance dropping more than 4.31% on GSM8K and 2.30% on MATH.
+Dataset
+GSM8K
+MATH
+ Decoding
+Greedy
+Sample
+Greedy
+Sample
+入= 0.95
+60.20
+59.21
+22.60
+22.26
+入=1.0
+64.51
+64.00
+24.90
+24.84
+a crucial role in stabilizing the training process.
+Table 6: The impact of importance sampling on both Q-function loss and V-function loss, where
+we use Qw/ Is as shorthand for Q-function loss with importance sampling, Qw/o Is for Q-function
+loss without importance sampling and similarly for V-function loss. When training without an
+importance sampling ratio on Q-function loss, the performances degenerate significantly. When
+keeping the importance ratio only on Q-function loss, there is also a moderate performance loss on
+MATH.
+Dataset
+GSM8K
+MATH
+ Decoding
+Greedy|Sample
+Greedy|
+ Sample
+Vw/o IS
+58.68
+60.20
+21.96
+22.68
+Qw/o IS
+Vw/ IS
+56.03
+56.48
+20.82
+20.94
+Vw/o ISs
+63.53
+64.06
+22.28
+23.18
+Qw/ IS
+Vw/ IS
+64.51
+64.00
+24.90
+24.84
+Importance Sampling  To demonstrate the impact of the importance sampling ratio in DQO,
+we train DQO on Gemma without the importance sampling ratio for Q-function loss, V-function
+loss, or both. We present the results in Table 6. The results show that, without adding importance
+sampling, the performance will be significantly deteriorated. Specifically, on the GSM8K dataset,
+when importance sampling is not introduced to Q-function loss, the performance degenerates by a
+margin over 3.80%. Similarly, on the MATH dataset, we see that when we exclude the importance
+sampling ratio from Q-function loss, the performance decreases by a margin over 2.16%. When we
+keep the importance sampling ratio only on Q-function loss, the performance on GSM8K almost
+maintains, but we still see a moderate performance loss on MATH. These results show that the
+importance sampling ratio, on both Q-function and V-function loss, plays an important role in
+DQO training.
+5.5
+DQO with Process Score
+In this section, we show that when process scores are available, the performance of DQO can be
+further improved. We synthesize a process score for each response in the training set. For each
+response, we split it to segments and obtain a bunch of prefixes. We then generate 20 completions
+12

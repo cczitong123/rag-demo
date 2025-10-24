@@ -1,0 +1,82 @@
+Let μ represent the behavior policy under which the ofline data D was generated and  be the
+current online policy. For any function of trajectory f, we have
+π(T|s1)
+E~π[f()] =E~D
+f{7]
+[μ(T|s1)
+where the probability of a trajectory T under μ and  are computed as follows:
+H
+H
+μ(T|s1) =
+μ(ah|Sh),
+π(7|S1)
+π(an|sh),
+h=1
+h=1
+when the transition P is deterministic. We truncate the importance sampling rate to avoid gradient
+explosion caused by extreme values and obtain the final ratio w(7) = min{π(7|s1) /μ(7|s1),e}. Now
+by setting μ = Tref and π = Te, and applying the importance ratio w() to the loss functions (4.6)
+ and (4.7), we obtain our final loss functions for ofline learning.
+Lv(Φ) =ED
+U(T)·(G
+(sh)—V(sh))²
+To(ah|Sh)
+Lπ(0) = E
+r(sh,ah)-G(sh+
+3log
+Tref(an|Sh)
+When computing the gradient of the loss, the importance sampling weight w(r) is not involved
+in the gradient computation.
+5
+Experiments
+In this section, we conduct extensive experiments to demonstrate the effectiveness of our proposed
+method. Moreover, we show that our method can be further augmented by utilizing process rewards.
+Table 2: Experiment results on Qwen2.5-QwQ model. We use bold for the best and underline for
+the second best. DQO significantly improves the base model's performance and the improvement
+surpass all the baselines.
+Dataset
+GSM8K
+MATH
+AIME24
+ Decoding
+Greedy
+ Sample
+Greedy|
+ Sample
+Qwen2.5-QwQ
+14.33
+76.57
+69.32±0.51
+58.56
+48.84±0.41
+Qwen2.5-QwQ+RS
+23.11
+82.03
+81.09±0.51
+66.07 ±0.56
+71.40
+Qwen2.5-QwQ+DPO
+17.44
+82.03
+71.95±0.15
+68.16
+53.12±0.37
+15.55
+78.62
+69.49±0.11
+Qwen2.5-QwQ+ KTO
+61.26
+49.68±0.68
+Qwen2.5-QwQ+DRO
+17.00
+79.91
+72.58±0.88
+66.92
+55.42±0.71
+Qwen2.5-QwQ + DQO
+25.33
+83.01
+81.95±0.66
+74.22
+67.34±0.25
+X

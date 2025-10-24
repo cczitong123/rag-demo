@@ -1,0 +1,132 @@
+Table 4: Ablation study on sample number
+Table 5: Effectiveness of our method on differ-
+K and the exploration scope with four tasks.
+ent models.
+Method
+Model
+Method
+WS
+　ALFBaby
+TC
+Ws
+ALFBaby
+TC
+BCbas
+66.577.5
+69.3
+DeepSeek-Coder-1.3B
+BCbase
+44.0
+54.0
+33.0
+68.9
+31.0
+AGENTEVOL
+65.0
+62.5
+73.8
+37.0
+-wK：
+77.0
+88.0
+82.9
+65.0
+67.5
+54.5
+77.3
+38.0
+-W K= 2
+76.0
+88.0
+83.1
+67.0
+Llarma2-Chat-13B
+BCbase
+75.6
+81.5
+76.6
+59.0
+-WK=3
+78.5
+89.0
+83.6
+68.0
+BCt
+85.0
+81.1
+61.0
+-w Limited Scope for Exploration
+70.0
+80.5
+70.7
+49.0
+AGENTEVOL78.589.586.871.0
+Ablation on exploration scope. In our experiment, we first train a base agent using D; and then
+let it explore a wider range of instructions and tasks. We conduct an ablation study on four tasks to
+see how well the agent evolves with limited instructions as in the BC phase. Table 4 shows that even
+ in a limited scope, the base agent's performance improves, which may be attributed to more diverse
+trajectories sampled from the agent. However, the improvement is not significant, indicating that
+effective evolution needs a more extensive environment.
+Effectivenes on different models.  To demonstrate the generalizability of our method across
+different backbone models, we conduct experiments on Llama-2-13B [52] and DeepSeek-Coder-1.3B
+[54]. The entire evolution process is still based on AGENTGYM. The experimental results in Table 5
+show that our AGENTEvOL maintains its evolutionary capabilities across different backbone models,
+achieving performance that is comparable to or surpasses BCtarge.
+Evolution with both successful and failed trajecto-
+ Table 6: Experiments on evolution with both
+ries.
+ In learning step, we only utilize the sampled
+successful and failed trajectories.
+trajectories with high rewards (success) and do not
+ Method
+WS
+ALF
+Baby
+TC
+use failed trajectories. Inspired by previous work
+BChase
+66.5
+77.5
+69.3
+44.0
+[55; 56; 22; 19; 57], we explore whether failed tra-
+AGENTEVOL
+77.0
+88.0
+82.9
+65.0
+jectories can be included for better evolution. Specif-
+ DPO with failed traj
+75.0
+86.5
+78.3
+58.0
+ically, we construct pairs of successful and failed
+trajectories and optimize the agent using the DPO
+method [58], which fits models to the pair-wise dataset [57; 55; 59]. Results in Table 6 show that
+using both types of trajectories can still bring about evolutionary effects, but the performance is not as
+ good as our method, indicating that preference optimization in multi-task setting is more challenging
+compared to single-task [55; 22]. In the future, we hope to explore more algorithms to make full use
+ of all trajectories for comprehensive evolution.
+6
+Related Work
+With the development of LLMs [12; 13; 14], developing agents based on them has become an
+important research direction [5; 15]. These agents are typically endowed with reasoning and acting
+capabilities and can perform many types of tasks [35; 20; 60]. To evaluate these agents, researchers
+have proposed benchmarks that include various tasks [25; 36; 31; 61]. Our benchmark suite AGENTE-
+VAL offers a more diverse set of environments and tasks, providing a more comprehensive evaluation.
+Closed-source LLMs, equipped with prompting methods like ReAct [35] and PlanAct [62], can
+achieve great performance in agent tasks, while agents based on open-source methods perform
+poor on these tasks [36; 37]. To address this challenge, a series of work collects expert trajectories
+from diverse environments and tasks and trains LLM-based agents through behavioral cloning
+ [38; 60; 17; 18]. However, obtaining these expert trajectories is often costly and they lack sufficient
+exploration of the environment [19; 20].
+Another line of work trains LLM-based agents based on environmental feedback, referred to as
+interactive learning methods [21; 37; 22; 63]. Specifically, they involve training LLMs or agents
+through exploration and learning. As a representative method, RL has succeeded in LLM alignment
+[64; 65; 50; 41; 66], and has been introduced to reasoning and agent tasks, achieving excellent
+results [42; 67; 21; 37]. However, in our multi-environment scenarios, reward consistency and
+training stability can become problematic [21; 22; 68]. Another line of work uses self-evolution/self-
+improvement, where the model explores the environment to obtain high-reward trajectories and
+fine-tunes itself based on these trajectories, achieving promising performance in reasoning, coding.
+9

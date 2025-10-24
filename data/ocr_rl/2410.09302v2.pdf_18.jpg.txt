@@ -1,0 +1,39 @@
+Table 10: Another prompt-response pair from the MATH training set. The response makes a
+mistake at its third statement. Correspondingly the predicted value dropped to significantly after
+the mistake.
+Text
+Process Value|Correctness
+Prompt
+Find the minimum value of \frac{x^2 + 7}{\sqrt{x^2 + 3}} over all
+real numbers $x$ .
+Please reason step by step, and put your final answer within \boxed[.
+(2c2
++7
+√x2+3
+Response
+0.2474
+Let y= √x² + 3, so that x² +3 = y2
+0.1593
+2c2 + 7 y2 - 3+ 7
+0.0101
+Apply AM-GM inequality for y +
+11
+-0.0094
+2V7
+0.0689
+So the minimum value is 2v7.
+0.0981
+Minimum value = 2√7
+CHEN, G., LIAO, M., L1, C. and FAN, K. (2024a). Step-level value preference optimization for
+mathematical reasoning. arXiv preprint arXiv:2406.10858
+CHEN, X., LIN, M., SCHARLI, N. and ZHOU, D. (2024b). Teaching large language models to
+self-debug. In The Tuelfth International Conference on Learning Representations.
+CHOSHEN, L., FOX, L., A1ZENBUD, Z. and ABEND, O. (2020). On the weaknesses of reinforcement
+learning for neural machine translation. In International Conference on Learning Representations.
+CHRISTIANO, P. F., LEIKE, J., BROWN, T., MARTIC, M.,LEGG, S. and AMODEI, D. (2017).
+ Deep reinforcement learning from human preferences. Advances in neural information processing
+systems30.
+COBBE, K., KOSARAJU, V., BAVARIAN, M., CHEN, M., JUN, H., KAISER, L., PLAPPERT, M.,
+TwOREK, J., HILTON, J., NAKANO, R., HEssE, C. and SCHULMAN, J. (2021). Training verifiers
+to solve math word problems. arXiv preprint arXiu:2110.14168 .
+19

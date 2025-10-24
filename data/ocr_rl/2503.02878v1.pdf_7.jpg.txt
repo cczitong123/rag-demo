@@ -1,0 +1,92 @@
+Language Models can Self-Improve at State-Value Estimation for Better Search
+lana-3.1-Bb-instruct
+-3.5-turbo
+MCTS 
+(llareedy gbtinstrur
+Greed
+：
+gpt-4o value model
+llama-3.1-8b-instruct value model
+ STL -llama-3 family 
+ STL - qwen-2.5 family
+ tgpl-3.5-turbo
+100
+101
+10
+Cost ($) (log scale)
+ Sleltaugh lokathed
+(gpt-3.
+Greedy (llama-3.1-8b-ir
+35
+10
+104
+Expanded States (log scale)
+Model Size (Billions of Parameters)
+Figure 5. STL scaling trends on WebShop for 1lama-3 and
+qwen-2.5 model families when using a gpt-3 . 5-turbo pol-
+01-3.T-Lurbu)
+icy with performance measured by average reward (top) and suc-
+Gre
+/(gpt-3.5-turbo)
+cess rate (bottom).
+MCTS (llama-3.1-ab-instruct)
+030
+y (llama-3.1-8b-instruct)
+they are concatenated with action-outcome rationales, and
+( Greedy (r1-distiled-llama-3.1-Bb-instruct)
+xion (gpt-3.5-tu
+together, these sequences are used to fine-tune the LLM
+10°
+101
+102
+value model, training from scratch at each iteration rather
+Cost ($) (log scale)
+than from the previous model checkpoint as in FVI.
+Figure 4. Tradeoff  between  performance  and  efficiency   on 
+Webshop with a gpt
+-3 . 5-turbo policy. Pareto frontiers of
+existing methods and baselines are shown, illustrating the optimal-
+LLM self-improvement.
+A variety of previous work has
+ity of STL when considering the tradeoff between cost and average
+ shown that LLMs can self-improve with iterative prompting
+reward (top), environmental usage and average reward (middle),
+techniques (Huang et al., 2022; Weng et al., 2022; Madaan
+ and cost and success rate (bottom).
+ et al., 2024) and have applied these methods to various
+ domains, from agents (Kim et al., 2024) to privacy pro-
+tection (Chen et al., 2023b). A separate line of work fo-
+perform the performance of gpt -4o in terms of average
+cuses on bootstrapping a small training dataset through a
+reward, respectively. This result indicates that these smaller
+self-training process to improve either the reasoning policy
+ models could be reasonably used for STL, increasing the
+ model (Gulcehre et al., 2023; Singh et al., 2023; Jung et al.,
+feasibility of large-scale agent deployment to new domains.
+2023) or the verification or reward model (Hosseini et al.,
+2024) using synthetically generated data. While most self-
+6. Related Work
+training approaches utilize outcome-based reward models,
+Classical reinforcement learning.
+other work (Aksitov et al., 2023; Zhang et al., 2024a) derive
+STL is loosely in-
+spired by the traditional fitted value iteration (FVI) (Gordon,
+process-based rewards like STL to evaluate each step in the
+reasoning chain.
+1999), which generalized value iteration (Bellman, 1957)
+beyond the tabular setting. In an iteration of FVI, target
+values are computed using the Bellman update and used to
+Training reasoning agents.  The majority of prior work
+ train a new value model from the previous model checkpoint
+ on training reasoning agents focuses on performing SFT
+using least squares regression. The iterated values in FVI
+ on human-annotated trajectories (Yao et al., 2022a; Lai
+are computed similarly to the lookahead values ys, in §3.1,
+ et al., 2024), synthetically generated trajectories (Chen et al.,
+but with STL, no ground truth reward is assumed, the value
+2023a; Furuta et al., 2023; Zhang et al., 2024c; Liu et al.,
+model is non-Markovian, and actions are deterministic. In-
+2024b; Patel et al., 2024; Murty et al., 2024; Ou et al.,
+ stead of learning directly from iterated values, with STL,
+ 2024; Su et al., 2025), or a combination of both (Zeng
+8

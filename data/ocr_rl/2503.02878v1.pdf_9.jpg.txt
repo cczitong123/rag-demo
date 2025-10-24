@@ -1,0 +1,95 @@
+Language Models can Self-Improve at State-Value Estimation for Better Search
+Furuta, H., Lee, K.-H., Nachum, O., Matsuo, Y., Faust, A.
+Koh, J. Y., McAleer, S., Fried, D., and Salakhutdinov, R.
+Gu, S. S., and Gur, I. Multimodal web navigation with
+Tree search for language model agents. arXiv preprint
+instruction-finetuned foundation models. arXiv preprint
+arXiv:2407.01476, 2024b.
+arXiv:2305.11854, 2023.
+Kwon, W., Li, Z., Zhuang, S., Sheng, Y., Zheng, L., Yu,
+Gandhi, K., Lee, D., Grand, G., Liu, M., Cheng, W., Sharma,
+C. H., Gonzalez, J., Zhang, H., and Stoica, I. Efficient
+A., and Goodman, N. D. Stream of search (sos): Learning
+memory management for large language model serving
+with pagedattention. In Proceedings of the 29th Sym-
+to search in language. arXiv preprint arXiv:2404.03683,
+2024.
+posium on Operating Systems Principles, pp. 611-626,
+2023.
+Gordon, G. J. Approximate solutions to Markov decision
+Lai, H., Liu, X., Iong, I. L., Yao, S., Chen, Y., Shen, P., Yu,
+ processes. Carnegie Mellon University, 1999.
+H., Zhang, H., Zhang, X., Dong, Y., et al. Autowebglm:
+Gulcehre, C., Paine, T. L., Srinivasan, S., Konyushkova,
+Bootstrap and reinforce a large language model-based
+K., Weerts, L., Sharma, A., Siddhant, A., Ahern, A.,
+web navigating agent. arXiv preprint arXiv:2404.03648,
+2024.
+Wang, M., Gu, C., et al. Reinforced self-training (rest)
+for language modeling. arXiv preprint arXiv:2308.08998,
+Lewis, M., Liu, Y., Goyal, N., Ghazvininejad, M., Mo-
+2023.
+hamed, A., Levy, O., Stoyanov, V., and Zettlemoyer, L.
+Bart: Denoising sequence-to-sequence pre-training for
+Guo, D., Yang, D., Zhang, H., Song, J., Zhang, R., Xu, R.
+ natural language generation, translation, and comprehen-
+Zhu, Q., Ma, S., Wang, P., Bi, X., et al. Deepseek-rl: In-
+sion. arXiv preprint arXiv: 1910.13461, 2019.
+centivizing reasoning capability in llms via reinforcement
+learning. arXiv preprint arXiv:2501.12948, 2025.
+Liu, J., Cohen, A., Pasunuru, R., Choi, Y., Hajishirzi, H.
+and Celikyilmaz, A. Don't throw away your value model!
+Hosseini, A., Yuan, X., Malkin, N., Courville, A., Sordoni
+generating more preferable text with value-guided monte-
+A., and Agarwal, R. V-star: Training verifiers for self-
+carlo tree search decoding. In First Conference on Lan-
+taught reasoners. arXiv preprint arXiv:2402.06457, 2024.
+guage Modeling, 2024a.
+Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang.
+Liu, Z., Hoang, T., Zhang, J., Zhu, M., Lan, T., Kokane,
+S., Wang, L., and Chen, W. Lora: Low-rank adaptation of
+S., Tan, J., Yao, W., Liu, Z., Feng, Y., et al. Api-
+large language models. arXiv preprint arXiv:2106.09685,
+ gen: Automated pipeline for generating verifiable
+2021.
+and diverse function-calling datasets. arXiv preprint
+arXiv:2406.18518, 2024b.
+Huang, J., Gu, S. S., Hou, L., Wu, Y., Wang, X., Yu, H., and
+Han, J. Large language models can self-improve. arXiv
+Madaan, A., Tandon, N., Gupta, P., Hallinan, S., Gao,
+preprint arXiv:2210.11610, 2022.
+L., Wiegreffe, S., Alon, U., Dziri, N., Prabhumoye, S.
+Yang, Y., et al. Self-refine: Iterative refinement with self-
+Jung, J., West, P., Jiang, L., Brahman, F., Lu, X., Fisher,
+feedback. Advances in Neural Information Processing
+J., Sorensen, T., and Choi, Y. Impossible distillation:
+Systems, 36, 2024.
+from low-quality model to high-quality dataset & model
+Murty, S., Bahdanau, D., and Manning, C. D. Nnetscape
+for summarization and paraphrasing. arXiv preprint
+navigator: Complex demonstrations for web agents with-
+arXiv:2305.16635, 2023.
+out a demonstrator. arXiv preprint arXiv:2410.02907,
+2024.
+Kim, G., Baldi, P., and McAleer, S. Language models can
+solve computer tasks. Advances in Neural Information
+Nye, M., Andreassen, A. J., Gur-Ari, G., Michalewski, H.,
+Processing Systems, 36, 2024.
+Austin, J., Bieber, D., Dohan, D., Lewkowycz, A., Bosma,
+M., Luan, D., et al. Show your work: Scratchpads for
+Kocsis, L. and Szepesvari, C. Bandit based monte-carlo
+intermediate computation with language models. arXiv
+ planning. In European conference on machine learning,
+preprint arXiv:2112.00114, 2021.
+pp. 282-293. Springer, 2006.
+OpenAI. Hello GPT-4o. https://openai.com/
+Koh, J. Y., Lo, R., Jang, L., Duvvur, V., Lim, M. C., Huang.
+index/hello-gpt-4o/,2024.
+P-Y., Neubig, G., Zhou, S., Salakhutdinov, R., and Fried,
+ D. Visualwebarena: Evaluating multimodal agents on re-
+Ou, T., Xu, F. F, Madaan, A., Liu, J., Lo, R., Sridhar, A.,
+alistic visual web tasks. arXiv preprint arXiv:2401.13649,
+Sengupta, S., Roth, D., Neubig, G., and Zhou, S. Synatra:
+2024a.
+Turning indirect knowledge into direct demonstrations for
+10

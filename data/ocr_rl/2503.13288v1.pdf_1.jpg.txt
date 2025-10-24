@@ -1,0 +1,100 @@
+mizing each step using search-based methods (Yao
+ exploitation. To efficiently allocate the computa-
+et al., 2024; Hao et al., 2023; Xie et al., 2024;
+ tions, Φ-Decoding introduces both the in-width and
+Wu et al., 2024), the expanding and backtrack-
+ in-depth pruning strategies, which provides adap-
+ ing of tree search algorithms enable LLMs to find
+tive inference-time scaling.
+ global-optimal reasoning paths (Fig. 1(b)). How-
+On diverse reasoning benchmarks, Φ-Decoding
+ever, the vast search space results in excessive ex-
+ improves the average performance of LLaMA3.1-
+ploration and insufficient exploitation. Conversely,
+Instruct-8B by >14% over auto-regressive CoT.
+if we could derive a precise estimation of globally-
+ Inference-time scaling across diverse computing
+ aware step values, an efficient balance between
+budgets shows the consistent superiority of Φ-
+inference-time exploration and exploitation could
+Decoding over other baselines, offering a balance
+be achieved.
+between performance (Accuracy) and computa-
+ Based on this, we frame the decoding strategy
+tional efficiency (#FLOPS). Further analysis of the
+ generalization across various backbone LLMs and
+as foresight sampling, as depicted in Fig. 1(c). It
+scalability to the competition-level task highlights
+relies on the future simulation to obtain the glob-
+ the superiority of Φ-Decoding.
+ally optimal estimation of the current step. Central
+The major contributions of our work are:
+to the foresight sampling is the critical task of how
+to estimate step value with the foresight steps. In-
+(1) An adaptive inference-time optimization al-
+tuitively, the step estimation with foresight can be
+gorithm o-Decoding without external auxiliary.
+ p-Decoding estimates the step value based on the
+derived either by incorporating the process reward
+ joint distribution derived from foresight paths. In-
+model (PRM) (Snell et al., 2024) or through model
+width and in-depth pruning strategies are intro-
+uncertainty (Ma et al., 2024). However, PRMs are
+ not widely available for all reasoning scenarios,
+duced to alleviate the overthinking issue.
+which poses challenges for scalability. Delegat-
+(2) Extensive experiments with state-of-the-art
+ ing the step assessment to model uncertainty risks
+performances. Φ-Decoding improves the average
+ the issue of local optima, potentially resulting in
+reasoning of LLaMA3.1-8B-Instruct by over 14%
+ across various reasoning benchmarks, presenting a
+suboptimal performance.
+ great trade-off between effectiveness and efficiency
+Another issue in stepwise exploration and ex-
+compared with baselines.
+ploitation is whether every step requires delibera-
+(3) Comprehensive analysis and insightful find-
+tion for decision-making. Naturally, more compu-
+ ings. Φ-Decoding proves its generalization abil-
+tational resources should be allocated to challeng-
+ity to various LLMs, ranging from the 70B-sized
+ing steps, while conserving compute for simpler
+model to R1-distilled LLM. Additionally, the
+steps. Previous inference-time optimization meth-
+ inference-time scaling across a wide range of com
+ods widely overlook this principle. In addition,
+ puting budgets reveals the consistent advantages,
+such concept of over-thinking has been widely ob-
+where Φ-Decoding matches the performance of the
+served in the o1-like attempts (Chen et al., 2024;
+suboptimal baseline with 6x efficiency.
+Manvi et al., 2024). Therefore, it is both intriguing
+ and promising to develop a light-weight solution
+2 Methodology
+that can adaptively balances computational work-
+ load without extra training.
+2.1Preliminary
+ In this paper, we propose a novel inference-time
+ In the context of auto-regressive language genera-
+optimization algorithm named Φ-Decoding, which
+tion, the selection of the current step at is based on
+ introduces an adaptive foresight sampling strategy
+the following probability distribution:
+to achieve efficient exploration and exploitation
+during inference. To give the reliable and expres-
+at ~ pe(at|c,a<t)
+(1)
+sive step value estimation, Φ-Decoding capitalizes
+on foresight paths to derive two distributions: one
+where c is the instruction or the input query, and
+from the derived step advantage values, captur-
+ a<t represents the preceding steps. 0 denotes the
+ing uncertainty discrepancies between successive
+LLM parameters, where po is derived from the
+steps, and another from alignment of these fore-
+ distribution of language modeling.
+sight paths via clustering. Sampling from the joint
+To overcome the short-sighted limitation of auto-
+ distribution, Φ-Decoding selects optimal steps for
+regressive generation and achieve efficient explo-

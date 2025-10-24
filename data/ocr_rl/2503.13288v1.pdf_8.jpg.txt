@@ -1,0 +1,108 @@
+that efficiently balances exploration and exploita-
+Peiyi Wang, Xiao Bi, et al. 2025. Deepseek-r1: In-
+tion during inference. Extensive evaluations across
+centivizing reasoning capability in llms via reinforce-
+ment learning. arXiv preprint arXiv:2501.12948.
+seven diverse LLM benchmarks demonstrate Φ-
+ Decoding’ state-of-the-art performance and effi-
+ Tingxu Han, Chunrong Fang, Shiyu Zhao, Shiqing
+ciency. Furthermore, its ability to generalize to a
+Ma,Z
+Zhenyu Chen, and Zhenting Wang. 2024.
+Token-budget-aware lm reasoning. arXiv preprint
+wide range of LLMs (3B, 7B, 8B, and 70B) and
+arXiv:2412.18547.
+scale across various computational budgets under-
+scores the superiority of Φ-Decoding in inference-
+ Shibo Hao, Yi Gu, Haodi Ma, Joshua Jiahua Hong,
+time optimization.
+Zhen Wang, Daisy Zhe Wang, and Zhiting Hu. 2023.
+Reasoning with language model is planning with
+world model. arXiv preprint arXiv:2305.14992.
+References
+Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul
+ Josh Achiam, Steven Adler, Sandhini Agarwal, Lama
+Arora, Steven Basart, Eric Tang, Dawn Song, and
+Jacob Steinhardt. 2021. Measuring mathematical
+Ahmad, Ilge Akkaya, Florencia Leoni Aleman,
+ problem solving with the math dataset. In Thirty-
+Diogo Almeida, Janko Altenschmidt, Sam Altman,
+fth Conference on Neural Information Processing
+Shyamal Anadkat, et al. 2023. Gpt-4 technical report.
+Systems Datasets and Benchmarks Track (Round 2).
+arXiv preprint arXiv:2303.08774.
+Max well Jia. 2024. Aime 2024.
+Xingyu Chen, Jiahao Xu, Tian Liang, Zhiwei He,
+ Jianhui Pang, Dian Yu, Linfeng Song, Qiuzhi Liu,
+Albert Q Jiang, Alexandre Sablayrolles, Arthur Men-
+Mengfei Zhou, Zhuosheng Zhang, et al. 2024. Do
+ sch, Chris Bamford, Devendra Singh Chaplot, Diego
+ not think that much for 2+ 3=? on the overthinking
+de las Casas, Florian Bressand, Gianna Lengyel, Guil-
+ of o1-like llms. arXiv preprint arXiv:2412.21187.
+laume Lample, Lucile Saulnier, et al. 2023. Mistral
+7b. arXiv preprint arXiv:2310.06825.
+ Xinyun Chen, Renat Aksitov, Uri Alon, Jie Ren, Kefan
+Xiao, Pengcheng Yin, Sushant Prakash, Charles Sut-
+Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B
+ton, Xuezhi Wang, and Denny Zhou. 2023. Universal
+Brown, Benjamin Chess, Rewon Child, Scott Gray.
+self-consistency for large language model generation.
+Alec Radford, Jeffrey Wu, and Dario Amodei. 2020.
+arXiv preprint arXiv:2311.17311.
+Scaling laws for neural language models. arXiv
+preprint arXiv:2001.08361.
+Kanzhi Cheng, Yantao Li, Fangzhi Xu, Jianbing Zhang,
+Hao Zhou, and Yang Liu. 2024. Vision-language
+Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying
+ models can self-improve reasoning via refection.
+ Sheng, Lianmin Zheng, Cody Hao Yu, Joseph E.
+arXiv preprint arXiv:2411.00855.
+Gonzalez, Hao Zhang, and Ion Stoica. 2023. Effi-
+cient memory management for large language model
+ Peter Clark, Isaac Cowhey, Oren Etzioni, Tushar Khot,
+serving with pagedattention. In Proceedings of the
+ Ashish Sabharwal, Carissa Schoenick, and Oyvind
+ACM SIGOPS 29th Symposium on Operating Systems
+Tafjord. 2018. Think you have solved question an-
+Principles.
+swering? try arc, the ai2 reasoning challenge. arXiv
+preprint arXiv:1803.05457.
+ Jian Liu, Leyang Cui, Hanmeng Liu, Dandan Huang.
+Yile Wang, and Yue Zhang. 2021.
+ Logiqa:
+a
+ Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian,
+ challenge dataset for machine reading comprehen-
+Mark Chen, Heewoo Jun, Lukasz Kaiser, Matthias
+sion with logical reasoning. In Proceedings of the
+Plappert, Jerry Tworek, Jacob Hilton, Reichiro
+Twenty-Ninth International Conference on Interna-
+Nakano, et al. 2021. Training verifiers to solve math
+tional Joint Conferences on Artificial Intelligence,
+word problems. arXiv preprint arXiv:2110.14168.
+pages 3622-3628.
+Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey,
+ Zihan Liu, Yang Chen, Mohammad Shoeybi, Bryan
+ Abhishek Kadian, Ahmad Al-Dahle, Aiesha Letman,
+Catanzaro, and Wei Ping. 2024. Acemath: Advanc-
+Akhil Mathur, Alan Schelten, Amy Yang, Angela
+ing frontier math reasoning with post-training and
+ Fan, et al. 2024. The llama 3 herd of models. arXiv
+reward modeling. arXiv preprint arXiv:2412.15084.
+preprint arXiv:2407.21783.
+Chang Ma, Haiteng Zhao, Junlei Zhang, Junxian He,
+ Xinyu Guan, Li Lyna Zhang, Yifei Liu, Ning Shang.
+and Lingpeng Kong. 2024. Non-myopic genera-
+Youran Sun, Yi Zhu, Fan Yang, and Mao Yang.
+tion of language models for reasoning and planning.
+ 2025. rstar-math: Small llms can master math reason-
+arXiv preprint arXiv:2410.17195.
+ ing with self-evolved deep thinking. arXiv preprint
+arXiv:2501.04519.
+ Rohin Manvi, Anikait Singh, and Stefano Ermon. 2024.
+Adaptive inference-time compute: Llms can predict
+Daya Guo, Dejian Yang, Haowei Zhang, Junxiao Song.
+if they can do better, even mid-generation. arXiv
+ Ruoyu Zhang, Runxin Xu, Qihao Zhu, Shirong Ma,
+preprint arXiv:2410.02725.

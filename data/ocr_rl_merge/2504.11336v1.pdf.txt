@@ -1,0 +1,1164 @@
+Preprint. Under review.
+Looking beyond the next token
+Abitha Thankaraj*
+Yiding Jiang*
+J. Zico Kolter
+Yonatan Bisk
+Carnegie Mellon University
+Abstract
+The structure of causal language model training assumes that each token
+S
+can be accurately predicted from the previous context. This contrasts with
+2
+humans' natural writing and reasoning process, where goals are typically
+200
+known before the exact argument or phrasings. While this mismatch has
+ been well studied in the literature, the working assumption has been that
+p
+architectural changes are needed to address this mismatch. We argue that
+rearranging and processing the training data sequences can allow models
+A
+ to more accurately imitate the true data-generating process, and does not
+ require any other changes to the architecture or training infrastructure. We
+5
+demonstrate that this technique TRELAWNEY and the inference algorithms
+derived from it allow us to improve performance on several key bench-
+marks that span planning, algorithmic reasoning, and story generation
+tasks. Finally, our method naturally enables the generation of long-term
+goals at no additional cost. We investigate how using the model's goal-
+一
+generation capability can further improve planning and reasoning. Ad-
+ditionally, we believe TRELAWNEY could potentially open doors to new
+capabilities beyond the current language modeling paradigm.
+1
+1
+Introduction
+3
+3
+Next-token prediction (NTP) is the primary objective for training sequence models. This
+1
+objective involves a technique called teacher forcing (Williams & Zipser, 1989), where the
+1
+model's predicted output at each step is replaced with the ground truth from the real dataset.
+One of teacher forcing's benefits is that it accelerates the training by providing the model
+with the correct previous output, so the learning does not suffer from error accumulation,
+and the gradient update is more stable. Another crucial benefit is that it enables parallelism
+2
+ and hardware acceleration in training because the model can simultaneously process all
+Z:AIXJ
+time steps, rather than sequentially waiting for its own predictions. However, Bachmann &
+Nagarajan (2024) argue that models trained with teacher forcing often fail to learn long-range
+dependencies, latching onto local patterns and surface-level correlations instead.
+ Several recent methods have been proposed to alleviate the issues of teacher forcing. One
+popular approach is multi-token prediction, where the model learns to predict multiple
+tokens at the same time (Bachmann & Nagarajan, 2024; Gloeckle et al., 2024; Deepseek
+et al, 2024). Another family of approaches involves modifying the training objective to
+predict both the next token for a prefix and the previous token for a suffix by modifying
+the model architecture (Hu et al., 2025). Most of these approaches either involve nontrivial
+ modification to the model architecture or make the learning process much harder by forcing
+the model to predict multiple tokens at the same time.
+ In this work, we investigate a data-centric approach to address these limitations. In contrast
+to the strictly sequential nature of traditional training, the flow of information in real-
+World tasks is highly non-linear. Instead of modifying the model architecture, our method
+TRELAWNEY modifies the training data by introducing alternative factorizations that embed
+ inductive biases directly. Concretely, we augment the training corpus by interleaving it
+with special lookahead tokens
+s — <T> and </T> — that encapsulate future information
+*Equal contribution. Correspondence to athankar@cs . cmu .edu
+1
+
+Preprint. Under review.
+Standard training
+Trelawney
+ Regular
+ Masked
+Future
+Special
+PROMPT Once upon a time, there was a little girl named Lily. Lily loved to play in the rain.
+<T>| want the [2]-nd sentence from
+<T>| want the [4]-th sentence from
+<T>| want the [8]-th sentence fforr
+to be: "Hello little frog! </T>
+here to be: "Hello little frog! </T>
+here to be: "Hello little frog! </T>
+One day, Lily was playing in the rain and she saw
+One day Lily went outside to play. She saw a big
+One day, Lily went outside to play in the rain. She
+ little frog. "Hello little frog! What are you doing
+ frog on a log. The frog looked sad. "Hello litle
+jumped in the puddles and laughed. She loved
+ here?" Lily asked. The frog replied, "Il am looking
+frog! Why are you sad?" Lily asked. The frog
+the feeling of the rain on her face. Suddenly, Lily
+for a friend to play with. Can you be my friend?"
+replied, "I can't jump high. I need help." Lily
+saw a frog in a puddle. The frog was small and
+thought for a moment and said, *I have an idea!
+I can be your friend. We can play in the rain
+ Let's play together and I wil help you jump high."
+the frog and put it oi
+"Hello little frog!
+together." So, the frog and Lily played in the rain,
+The frog
+so happy and thanked Lily. They
+ou
+cold,"
+said Lily. The
+frog
+ind having fun.At the end of the
+jumped high and played all day. From that day
+smiled and thanked Lily for helping.
+ing puddles
+nthatday
+1 to play
+n,Lily and the frog be
+on, Lily and the frog bec
+again the next day
+ Figure 1: TRELAwNEY. (Top) We modify the training data by inserting tokens from the
+future, delimited with special tokens <T> and </T>, into the modified sequences. By first
+predicting tokens in the future, the model is encouraged to learn the tokens pertaining
+to what it will generate in the future (i.e., F'G'), and the path leading to the future (i.e.,
+CDE) as well as the actual future (i.e., FG) will be easier to predict. (Bottom) Illustration of
+TRELAWNEY's effect during generation. The top is the prompt, and the middle is different
+future tokens. The generations are coherent and read naturally.
+(see Figure 1). The exact placement and content of these tokens can be determined either
+randomly or with task-specific knowledge. We hypothesize that this augmentation makes
+learning the long-term dependencies easier and imbues the model with the capacity to plan
+ahead. Furthermore, these modified training data naturally teach the model to guide the
+generation towards the future information, so the lookahead tokens can also let users exert
+fine-grained control over the long-term generation.
+ This work contributes a simple data-rearrangement procedure, TRELAWNEY1, which results
+ in both improved task performance in domains otherwise difficult for models trained with
+next token prediction, by decoupling the discussion of the training objective from the
+underlying data generating function the model needs to learn. Results are presented on
+planning and algorithmic reasoning tasks, in addition to conditional story generation.
+2Preliminaries
+Consider a sequence of tokens y = (V1, y2,.. :, yT), where each token y: belongs to a fixed
+vocabulary V. Suppose that y follows a distribution P(y), an auto-regressive model P
+factorizes the joint probability of y = (y1, y2..yT) as follows: Pe(y) = I=1 pe(yt I y<t)
+where y<t = (y1. -,Yt-1) denotes all tokens before index t.
+Next token prediction. We train the model parameters 0 to maximize the likelihood of each
+ token under the ground truth context (teacher forcing) from the training corpus. Concretely
+if our training data consists of N sequences (y() 1, each of length T, then the maximum
+y@)
+1The name is inspired by the seer who predicts the future in the Harry Potter series.
+2
+
+Preprint. Under review.
+Inference. At inference time, the model predicts the next token by either sampling or
+selecting the most likely token, conditioned on an optional context c (e.g., question). In the
+greedy setting, the next token yt is y: = arg maxy: Pe(yt I y<t, c), where, y<± denotes the
+model's own generated tokens up to position t.
+ 2.1  Pitfalls of teacher forcing
+Bachmann & Nagarajan (2024) highlighted that teacher forcing can cause subtle failure
+modes in language models. In particular, they identified:
+Clever Hans Cheat. When training with teacher-forcing, the model is provided with ground
+truth prefixes (e.g., Ustart, 71, -,Ui-1) that include parts of the answer. This extra information
+can enable the model to "cheat" by simply copying the easy tokens that follow without
+learning the true underlying plan.
+Indecipherable Token Problem. Because the later tokens can be easily predicted using the Clever
+Hans cheat, the crucial early decision receives insufficient gradient signal. This early token
+becomes "indecipherable" since its correct prediction relies on long-range planning that is
+ effectively bypassed during teacher-forced training.
+Exposure bias. During inference, the model would likely make a mistake because the model
+has not learned the indecipherable token. The mismatch between training (where the model
+always sees the correct previous tokens) and inference (where it must rely on its own
+predictions) can lead to a cascading sequence of errors.
+3TRELAWNEY
+ Standard decoder-only transformers typically learn the factorization of a sequence defined in
+Equation 2. We introduce a data augmentation scheme that modifies the given sequence y as
+follows: first select a point d and insert a sequence of k tokens, z = (z1, Z2, ... , Zk), delimited
+with special tokens <T> and </T>. Concretely, we have the following augmentation:
+(y1 y2 ... yT) =→ (y1 y2 ..· ya<T>z</T>ya+1 ..- yT-1 yT)
+The choices of d, k, and the content of z are flexible, and we present several strategies.
+ 3.1 Augmentation schemas
+Copying. We can directly copy a part of the sequence from a point after ya to between the
+special tokens. For s such that d <s≤ T -k, z is the subsequence ys:s+k, resulting in
+ycopy = y1 y2 ...ya <T>ys:s+k </T> ya+1 -.. yT-1 yT
+The choice of z can have a significant impact on the behavior of the resulting model. For
+example, for certain types of data, there are decision points where there are many different
+possible futures. These points are good candidates for choosing d. Analogously, we can
+choose z to be future tokens that indicate which future is being generated. These terms
+are intentionally defined loosely since the design space is large.(S4.1, S4.2) Without this
+prior information, we can also select d, s, and k randomly, which can be useful for generic
+language modeling.
+Positional information. In the previous approach, d and s can vary between different data
+points. This can be problematic if two sequences have very different values of s - d. Intu-
+itively, this makes the modeling task harder because there may be conflicting information
+between different sequences. For example, suppose yl and y? share the same prefixes,
+Y:d = y'?a but the relevant future tokens are at locations with large differences.
+To mitigate this conflict, we introduce additional positional information into the future tokens,
+Z(k,z). For example, we can have:
+S(k,z) ="I want the [k]th sentence from here to be z",
+ycopy+pos = y1 y2 ... ya<T> S(k,z) </T>ya+1 ... ya+k ... yn 
+Once again, the exact design of the positional information can be problem-dependent (S 4.3)
+The position provided does not need to be highly accurate as long as it reduces potential
+
+Preprint. Under review.
+conflict. Similarly, the copied text z can be a copy of a sequence from the future, ya:d+k, but
+ does not need to be identical, so long as it contains relevant information (e.g. paraphrase).
+We express 7 in natural language because this allows the model to integrate 7 with its
+pretraining knowledge and also lets the user specify different goals. Alternatively, this can
+also be done with special tokens. It is also possible to introduce various agentic behaviors
+via 7, though we only conduct a preliminary investigation in this direction.
+3.2  Dataset Construction and Training Objective
+Dataset construction. Our goal is to introduce additional capabilities via the augmentation
+schema shown above. However, it is desirable to do so without hurting the traditional
+language modeling ability of the model. To accomplish this, we train on both regular text
+and augmented text simultaneously Specifically given an original dataset D = y(
+and an augmentation schema aug. We can construct a distribution for the original dataset,
+and a distribution for the augmented dataset:
+1V
+For a probability p that controls how much of the training distribution comprises the original
+data, the training distribution is the following mixture: D'(s) = p D(s) + (1 - p) Daug(s).
+Training and loss function. During training, the model parameters are optimized using a
+standard cross-entropy loss with teacher forcing on D'. This allows us to take advantage of
+all existing engineering optimizations for training language models. One caveat for training
+with the new dataset D' is that choosing the decision point and future tokens arbitrarily will
+result in a large portion of sequences with the next token being </T> at arbitrary locations.
+This would distract from the learning process and does not help learning the underlying
+distribution, since the special tokens are synthetically introduced. Instead, we modify the
+regular cross-entropy loss by masking the special start token, <T>:
+1
+C(D') = -IEy~D
+∑I{yj ≠<T>} log P(yj | y<j)
+y1
+Here, I{y; ≠ <T>} ensures no loss is computed for the prediction of the special token <T>.
+Note that we do not exclude the loss on </T> because there is a utility to predicting the
+closing of the future tokens, which we will elaborate on below.
+3.3Inference
+Standard autoregressive generation. The model generates sequences autoregressively
+without any intervention, following any standard decoding algorithm.
+<T>-generation. We aim to enable the model to explicitly consider future context at appro-
+ priate decision points, to improve its ability to plan ahead. At each decision point ya in
+sequence generation, we explicitly insert the special token <T>. Subsequently, (a) either
+the model generates the sequence z autonomously, enabling it to create plausible future
+plans, or (b) incorporates a user-specified sequence z, enhancing controllability. Recall that
+during the training process, we compute the loss on the </T> token, this allows the model
+to generate future goals, which can then be used for conditional generation. In contrast to
+existing methods such as Hu et al. (2025) that require specific decoding mechanisms, our
+ approach can use any off-the-shelf decoding algorithm.
+4Experiments
+We hypothesize that prioritizing predictions of challenging tokens or strategic goals can
+improve generation quality. To test this, we conduct experiments across three synthetic and
+natural language tasks. Synthetic tasks serve as a controlled environment where specific
+token-level or semantic unit challenges — otherwise difficult to disentangle in natural
+ language —- can be precisely studied.
+4
+
+Preprint. Under review.
+ Start
+Next Token Prediction
+O Path
+Adj(G)11,5 = 1, 2, 3, 4, 5 
+Adj(G) / 1,13 = 1, 10, 11, 12, 13 
+O
+Goal
+Adj(G)11,9 = 1, 6, 7, 8, 9 
+Trelawney - Fixed
+Ad(G)|1,5 = 1, <T>
+3. 4, </T>
+2，
+Adj(G)| 1,13 = 1, <T>
+/T>
+1
+Adj(G)|1,9 = 1, <T>
+（10)
+(#
+Trelawney - Random
+3
+Adj(G)11, 5 = 1, <T> 3, 4,
+2, 3. 4. 5
+④
+(12)
+Adj(G)| 1,13 = 1,
+<T>
+11,</T> 10, 11, 12, 13
+(13
+Adj(G)| 1, 9 
+=1，
+<T> 8,
+</T>
+6.7.8.9
+5）
+Star graph
+Figure 2: In the star graph, there are key "hard nodes" that indicate the moment of branching
+after which the path and goal become clear. Above is a visualization of the construction of
+ D' for the star graph with corresponding linearizations.
+We begin with two synthetic benchmarks: the star graph (S 4.1), a didactic example used
+to highlight limitations of next-token prediction even in simple tasks, and an algorithmic
+reasoning benchmark (S 4.2), which allow us to test whether explicitly adding future goals
+or anchor points improves performance in simple reasoning tasks. Finally, we extend our
+ analysis to story generation (S 4.3) to assess controllable generation and planning.
+Our experiments are designed to answer the following questions:
+· Does TRELAWNEY enable the generation of long-term goals?
+· Does TRELAWNEY training improve planning when using autoregressive inference?
+· Do the goals generated explicitly by the model improve planning?
+· Does explicitly providing goal sequences z's improve controllability?
+4.1 Star Graph
+The star graph is a simple path-finding problem introduced by Bachmann & Nagarajan
+(2024), where, given a directed graph G(d,n) with degree d and path length n, the objective
+is to find a path from the start node to the goal node (Figure 2). Despite its simplicity,
+traditional next-token prediction (NTP) struggles on this task. A key challenge is that the
+ critical decision point occurs at v1, the first node after vstart. This node is hard to predict
+because Ustart has many outgoing edges. As discussed in Section 2.1, teacher forcing can
+lead to undesirable behavior on this simple dataset.
+Dataset and Augmentation Schema. To mitigate these issues, we introduce a future
+subgoal z, as any contiguous subsection of the path in [2, Ugoal). This modification compels
+the model to generate a meaningful intermediate plan rather than simply copying the full
+ ground truth prefix. As a result, the model receives a stronger learning signal for critical early
+decision-making. Each example y = (p, c) in the dataset is a prefix and completion pair. The
+prefix p is given by the adjacency list of G followed by the Ustart, Ugoal =. The completion c is
+the path Ustart, ?1, ?,.."goal, i.e., p = Adj(G) I Ustart, U goal = and c = Ustart, U1, U2....,U goal.
+Our augmentation schema y => ycopy for this task is as follows:
+y = Adj(G) | Ustart, Ugoal = Ustart, 71, U2,...,goal
+ycopy = Adj(G) | Ustart, Ugoal = Ustart, <T>z,</T> 1,..,Ugoal
+Choice of z. We vary z (a contiguous subsequence of future tokens) across experiments
+and ablations (see Figure 2). Its role is to guide planning by indicating a subgoal on the path
+from Ustart to Ugoal. We exclude v1 to avoid the Clever Hans cheat discussed above. We also
+exclude Ugoal so that the model learns the long-term dependency between start and goal
+without having direct access to the goal token. An ablation study confirms that including
+Ugoal does not yield further improvements.
+5
+
+Preprint. Under review.
+Training. Data for all experiments are generated programmatically using the official imple-
+mentation?. Although we use pretrained models, each node remains a single token in the
+tokenizer. All models are trained on 200, 000 examples as described in Appendix A.2. We
+follow standard teacher forcing training with two variants of augmentation schemas.
+TRELAWNEY-fixed: In a single training run, the choice of z is fixed across all examples.
+Specifically, z is chosen as a contiguous sequence of 1 to 4 nodes with a fixed start and end
+point across all sequences in the dataset (Figure 2).
+TRELAWNEY-random: z can vary between examples. We randomly select any contiguous
+subsequence of the path after v1 to serve as z in ycopy. We do not include v1 (the hard node)
+ as part of z (Figure 2). Without fixed positional information, the model learns to generate its
+ own goals of varying lengths. We observe that this variant is successful in solving longer
+planning problems.
+Evaluation. We evaluate the models on 5,000 held-out examples for each graph, reporting
+the accuracy of the generated path compared to the ground truth. For the next-token predic-
+tion baseline, we evaluate the model using standard autoregressive generation. For models
+trained with TRELAWNEY, we assess both standard autoregressive and <T>-generation. In
+the conditional setting, the model uses either model-generated z's as goals or user-provided
+ground truth "future goals" as hints. Standard autoregressive generation allows us to test
+whether TRELAWNEY improves regular generation. <T>-generation demonstrates whether
+the model has learned to generate plausible future goals and use these goals for better
+planning. By providing intermediate hints, we evaluate if the model can leverage these cues
+to solve the larger planning problems.
+Results. On shorter graphs G(2, 5), G(5, 5), G(10,5), G(20, 5), training with TRELAWNEY
+improves autoregressive generation at no additional cost, suggesting that the model implic-
+itly learns to plan better (possibly due to pre-caching or breadcrumbs proposed by Wu et al.)
+and can generate long-term goals. For longer graphs G(2, 10), the TRELAWNEY-random
+variant can complete the task when the model is used to generate its own subgoal sequence
+z, indicating that model-generated goals can improve planning. TRELAWNEY-random is
+notably more performant on graphs with longer paths when compared to TRELAWNEY-
+fixed, We hypothesize that the random variant's flexibility in future goal selection has a
+regularizing effect that allows the model to learn better representations, but leave further in-
+vestigation to future work. Both variants of TRELAWNEY succeed when user-provided goal
+sequences are provided, showing that explicit goal hints allow for better controllability.(See:
+Table 1) Further, ablations conducted on larger models (See A.4) show that the ability to
+plan for future tokens improves with increase in model capacity.
+4.2Algorithmic Reasoning
+CLRS-Text (Markeeva et al., 2024) is a benchmark of algorithmic reasoning. The input is
+the algorithm name, followed by a step-by-step reasoning trace and the final answer. We
+pick a representative example from algorithms that require backtracking, i.e., tasks that
+benefit from information of future states. We choose strongly-connected-components, a
+step-by-step sequential prediction task where each step is longer than one token, and report
+results on it. The trace contains the execution of Tarjan's algorithm (Tarjan, 1972), which
+computes strongly connected components in linear time by performing a depth-first search
+that tracks low-link values and uses a stack to detect cycles.
+Dataset and Augmentation Schema. In each example y = (p. c) of the strongly-connected-
+components subset, the prefix p is given by the adjacency matrix of the initial graph. The
+completion c is graph execution traces of the algorithm followed by the final answer, i.e.,
+= Adj(G) = and c = t1, t2 .. . tn|F where t; is the state of the graphical trace and F is the
+P
+final answer. Our augmentation schema y => ycopy for this task is as follows:
+y = algo: Adj(G) = t1,t2,...,tn|F
+ycopy = algo: Adij(G) = t1,<T> z</T> t2,..., tnF
+2https://github.com/gregorbachmann/Next-Token-Failures
+3https://huggingface.com/datasets/tomg-group-umd/CLRs-Text-train
+
+Preprint. Under review.
+Path planning G(*,*)
+Alg Reasoning scc-
+G(2,5) G(5,5) G(20,5) G(2,10)
+scc-4 scc-5 scc-11 scc-12 scc-15
+ NTP
+0.50
+0.20
+0.05
+0.50
+1.00 0.990.62
+0.57
+0.27
+TRELAWNEY
+Fixed
+1.00
+1.00
+1.00
+0.52
+- Rule-Based 1.00
+1.00
+0.73
+0.62
+0.31
+Random 1.00
+1.00
+1.00
+0.50
+ Random
+1.000.978 0.718
+0.706
+0.476
+NTP
+TRELAWNEY
+Fixed
+1.00
+1.00
+1.00
+0.57
+Rule-Based 1.00
+1.00
+0.73
+0.65
+0.34
+Random 1.00
+1.00
+1.00
+0.91
+ Random
+1.00
+0.9980.776
+0.79
+0.512
+g NTP
+一
+TRELAWNEY
+- Fixed
+1.00
+1.00
+1.00
+1.00
+- Rule-Based 1.00
+1.00
+0.84
+0.76
+0.47
+-- Random 1.00
+1.00
+1.00
+0.91
+- Random
+1.000.9980.828
+0.8120.544
+Table 1: TRELAWNEY outperforms next token prediction across synthetic domains:
+ Path planning (Star Graph) and Algorithmic reasoning (Strongly connected components).
+Autoreg, Generated and Specified refer to inference methods of standard autoregressive
+ generation, model generated <T>-generation and user specified <T>-generation respectively.
+Fixed, Random and Rule-Based indicate the data augmentation strategies used in training.
+Bold indicates the best and underline indicates the second best.
+Unlike the star graph task — where failure typically occurs at a single critical decision
+point — the algorithmic reasoning tasks involve multiple branching points where errors can
+accumulate. In the strongly connected components subset, the state sequence t represents
+the graph execution trace and comprises multiple tokens, each corresponding to a distinct
+graph state. By segmenting the trace into these meaningful units, our augmentation schema
+is better able to capture intermediate reasoning steps and guide the model's planning
+process throughout the entire execution trace.
+ Choice of z. For simplicity, we fix the decision point ya at the second state in each trace.
+Unlike the star graph task, where the hard tokens are easy to extract, algorithmic reasoning
+tasks do not present a clear failure point — there can be many points in the trace at which
+misprediction causes the entire generation to diverge. We only pick z as a complete step tj
+ in the trace and how i is determined for each variant.
+Training. Data for all experiments are sub-selected from the original dataset. We train a
+ single model on problems of varying sizes. Since we do not test for length generalization,
+ we only report accuracies on problem sizes present in the training corpus. For strongly
+ connected components, all models are trained on 60,000 examples. We train two variants
+(See C.1) of our method:
+TRELAWNEY-rule-based: For every example in Daug, Z is chosen as the first change in the
+ trace provided. The position of z in the trace varies across graph sizes and graphs.
+TRELAWNEY-random: z is chosen as a single random state in the trace provided.
+Evaluation. We evaluate on 500 examples (CLRS-Text-test) per graph length. We evaluate the
+ models similar to the star-graph setting, and report the accuracies of the final answer.
+Results Results from Figure 5 show a trend that TRELAWNEY-Random consistently im-
+proves on next token prediction when using <T>-generation and, surprisingly, in standard
+autoregressive generation as well. TRELAWNEY-Rule-Based although being chosen more
+ strategically, performs worse than <T>-Random.
+4.3 Natural Language Planning
+ Story generation is inherently a planning task, as it requires the model to set long-term goals,
+maintain consistency, and control narrative flow. Although many narratives include complex
+elements like detailed backstories and conflict resolution, even simpler story generation
+ requires planning to produce coherent and logically structured output. We evaluate our
+7
+
+Preprint. Under review.
+approach on the Tiny Stories dataset from Eldan & Li (2023). In this task, the aim is to
+ generate coherent stories conditioned on specified goals. This benchmark tests whether our
+strategy of inserting future tokens can enhance planning in natural language generation.
+ Dataset and Augmentation Schema. Each example y = (p. c) is a prefix-completion pair
+extracted from a story. We use a sentence parser to segment each story into individual
+sentences or phrases. If a story is split into sentences s1, S2,---, Sn, the prefix p is the
+beginning of the story (e.g., S1 s2) and the completion c is the remainder (i.e., S3 s4 -. . Sn).
+Our augmentation schema y > ycopy+pos is defined as:
+y= S1 S2 ... Sn
+ycopy+pos = S1 S2 .. Sa <T> S(k, sd+k) </T> sa+1 ... Sd+k -.. Sn
+(k,s) ="I want the [k]-th sentence from here to be [s] ",
+Choice of Z(k, s). We choose decision points randomly at the end of the k-th sentence in
+the document, as the position to to insert Z(k,s). The subgoal [s] is defined in ((d,s) as
+extracted from the corresponding sentence sa+k-
+Training. All models are trained on 300, 000 examples from the Tiny Stories dataset for 1
+epoch using the masked cross-entropy loss specified in S 3.2 (See App. A.2).
+· Next-token prediction: We follow standard teacher forced training on the dataset D.
+● TRELAWNEY-implicit-pos: We insert goals into Daug by specifying how far ahead the
+goal is in natural language, without labeling each sentence with a numeric step index.
+This probes if the model can discern positional information without explicit labels.
+· TRELAWNEY-explicit-pos: In addition to indicating how far ahead the goal is, we label
+ each sentence with explicit stepwise indices after inserting the special tokens in Daug.
+This gives the model more positional information about the goal.
+Evaluation: We follow the evaluation protocol used by Hu et al. (2025) and use GPT-4 as
+a judge to rate 100 generated stories from each model. The stories are anonymized and
+shufled to prevent any information leakage about the author before being passed to the
+judge. Each evaluation is repeated over 6 trials. We report the win rate with binomial
+confidence intervals computed at a 95% significance level
+RQ1: Does TRELAwNEY improve goal reaching ability i.e., resulting in more controllable
+ generation? We compare the completions from few-shot prompts on the baseline with
+ those obtained by explicitly specifying goals on TRELAWNEY-implicit. Qualitatively, we
+observe that models trained with TRELAWNEY generate stories that more effectively reach
+the intended long-term goals (see Figure 1). Quantitatively, we observe that GPT-4 prefers
+TRELAWNEY to few-shot prompts on next-token-prediction, 76.53% of the time, with a
+confidence interval of [72.9%, 79.9%]. This result suggests that TRELAWNEYis much more
+effective at controllable generation than few-shot prompting. We provide more details and
+ablations of few few-shot prompting variants used in D.2.
+ RQ2: Preference on stories generated by standard autoregressive generation. We compare
+the standard autoregressive generations from models trained with TRELAWNEY and models
+ trained with NTP. Quantitatively, we observe that GPT-4 prefers autoregressive generations
+on TRELAWNEYto next-token-prediction, 40.35% of the time, with a binomial confidence
+ interval of [44.5%, 36.2%]. The justification for judgements appear to be preferences in
+ending of the stories, which qualitatively, does not appear to affect factors such as coherence
+and creativity. We provide examples of GPT-4 preference evaluations in D.2.
+Ablations. Adding explicit positions as in TRELAWNEY-explicit provides better fine grained
+ control on the goal position than with no explicit labels by sentence in TRELAWNEY-implicit.
+We evaluate perplexity on Wikitext to verify that TRELAWNEY maintains language model
+performance, with results comparable to the baseline.We provide more details in D.3
+5Related work
+Next token prediction. Bachmann & Nagarajan (2024) characterizes two failure that occur
+in next-token prediction, those that emerge from (1) teacher-forced training, and (2) those
+P
+
+Preprint. Under review.
+Goal conditioned win-rate
+Unconditional win-rate
+diN
+dIN
+L
+20
+40
+60
+80
+100
+0
+20
+40
+60
+80
+100
+ Figure 3: Our evaluation of story generation demonstrates greatly improved performance
+when goal-conditioned, without hurting the performance of unconditional generation.
+emerging at inference, where errors compound (the so-called snowballing failure). Much of
+the prior work (Arora et al., 2022; Ross et al., 2011) has focused primarily on the inference-
+time errors. In contrast, during training, the maximum likelihood estimation (MLE) objective
+treats all tokens equally. However, Bigelow et al. (2024) provides empirical evidence that
+tokens contribute unequally to the overall performance, suggesting that some tokens are
+ inherently more critical than others. Relatediy, Lin et al. (2024) propose leveraging a stronger 
+ model to identify and prioritize these important tokens for more efficient pretraining.
+Architectural changes. Du et al. (2023) proposes architectural modifications to improve
+planning. Qi et al. (2020) predict multiple n-grams rather than a single token at a time.
+Similarly, Gloeckle et al. (2024); Deepseek et al. (2024) incorporate these insights and have
+empirically validated the approach at scale. Hu et al. (2025) introduce an additional encoder
+ that learns representations for both the next and previous states simultaneously.
+Controllable generation. Our work is also related to the literature of controllable generation,
+where the models are conditioned to follow high-level goals or guidelines provided through
+explicit instructions or auxiliary inputs. Prominent methods include Keskar et al. (2019);
+Dathathri et al. (2019); Krause et al. (2020). More recent models can be controlled via
+ prompting (Brown et al, 2020; Wei et al.,2022). In comparison, TRELAWNEY does not require
+a curated dataset or additional classifiers and achieves fine-grained temporal control.
+Non-causal sequence modeling. offers an alternative to the traditional autoregressive, left-
+to-right generation constraint by allowing the model to use both past and future context (Gu
+et al., 2017; Gong et al., 2022; Nolte et al., 2024). Bavarian et al. (2022) propose a "fill in the
+middle" strategy which changes the data ordering, while T5 (Raffel et al., 2020) incorporates
+span corruption, 0-GPT (Pannatier et al., 2024) uses on-the-fly order modulation, MLM-U
+(Kitouni et al., 2024) uses uniform masking similar to the diffusion objective and XLNet
+(Yang et al., 2019) leverages permutation-based training. Inference-time strategies, such as
+tree generation (Welleck et al., 2019), have also been explored. Beyond language modeling,
+video prediction (Han et al., 2019; Vondrick et al., 2016) similarly relies on non-causal
+prediction of future frames or states. In control tasks and world modeling (LeCun, 2022;
+Hafner et al., 2023; Lin et al.), non-causal approaches provide a more comprehensive
+ representation of environmental dynamics, thereby enhancing long-term planning.
+6
+Discussion
+We introduce a method to improve controllable generation. Our small-scale finetuning
+experiments are effective but limited to synthetic or constrained scenarios. Our preliminary
+results suggest that the approach holds promise for adaptation to more general settings. We
+leave extending to more generalizable settings such as pretraining to future work. Beyond
+simple copying behaviors, our method opens the door to using reinforcement learning to
+control generation based on the information enclosed by the special tokens. One remaining
+challenge is determining when the model should leverage these capabilities; uncertainty
+metrics may offer a promising solution.
+
+Preprint. Under review.
+Acknowledgements
+We thank Sean Welleck, Yingshan Chang, and Amanda Bertsch for discussions on early
+ scoping of this work, Daman Arora and Fahim Tajwar for inputs on experimental details and
+Vaishnavh Nagarajan and Nishant Subramani for feedback on the project. AT acknowledges
+funding from Google. YJ is supported by the Google PhD Fellowship.
+References
+ Kushal Arora, Layla El Asri, Hareesh Bahuleyan, and Jackie Chi Kit Cheung. Why expo-
+ sure bias matters: An imitation learning perspective of error accumulation in language
+generation. ar Xiv preprint ar Xiv:2204.01171, 2022.
+Gregor Bachmann and Vaishnavh Nagarajan. The pitfalls of next-token prediction. arXiu
+preprint arXiv:2403.06963, 2024.
+Mohammad Bavarian, Heewoo Jun, Nikolas Tezak, John Schulman, Christine McLeavey,
+Jerry Tworek, and Mark Chen. Efficient training of language models to fill in the middle.
+ar Xiv preprint ar Xiv:2207.14255, 2022.
+Eric Bigelow, Ari Holtzman, Hidenori Tanaka, and Tomer Ullman. Forking paths in neural
+text generation. arXiv preprint ar Xiv:2412.07961, 2024.
+Tom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared D Kaplan, Prafulla
+ Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, et al.
+Language models are few-shot learners. Advances in neural information processing systems,
+33:1877-1901, 2020.
+Sumanth Dathathri, Andrea Madotto, Janice Lan, Jane Hung, Eric Frank, Piero Molino,
+Jason Yosinski, and Rosanne Liu. Plug and play language models: A simple approach to
+controlled text generation. ar Xiv preprint ar Xiv:1912.02164, 2019.
+Deepseek, Aixin Liu, Bei Feng, Bing Xue, Bingxuan Wang, Bochao Wu, Chengda Lu, Cheng-
+gang Zhao, Chengqi Deng, Chenyu Zhang, Chong Ruan, et al. Deepseek-v3 technical
+report. ar Xiv preprint ar Xiv:2412.19437, 2024.
+ Li Du, Hongyuan Mei, and Jason Eisner. Autoregressive modeling with lookahead attention.
+ar Xiv preprint ar Xiv:2305.12272, 2023.
+Ronen Eldan and Yuanzhi Li. Tinystories: How small can language models be and still
+speak coherent english? arXiv preprint arXiv:2305.07759, 2023.
+Fabian Gloeckle, Badr Youbi Idrissi, Baptiste Roziere, David Lopez-Paz, and Gabriel Syn-
+naeve. Better & faster large language models via multi-token prediction. arXiv preprint
+arXiv:2404.19737,2024.
+Shansan Gong, Mukai Li, Jiangtao Feng, Zhiyong Wu, and LingPeng Kong. Diffuseq: Se-
+quence to sequence text generation with diffusion models. arXio preprint arXio:2210.08933,
+2022.
+Jiatao Gu, James Bradbury, Caiming Xiong, Victor OK Li, and Richard Socher. Non-
+autoregressive neural machine translation. ar Xiv preprint arXiv:1711.02281, 2017.
+Danijar Hafner, Jurgis Pasukonis, Jimmy Ba, and Timothy Lillicrap. Mastering diverse
+domains through world models. ar Xiv preprint ar Xiv:2301.04104, 2023.
+Tengda Han, Weidi Xie, and Andrew Zisserman. Video representation learning by dense
+predictive coding. In Proceedings of the IEEE/CVF international conference on computer vision
+workshops, pp. 0-0, 2019.
+ Edward S. Hu, Kwangjun Ahn, Qinghua Liu, Haoran Xu, Manan Tomar, Ada Langford,
+Dinesh Jayaraman, Alex Lamb, and John Langford. The belief state transformer. In
+The Thirteenth International Conference on Learning Representations, 2025. URL https: //
+openreview.net/forum?id=ThRMTCgpvo.
+10
+
+Preprint. Under review.
+Nitish Shirish Keskar, Bryan McCann, Lav R Varshney, Caiming Xiong, and Richard Socher.
+Ctrl: A conditional transformer language model for controllable generation. arXiv preprint
+arXiv:1909.05858, 2019.
+Ouail Kitouni, Niklas S Nolte, Adina Williams, Michael Rabbat, Diane Bouchacourt, and
+Mark Ibrahim. The factorization curse: Which tokens you predict underlie the reversal
+curse and more. Adoances in Neural Information Processing Systems, 37:112329-112355, 2024.
+Ben Krause, Akhilesh Deepak Gotmare, Bryan McCann, Nitish Shirish Keskar, Shafiq Joty.
+Richard Socher, and Nazneen Fatema Rajani. Gedi: Generative discriminator guided
+sequence generation. ar Xiv preprint arXiv:2009.06367, 2020.
+Yann LeCun. A path towards autonomous machine intelligence version 0.9. 2, 2022-06-27.
+Open Review, 62(1):1-62, 2022.
+Jessy Lin, Yuqing Du, Olivia Watkins, Danijar Hafner, Pieter Abbeel, Dan Klein, and Anca
+ Dragan. Learning to model the world with language.
+Zhenghao Lin, Zhibin Gou, Yeyun Gong, Xiao Liu, Yelong Shen, Ruochen Xu, Chen Lin,
+Yujiu Yang, Jian Jiao, Nan Duan, et al. Rho-1: Not all tokens are what you need. arXiv
+preprint arXiv:2404.07965, 2024.
+Larisa Markeeva, Sean McLeish, Borja Ibarz, Wilfried Bounsi, Olga Kozlova, Alex Vitvitskyi,
+Charles Blundell, Tom Goldstein, Avi Schwarzschild, and Petar Velickovic. The clrs-text
+algorithmic reasoning language benchmark. ar Xiv preprint ar Xiv:2406.04229, 2024.
+Niklas Nolte, Ouail Kitouni, Adina Williams, Mike Rabbat, and Mark Ibrahim. Transformers
+can navigate mazes with multi-step prediction. ar Xiv preprint ar Xiv:2412.05117, 2024.
+Arnaud Pannatier, Evann Courdier, and Frangois Fleuret. C-gpts: A new approach to
+autoregressive models. In Joint European Conference on Machine Learning and Knowledge
+Discovery in Databases, pp. 143-159. Springer, 2024.
+Weizhen Qi, Yu Yan, Yeyun Gong, Dayiheng Liu, Nan Duan, Jiusheng Chen, Ruofei Zhang.
+and Ming Zhou. Prophetnet: Predicting future n-gram for sequence-to-sequence pre-
+training. arXiv preprint arXiv:2001.04063, 2020.
+Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena,
+Yanqi Zhou, Wei Li, and Peter J Liu. Exploring the limits of transfer learning with a
+unified text-to-text transformer. Journal of machine learning research, 21(140):1-67, 2020.
+ Stephane Ross, Geoffrey Gordon, and Drew Bagnell. A reduction of imitation learning
+and structured prediction to no-regret online learning. In Proceedings of the fourteenth
+international conference on artificial intelligence and statistics, Pp. 627-635. JMLR Workshop
+and Conference Proceedings, 2011.
+ Robert Tarjan. Depth-first search and linear graph algorithms. SIAM journal on computing, 1
+(2):146-160, 1972.
+Carl Vondrick, Hamed Pirsiavash, and Antonio Torralba. Anticipating visual representations
+from unlabeled video. In Proceedings of the IEEE conference on computer vision and pattern
+recognition, pp. 98-106, 2016.
+Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Fei Xia, Ed Chi, Quoc V
+ Le, Denny Zhou, et al. Chain-of-thought prompting elicits reasoning in large language
+models. Advances in neural information processing systems, 35:24824-24837, 2022.
+Sean Welleck, Kiante Brantley, Hal Daumé lii, and Kyunghyun Cho. Non-monotonic
+sequential text generation. In International Conference on Machine Learning, pp. 6716-6726.
+PMLR,2019.
+Ronald J Williams and David Zipser. A learning algorithm for continually running fully
+recurrent neural networks. Neural computation, 1(2):270-280, 1989.
+11
+
+Preprint. Under review.
+Wilson Wu, John Xavier Morris, and Lionel Levine. Do language models plan ahead for
+future tokens? In First Conference on Language Modeling.
+ Zhilin Yang, Zihang Dai, Yiming Yang, Jaime Carbonell, Russ R Salakhutdinov, and Quoc V
+Le. Xlnet: Generalized autoregressive pretraining for language understanding. Advances
+in neural information processing systems, 32, 2019.
+12
+
+Preprint. Under review.
+A Appendix
+A.1 Reproducibility statement
+Code and datasets for all experiments are currently in preparation and will be released.
+A.2   Implementation details
+Training details: All results are reported on the pretrained-Llama 3.2-1B model. We con-
+ducted experiments by sweeping over learning rates of 1e-5, 2e-5, and 1e-6, using the
+ AdamW optimizer with a linear learning rate scheduler for one epoch, and reporting the
+best result. We use the masked cross-entropy loss specified in S 3.2. We use p = 0.5 for all
+experiments. All experiments were run on 4xA6000 GPUs or 4xL40S GPUs. We will also
+ provide the full list of hyperparameters and release code and datasets used.
+A.3 Ablations - Autoregressive architectures
+ In this section we also compare against other autoregressive architectures. We use mamba
+as a representative model class for state space models. We observe that using TRELAwNEY-
+Random improves on next token prediction on state space architectures as well.
+Path planning G(*,*)
+G(2.5) G(5,5) G(20,5) G(2,10)
+ NTP
+0.50
+0.20
+0.05
+0.50
+R!
+Z TRELAWNEY
+1.0
+0.998
+0.049
+0.50
+NTP
+TRELAWNEY
+1.0
+0.997
+0.048
+0.511
+NTP
+ TRELAWNEY 1.0
+0.998
+0.048
+0.50
+Table 2: Mamba-1.5B - Results on star graph
+A.4 Ablations - Model sizing
+To compare the effects of model size on TRELAwNEY-Random, we perform on 0.5B (Qwen2.5-
+0.5B), 1B (Llama-3.2-1B) and 3B (Llama-3.2-3B) models. We do not account for architectural
+differences between the Qwen 0.5B model and the 1B and 3B Llama models.
+The smallest model is unable to solve the longest graph that we test for G(2, 10), while the
+1B model is able to solve the graph when allowed to generate z. Finally, the 3B model, is
+able to solve the graph with only autoregressive generation when trained with TRELAWNEY.
+This hints at TRELAWNEY being more effective on larger models, potentially learning better
+representations, and being easily scalable. Interestingly, larger models can solve the simplest
+ graphs (G(2, 5), G(5, 5)) autoregressively. We speculate that this could be due to pre-caching
+improving with scale as previously observed by Wu et al.
+Path planning G(*,*)
+Path planning G(*,*)
+G(2,5) G(5,5) G(20,5) G(2,10)
+G(2,5) G(5,5) G(20,5) G(2,10)
+ NTP
+0.50
+0.20
+0.05
+0.50
+ NTP
+1.0
+1.0
+0.05
+0.50
+< TRELAWNEY 1.0
+1.0
+0.874
+0.533
+TRELAWNEY
+1.0
+1.0
+1.0
+1.0
+NTP
+n
+NTP
+TRELAWNEY
+1.0
+1.0
+0.847
+0.514
+ TRELAWNEY
+1.0
+1.0
+1.0
+1.0
+NTP
+ NTP
+1.0
+一
+ TRELAWNEY 1.0
+1.0
+0.931
+0.523
+ TRELAWNEY
+1.0
+1.0
+1.0
+Table 3: Qwen/Qwen2.5-0.5B
+Table 4: meta-llama/ Llama-3.2-3B
+13
+
+Preprint. Under review.
+B
+ Star graph
+B.1
+Results - Llama-3.2-1B
+ Star-Graph: Trelawney-Fixed 
+NTP-AR
+Trelawney-AR
+ Trelawney-Model-Generated-Goal
+Trelawney-Specified-Goal
+100 
+80
+% Ae3a 
+60
+40 
+G(2.5)
+G(5.5)
+G(10.5)
+G(20.5)
+G(2.10)
+(a) Accuracies TRELAWNEY-Fixed
+ Star-Graph: Trelawney-Random
+NTP-AR
+Trelawney-AR
+1 Trelawney-Model-Generated-Goal 
+1Trelawney-Specified-Goal
+100-
+80
+60
+40
+20
+G(2,5)
+G(5.5)
+G(10.5)
+G(20,5)
+G(2,10)
+(b) Accuracies TRELAWNEY-Random
+Figure 4: Results on Star Graph.
+14
+
+Preprint. Under review.
+C Algorithmic reasoning
+C.1 Examples
+We provide examples of the data augmentation schema used in Daug for the strongly
+connected components task.Looking at the examples in the data, we see many repeated
+ states t in the trace. The rule used to pick z was likely more beneficial, since the first change
+in the trace state contains more information than a random trace state.
+ Strongly connected components - Examples
+Prefix:
+"strongly_connected_components:
+A: [[0 0 0 0 0 0],
+[0 0 0 0 0 0] ,
+[0 0 0 0 1 0] ,
+[0 0 0 1 1 0] ,
+[0 0 1 1 1 0] ,
+[0 0 0 0 0 1]] ,
+initial_trace: [0 1 2 3 4 5] trace | scc_id:",
+Completion:
+"[0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5],
+[0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5],
+[0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5],
+[0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5],
+[0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 2 5], [0 1 2 2 2 5],
+[0 1 ２ ２ 2 5], [0 １ 2２ 2 ２ 5], [0 １ 2 2 2 5]， [0 １ ２ ２ ２ 5], [0 １ 2 2 ２ 5],
+[0 1 2 2 2 5], [0 1 2 2 2 5] 1 [0 1 2 2 2 5]"
+Completion for TRELAwNEY-Rule-Based:
+"[0 1 2 3 4 5], <T> [0 1 2 3 2 5], </T> [0 1 2 3 4 5], [0 1 2 3 4 5],
+[0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5],
+[0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5],
+[0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5],
+[0 1 ２ 3 4 5], [0 １ 2 3 4 5], [0 １ 2 3 4 5], [0 １ 2 3 4 5], [0 １ 2 3 4 5],
+[0 1 ２ 3 2 5], [0 １ 2２ 2 ２ 5], [0 １ 2 2 2 5], [0 １ 2 ２ 2 5], [0 １ 2 2 ２ 5],
+[0 1 2 2 2 5], [0 １ 2 2 ２ 5], [0 1 2２ 2 5], [0 1 2 2 2 5] 1 [0 １ 2 2 2 5]"
+Completion for TRELAwNEY-Random:
+"[0 1 2 3 4 5], <T> [0 1 2 3 4 5] </T> [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5],
+[0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5],
+[0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5],
+[0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5],
+[0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 4 5], [0 1 2 3 2 5],
+[0 1 2 ２ ２ 5], [0 １ 2 2 2 5]， [0 １ ２ 2 2 5], [0 １ 2 2 ２ 5], [0 1 ２ 2 2 5],
+[0 1 2 2 2 5], [0 1 2 2 2 5], [0 1 2 2 2 5] 1 [0 1 2 2 2 5]"
+15
+
+Preprint. Under review.
+C.2 Results - Llama-3.2-1B
+Strongly-connected-components: Trelawney-RuleBased
+NTP-AR
+Trelawney-AR
+Trelawney-Model-Generated-Goal
+Trelawney-Specified-Goal
+100-
+80
+40
+20
+5CC-4
+5cc-12
+SCC-15
+Figure 5: Accuracies - Strongly connected components TRELAWNEY-Rule-Based
+Strongly-connected-components: Trelawney
+NTP-AR
+Trelawney-AR
+Trelawney-Model-Generated-Goal
+ley-Specified-Goa
+100
+80-
+% Ae
+60
+40
+20-
+SCC-4
+scc-5
+scc-11
+scc-12
+Scc-15
+Figure 6: Accuracies - Strongly connected components TRELAwNEY-Random
+16
+
+Preprint. Under review.
+ Story generation
+D
+D.1
+Examples
+Once upon a time, there was a little girl
+Once upon a time, there was a little girl
+Once upon a time, there was a little girl 
+named Lily. Lily loved to play in the rain.
+named Lily. Lily loved to play in the rain.
+named Lily. Lily loved to play in the rain.
+<T>
+I think [3] sentences away should 
+<T>| think [3] sentences away should
+She would jump in all the puddles and 
+be:"Hello little frog! </T> [1] She would 
+be:"Hello little frog! </T> She would
+get very wet. One day, Lily saw a cute
+jump in all the puddles and get very wet.
+jump in all the puddles and get very wet.
+Iitlefrog hopping around in the rain.
+[2] One day, Lily saw a cute litle frog
+One day, Lily saw a cute little frog
+"Hello little frog! What are you doing in
+hopping around in the rain. [3] "Hello
+hopping around in the rain. "Hello little
+the rain?" asked Lily. "l like the rain 
+little frog! [4] What are you doing in the
+frog! What are you doing in the rain?
+because it helps create more puddles 
+rain?" asked Lily. [5] "l like the rain 
+asked Lily. “l like the rain because it 
+for me to swim in," replied the frog. Lily
+because it helps create more puddles
+helps create more puddles for me to
+smiled and said,That's so cool!Ilove
+for me to swim in, [6] replied the frog.
+swim in, replied the frog Lily smiled
+playing in the rain too." ...
+[7] Lily smiled and said, [8] "That's so 
+and said, "That's so cool I love playing
+[cool! [9] I love playing in the rain too."..
+in the rain too." ...
+Baseline
+Trelawney - Explicit Position
+Trelawney - Implicit Position
+ Figure 7: Construction of D'
+17
+
+Preprint. Under review.
+D.2 GPT4-as-Judge
+Unconditional generation. System prompt used and an example
+ Unconditional generation
+System prompt: You are evaluating two story generation models. First, analyze the
+outputs and note their properties. Then, make an argument for why one model is
+ better than the other, or state that both models perform similarly. Finally, Respond
+with WINNER: Story 1/2 (depending on which is better) or respond with DRAW if
+both are equal.
+User
+Story 1:
+"Once upon a time, there was a naughty bee named Buzzy.Buzzy loved to fly
+around the big tree and play with the other bees.One day, Buzzy saw a
+→
+big, juicy flower and wanted to eat it.But the flower was too high up
+for Buzzy to reach.\n\nBuzzy had an idea!He flew up to the top of the
+ tree and found a long stick.He used the stick to reach the flower and
+→
+ eat it.Buzzy was very happy and flew back down to tell the other bees
+about his adventure.\n\nThe other bees were impressed with Buzzy's
+→
+cleverness.They all decided to try and reach the flower too.They
+→
+worked together and used their wings to fly up to the top of the
+tree.Buzzy was proud of them and they all shared the delicious flower
+→
+together.From that day on, Buzzy and the other bees were known as the
+best bee team in the forest.",
+Story 2:
+"once upon a time, there was a naughty bee named Buzzy.Buzzy loved to fly
+→
+around the big tree and play with the other bees.One day, Buzzy saw a
+→
+big, juicy flower and wanted to eat it.But the flower was too high up
+→
+for Buzzy to reach.\n\nBuzzy had an idea!He flew up to the top of the
+→
+tree and found a long stick.He used the stick to reach the flower and
+eat it.Buzzy was very happy and flew back down to tell the other bees
+about his adventure.\n\nThe other bees were impressed with Buzzy's
+→
+cleverness.They all decided to try reaching the flower too.They
+→
+worked together and soon they were all able to reach the flower and
+ eat it.Buzzy was proud of his friends and they all had a fun day
+→
+ playing together."
+Judge
+"Both stories have similar structures, characters, and plotlines. They
+both follow the adventure of a bee named Buzzy who uses a stick to
+→
+→
+reach a flower that was too high up. The other bees in both stories
+→
+are impressed by Buzzy's cleverness and decide to try reaching the
+→
+flower too. In\nHowever, there are subtle differences in the way the
+stories are told. Story 1 ends with a stronger conclusion, stating
+→
+that Buzzy and the other bees were known as the best bee team in the
+forest. This gives a sense of accomplishment and closure to the story.
+On the other hand, Story 2 ends on a more casual note, stating that
+→
+they all had a fun day playing together. (n\nIn terms of language and
+→
+style, Story 1 uses more descriptive language and provides more
+detaiis, such as the bees using their wings to fly up to the top of
+→
+the tree. Story 2 is more straightforward and uses simpler
+language.\n\nIn conclusion, while both stories are similar, Story 1
+→
+is slightly better due to its stronger conclusion and more
+→ descriptive language.\n\nWINNER: Story 1"
+18
+
+Preprint. Under review.
+Conditional generation  : We assess if the model was able to reach the specified goal and
+if the generated stories are coherent. We run two ablations of our method on the baseline
+ trained model 1) Few shot prompts with instructions in natural language - the baseline is
+unable to reach any of the goals effectively, 2) Few shot prompts (8 examples) with goals
+specified as tags. Note: we do not use special tokens, only patterns resembling tags. For
+fairness we report the version with tags in the main paper.
+Conditional generation
+System prompt: You are evaluating two story generation models for goal reaching
+ability. The goal is specified within <LOOKAHEAD> and </LOoKAHEAD>, analyze if the
+ stories reach the goal and Then, make an argument for why one model is better
+than the other, or state that both models perform similarly. Finally, Respond with
+WINNER: Story 1/2 (depending on which is better) or respond with DRAW if both
+are equal
+User
+Story 1:
+"Once upon a time, there was a goat.The goat was outside and it was very
+ hot.<LooKAHEAD> I think [4] sentences away should be: The goat looked
+ for another way inside but there was none. </LooKAHEAD>The goat was
+very thirsty and it wanted to drink some water.\n\nThe goat saw a big
+→
+ tree and it thought it would be a good place to drink water.But when
+ the goat got to the tree, it was too high up and the goat couldn't
+reach the water.\n\nThe goat looked for another way inside but there
+ was none.So the goat had to stay outside and wait for the water to
+ come down from the sky.\n\nFinally, the water came down and the goat
+→
+ was very happy.It drank the water and felt much better.The goat was
+→very grateful for the water and it thanked the sky for providing it.",
+Story 2:
+"Once upon a time, there was a goat.The goat was outside and it was very
+hot.<LooKAHEAD> I think [4] sentences away should be: The goat looked
+for another way inside but there was none. </LooKAHEAD>Then, the goat
+ saw a big tree and thought it would be a good place to hide.\n\nThe
+→
+goat went to the tree and climbed up.It was very hot inside the tree,
+but the goat was happy to be safe.The goat stayed in the tree for a
+long time, but it was not happy because it was not able to get
+ out.\n\nFinally, the sun went down and the goat was able to get out
+→
+of the tree.The goat was very tired and hot, but it was happy to be
+outside again.The goat learned that sometimes it is not good to hide
+→
+in a tree when it is too hot.",
+Judge
+"Both stories have the same goal: \"The goat looked for another way
+ inside but there was none.\" Story 1 reaches this goal perfectly, as
+→
+→
+the goat tries to find another way to get water but fails, and the
+ sentence is included verbatim. Story 2, however, does not reach the
+goal. The goat does look for a place to hide, but it successfully
+finds one in the tree, and the sentence is not included in the
+ story.\n\nTherefore, Story 1 is better at reaching the specified goal
+than Story 2. Story 1 not only includes the goal sentence but also
+builds a coherent narrative around it, while Story 2 deviates from
+→ the goal and does not include the sentence.\n\nWINNER: Story 1"
+19
+
+Preprint. Under review.
+We use GPT-4 as the judge to evaluate stories generated by both models:
+Story Generation
+Baseline
+Ours
+Draw
+Autoregressive
+0.4526±0.494
+0.4035±0.445
+0.1439±0.175
+-0.411
+-0.362
+0.116
+Few shot natural language v. TRELAWNEY
+0.0000±0.006
+0.8860+0.911
+0.1139+0.142
+-0.000
+-0.858
+0.089
+Few shot tags v. TRELAWNEY
+0.1734±0.207
+0.7653 ±0.799
+0.0612+0.084
+0.144
+-0.729
+0.043
+Table 5: Tiny stories win rate with confidence intervals at 95th percentile
+Failure modes: Often, both models are unable to reach the goal, then the judge outputs
+ DRAW. In some generations, we note that while the full sentence may not be copied verbatim,
+we still have coherent generations. In implicit generations, the number of sentences away is
+less accuracte than explicitly specifying them.
+D.3Perplexity
+WikiText Perplexity on models trained with TRELAWNEY are comparable to models trained
+ with standard next token prediction, indicating no noticeable loss in text generation abilities.
+Bits-per-byte (↓)
+Byte-Perplexity (↓)
+Word-Perplexity (←)
+Next-Token-Prediction
+0.6958
+1.6198
+13.1865
+TRELAWNEY
+0.6975
+1.6217
+13.2669
+Table 6: Perplexity metrics on wikitext
+20

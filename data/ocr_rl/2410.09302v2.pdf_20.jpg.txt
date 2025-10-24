@@ -1,0 +1,38 @@
+KANG, J., L1, X. Z., CHEN, X., KAZEMI, A. and CHEN, B. (2024). Mindstar: Enhancing math
+reasoning in pre-trained 1lms at inference time. arXiv preprint arXiv:2405.16265 :
+LAI, X., TIAN, Z., CHEN, Y., YANG, S., PENG, X. and JIA, J. (2024). Step-dpo: Step-wise
+preference optimization for long-chain reasoning of llms. arXiv preprint arXiv:2406.18629 .
+LI, J., BEECHING, E., TUNSTALL, L., LIPKIN, B., SOLETSKYI, R., HUANG, S. C., RASUL, K.,
+YU, L., JIANG, A., SHEN, Z., QIN, Z., DONG, B., ZHOU, L., FLEUREAU, Y., LAMPLE, G. and
+PoLU, S. (2024). Numinamath. [https://huggingface.co/AI-M0/NuminaMath-CoT] (https:
+//github.com/project-numina/aimo-progress-prize/blob/main/report/numina_
+dataset.pdf).
+LIGHTMAN, H., KOSARAJU, V., BURDA, Y., EDWARDS, H., BAKER, B., LEE, T., LEIKE, J.,
+SCHULMAN, J., SUTSKEVER, I. and CoBBE, K. (2023). Let's verify step by step. arXiv preprint
+arXiv:2305.20050.
+LIU, J., WANG, C., LIU, C. Y., ZENG, L., YAN, R., SuN, Y., LIU, Y. and ZHOU, Y. (2024)
+Improving multi-step reasoning abilities of large language models with direct advantage policy
+optimization. arXiv preprint arXiv:2412.18279 .
+MIAO, N., TEH, Y. W. and RAINFORTH, T. (2024). Selfcheck: Using llms to zero-shot check their
+own step-by-step reasoning. In The Twelfth International Conference on Learning Representa-
+tions.
+MUNOS, R., VALKO, M., CALANDRIELLO, D., AZAR, M. G., ROWLAND, M., GUO, Z. D., TANG.
+Y., GEIST, M., MEsNARD, T., FIEGEL, C. ET AL. (2024). Nash learning from human feedback.
+In Forty-first International Conference on Machine Learning.
+OUYANG, L., WU, J., JIANG, X., ALMEIDA, D., WAINWRIGHT, C., MISHKIN, P., ZHANG, C.,
+AGARWAL, S., SLAMA, K., RAY, A. ET AL. (2022). Training language models to follow instruc-
+tions with human feedback. Advances in neural information processing systems 35 27730-27744.
+PARK, S., GHOSH, D., EYsENBACH, B. and LEVINE, S. (2024). Hiql: Ofline goal-conditioned rl
+with latent states as actions. Advances in Neural Information Processing Systems 36.
+RAFAILOV, R., SHARMA, A., MITCHELL, E., MANNING, C. D., ERMON, S. and FINN, C. (2024).
+Direct preference optimization: Your language model is secretly a reward model. Aduances in
+Neural Information Processing Systems 36.
+RICHEMOND, P. H., TANG, Y., GUO, D., CALANDRIELLO, D., AZAR, M. G., RAFAILOV,
+R., PIRES, B. A., TARASSOV, E., SPANGHER, L.， ELLSWORTH, W.ET AL.(2024)． Of-
+fine regularised reinforcement learning for large language models alignment. arXiv preprint
+arXiu:2405.19107 .
+RIEDMILLER, M., HAFNER, R., LAMPE, T., NEUNERT, M., DEGRAVE, J., VAN DE WIELE, T.,
+MNIH, V., HEEss, N. and SPRINGENBERG, J. T. (2018). Learning by playing solving sparse
+reward tasks from scratch. In Proceedings of the 35th International Conference on Machine
+Learning, vol. 80.
+21
